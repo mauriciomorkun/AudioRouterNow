@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>AudioRouterNow: Speakers, Headphones &amp; Interfaces. All at Once.</title>
-  <meta name="description" content="Send your Mac's sound to speakers, headphones, and your interface at once. One click, volume works. Free on the App Store. macOS 14.4+, tested on Apple Silicon.">
+  <meta name="description" content="Send your Mac's audio to every speaker and interface at once. Volume keys still work. Setup stays after reboot. Free. macOS 14.4+, tested on Apple Silicon.">
   <meta property="og:title" content="AudioRouterNow: Speakers, Headphones &amp; Interfaces. All at Once.">
   <meta property="og:description" content="Speakers, headphones, and your interface, all at once. One click, volume works, setup stays. Free &amp; open source.">
   <meta property="og:image" content="https://audiorouternow.mauriciomorkun.com/screenshot.png">
@@ -22,6 +22,54 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="canonical" href="https://audiorouternow.mauriciomorkun.com">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "I selected my devices but still see No routing active. What's wrong?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Selecting devices sets the destinations. Routing starts when you press the Start button at the top of the app panel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does my setup survive a reboot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. AudioRouterNow saves your selected outputs and channel assignments when you stop routing. Next time the app starts, your setup is restored exactly as you left it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will AudioRouterNow route audio from different apps to different outputs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. AudioRouterNow routes one system audio stream to multiple outputs simultaneously. For per-app routing, Loopback by Rogue Amoeba is the right tool."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work with BlackHole?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. BlackHole devices appear in AudioRouterNow like any other output. If you use BlackHole 64ch, it creates 32 stereo pairs, which can make the device list very long."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it really free? What's the catch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It's free and open source (Apache 2.0). There's an optional tip jar inside the app. No subscription, no ads, no data collection."
+        }
+      }
+    ]
+  }
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -263,6 +311,15 @@
     /* ── CRYPTO DONATIONS ── */
     .crypto-donations { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .5rem; width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
     .crypto-label { font-size: .8rem; color: var(--muted); text-align: center; margin-bottom: .25rem; }
+    details.crypto-donations > summary.crypto-label {
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      padding: .2rem 0;
+    }
+    details.crypto-donations > summary.crypto-label::-webkit-details-marker,
+    details.crypto-donations > summary.crypto-label::marker { display: none; }
+    details.crypto-donations > summary.crypto-label:hover { color: var(--muted); }
     .crypto-row { display: flex; flex-direction: column; gap: .375rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .625rem .75rem; }
     .crypto-top { display: flex; align-items: center; gap: .625rem; }
     .crypto-coin { flex: 0 0 auto; color: var(--accent); font-weight: 600; font-size: .9rem; width: 1.4rem; }
@@ -390,6 +447,99 @@
     /* ── DEMO VIDEO ── */
     .demo-section { margin: 0 auto clamp(2rem, 6vw, 4rem); padding: 0 1.5rem; }
     .demo-section video { max-width: min(680px, 100%); width: 100%; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 16px 48px rgba(0,0,0,.7); display: block; margin: 0 auto; }
+
+    /* ── SECOND CTA ── */
+    .cta-secondary {
+      max-width: 680px;
+      margin: 0 auto clamp(2rem, 5vw, 3rem);
+      padding: 0 1.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    /* ── LONG DEMO VIDEO ── */
+    .long-demo-section {
+      max-width: 680px;
+      margin: 0 auto clamp(2rem, 5vw, 3rem);
+      padding: 0 1.5rem;
+    }
+    .long-demo-section video {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 48px rgba(0,0,0,.7);
+      display: block;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      max-width: 680px;
+      margin: 0 auto clamp(4rem, 9vw, 6rem);
+      padding: 0 1.5rem;
+    }
+    .faq-section h2 {
+      font-size: .72rem;
+      color: var(--faint);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      margin-bottom: .5rem;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      font-size: .9rem;
+      font-weight: 500;
+      list-style: none;
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      transition: color .15s;
+    }
+    .faq-item summary::-webkit-details-marker,
+    .faq-item summary::marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 1.1rem;
+      color: var(--faint);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-item > p,
+    .faq-item > div {
+      padding: 0 1.25rem 1rem;
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .faq-item > p a,
+    .faq-item > div a { color: var(--accent); text-decoration: none; }
+    .faq-item > p a:hover,
+    .faq-item > div a:hover { text-decoration: underline; }
+    .faq-item kbd {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: .05em .35em;
+      font-family: -apple-system, monospace;
+      font-size: .82em;
+      color: var(--text);
+    }
   </style>
   <script async src="https://analytics.mauriciomorkun.com/script.js" data-website-id="c1e0a739-8930-479c-9f0e-cbc6a45f7321"></script>
 </head>
@@ -451,7 +601,7 @@
       </div>
       <div style="text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;">
         <div style="font-size:clamp(34px,7vw,64px);font-weight:800;letter-spacing:-.03em;color:#f3fffb;line-height:1;">AudioRouterNow</div>
-        <div style="font-size:clamp(11px,2.2vw,15px);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--accent,#3fe0b8);opacity:.85;">One source · every output · at once</div>
+        <div style="font-size:clamp(11px,2.2vw,15px);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--accent,#3fe0b8);opacity:.85;">One source &middot; every output &middot; volume keys still work</div>
       </div>
     </div>
     <script>(function(){var e=document.getElementById('arh-root');if(!e)return;e.style.setProperty('--accent-bright','#7ff0d6');e.style.setProperty('--cycle','1.800s');e.style.setProperty('--flow','0.900s');})();</script>
@@ -461,7 +611,7 @@
     </p>
 
     <!-- App Store Badge: primary CTA -->
-    <a class="as-badge-wrap" href="https://apps.apple.com/app/audiorouternow/id6787215635" target="_blank" rel="noopener noreferrer" id="app-store-link" aria-label="Download on the Mac App Store">
+    <a class="as-badge-wrap" href="https://apps.apple.com/app/audiorouternow/id6787215635" target="_blank" rel="noopener noreferrer" id="app-store-link" aria-label="Download on the Mac App Store" data-umami-event="cta-hero">
       <div class="as-badge-inner">
         <span class="as-badge-apple"></span>
         <span class="as-badge-text">
@@ -477,7 +627,7 @@
          must never imply the App Store build isn't open source (it is)
          (Apache 2.0, see badge-meta above). This gate is only about macOS
          version fallback / preferring the GPL-3.0 direct download. -->
-    <details class="legacy-gate">
+    <details class="legacy-gate" id="legacy-gate-details">
       <summary>Running macOS 11 to 14.3? Or looking for the source code? ›</summary>
       <div class="legacy-gate-body">
         <p>AudioRouterNow v3.4.6 runs on macOS 11 Big Sur and later. It uses a HAL audio driver instead of the sandboxed Process Tap API. A one-time admin password is required to install the driver.</p>
@@ -501,8 +651,11 @@
   <!-- Source: demo.mp4 (1.4 MB h264/yuv420p, converted from AppStore demo GIF) -->
   <!-- File lives on server at /opt/audiorouternow/demo.mp4, not in git (binary media) -->
   <div class="demo-section">
-    <video autoplay loop muted playsinline>
+    <video autoplay loop muted playsinline
+      poster="screenshot.webp"
+      aria-label="Demo of AudioRouterNow routing audio to multiple outputs simultaneously">
       <source src="demo.mp4" type="video/mp4">
+      <img src="screenshot.webp" alt="AudioRouterNow routing to multiple audio outputs" loading="lazy">
     </video>
   </div>
 
@@ -511,38 +664,38 @@
   <!-- FEATURES -->
   <section class="features">
     <div class="feature">
-      <span class="feature-icon">🔀</span>
+      <span class="feature-icon" aria-hidden="true">🔀</span>
       <h3>Every output at once</h3>
       <p>Speakers, headphones, your studio interface, all playing together. And your volume keys still work, unlike macOS Multi-Output.</p>
     </div>
     <div class="feature">
-      <span class="feature-icon">🔒</span>
+      <span class="feature-icon" aria-hidden="true">🔒</span>
       <h3>Sandboxed. No driver.</h3>
       <p>Built on Apple's Process Tap API: no HAL plugin, no kernel extension, no admin password. One click in the App Store, done.</p>
     </div>
     <div class="feature">
-      <span class="feature-icon">⚡</span>
+      <span class="feature-icon" aria-hidden="true">⚡</span>
       <h3>One click. It remembers.</h3>
       <p>Pick outputs from the menu bar. Plug in a device, it shows up instantly. Reboot. Your setup is still there.</p>
     </div>
     <div class="feature">
-      <span class="feature-icon">✂️</span>
+      <span class="feature-icon" aria-hidden="true">✂️</span>
       <h3>Not a mixer. No restart.</h3>
       <p>No mixer, no routing diagram, no per-app rules. Pick your outputs, click once, done. No restart, no setup wizard.</p>
     </div>
     <!-- New in 4.1 (26.11.2026). -->
     <div class="feature">
-      <span class="feature-icon">📜</span>
+      <span class="feature-icon" aria-hidden="true">📜</span>
       <h3>List that scrolls.</h3>
       <p>Large device setups no longer push the controls off screen. The list scrolls, start/stop stays at the top, and Quit stays at the bottom.</p>
     </div>
     <div class="feature">
-      <span class="feature-icon">🎧</span>
+      <span class="feature-icon" aria-hidden="true">🎧</span>
       <h3>Solo any output.</h3>
       <p>Tap S on any output card to hear just that one while routing continues. Solo lasts for the session and does not change your saved volumes.</p>
     </div>
     <div class="feature">
-      <span class="feature-icon">🔢</span>
+      <span class="feature-icon" aria-hidden="true">🔢</span>
       <h3>Up to 255 outputs.</h3>
       <p>Volume sliders and level meters work for every output, up to 255. No silent cards, no uncontrollable channels at the end of the list.</p>
     </div>
@@ -550,11 +703,39 @@
          verified against the code in submission phase 5.1: only selected devices
          play, system default output stays silent unless selected, off by default. -->
     <div class="feature">
-      <span class="feature-icon">🎯</span>
+      <span class="feature-icon" aria-hidden="true">🎯</span>
       <h3>Only the outputs you pick.</h3>
       <p>Optional Exclusive Routing: only the devices you select play audio. The system default output stays silent unless you add it. Off by default, one toggle in the footer.</p>
     </div>
   </section>
+
+  <!-- SCROLL SENTINEL 25% -->
+  <div id="scroll-sentinel-25" aria-hidden="true" style="height:0;overflow:hidden;"></div>
+
+  <!-- SECOND CTA (E5): immediately after features, before gallery -->
+  <div class="cta-secondary">
+    <a class="as-badge-wrap" href="https://apps.apple.com/app/audiorouternow/id6787215635" target="_blank" rel="noopener noreferrer" aria-label="Download AudioRouterNow on the Mac App Store" data-umami-event="cta-secondary">
+      <div class="as-badge-inner">
+        <span class="as-badge-apple"></span>
+        <span class="as-badge-text">
+          <small>Download on the</small>
+          <strong>Mac App Store</strong>
+        </span>
+      </div>
+    </a>
+    <p class="badge-meta">macOS 14.4+ &nbsp;&middot;&nbsp; Tested on Apple Silicon &nbsp;&middot;&nbsp; Free</p>
+  </div>
+
+  <!-- LONG DEMO VIDEO (E3): click-to-play, 43s explainer -->
+  <!-- File lives on server at /opt/audiorouternow/ARN_landingpage_final.mp4, not in git -->
+  <div class="long-demo-section">
+    <video controls preload="none" playsinline
+      poster="thumbnail_fanout.jpg"
+      aria-label="AudioRouterNow explained: routing one audio source to every output on your Mac at once, with volume keys intact">
+      <source src="ARN_landingpage_final.mp4" type="video/mp4">
+      <p>Your browser does not support the video tag. <a href="ARN_landingpage_final.mp4">Download the video</a> instead.</p>
+    </video>
+  </div>
 
   <!-- APP STORE SCREENSHOTS 4.1 -->
   <!-- Images (ss41-*.jpg) live on server only, gitignored binary assets. 2880x1800 landscape. -->
@@ -600,6 +781,53 @@
     </div>
   </div>
 
+  <!-- SCROLL SENTINEL 50% -->
+  <div id="scroll-sentinel-50" aria-hidden="true" style="height:0;overflow:hidden;"></div>
+
+  <!-- FAQ -->
+  <section class="faq-section" aria-label="Frequently asked questions">
+    <h2>Common questions</h2>
+
+    <details class="faq-item" id="faq-1">
+      <summary>I selected my devices but still see &#8220;No routing active&#8221;. What&#8217;s wrong?</summary>
+      <p>Selecting devices (they turn green) sets the destinations.
+         Routing starts when you press the Start button at the top
+         of the app panel. &#8220;No routing active&#8221; is the correct status
+         before you press Start.</p>
+    </details>
+
+    <details class="faq-item" id="faq-2">
+      <summary>Does my setup survive a reboot?</summary>
+      <p>Yes. AudioRouterNow saves your selected outputs and channel assignments when you stop routing.
+         Next time the app starts, your setup is restored exactly as you left it.
+         Launch at Login is also available in the app settings.</p>
+    </details>
+
+    <details class="faq-item" id="faq-3">
+      <summary>Will AudioRouterNow route audio from different apps to different outputs?</summary>
+      <p>No. AudioRouterNow routes one system audio stream to multiple
+         outputs simultaneously. For per-app routing,
+         <a href="https://rogueamoeba.com/loopback/" target="_blank" rel="noopener">Loopback by Rogue Amoeba</a>
+         is the right tool.</p>
+    </details>
+
+    <details class="faq-item" id="faq-4">
+      <summary>Does it work with BlackHole?</summary>
+      <p>Yes. BlackHole devices appear in AudioRouterNow like any
+         other output. If you use BlackHole 64ch, it creates 32
+         stereo pairs, which makes the device list very long.
+         The list scrolls in AudioRouterNow 4.1, so Start and Stop
+         are always reachable at the top.</p>
+    </details>
+
+    <details class="faq-item" id="faq-5">
+      <summary>Is it really free? What&#8217;s the catch?</summary>
+      <p>It&#8217;s free and open source (Apache&nbsp;2.0). There&#8217;s an optional
+         tip jar inside the app. No subscription, no ads, no data
+         collection.</p>
+    </details>
+  </section>
+
   <hr class="section-divider">
 
   <!-- ORIGIN STORY: added 08.09.2026. Wording anchored to facts.md
@@ -613,6 +841,9 @@
       This started because I wanted active studio monitors and a passive pair on an amp running at the same time, off one interface. I assumed macOS had a setting for that. It doesn't. Audio MIDI Setup gets you a Multi-Output Device, but it breaks your volume keys and falls apart every time a device changes. A mixer would have solved it, but I didn't want another box on the desk. So I had this built instead. When it worked, there was no reason to keep it to myself. That's why it's free.
     </p>
   </div>
+
+  <!-- SCROLL SENTINEL 75% -->
+  <div id="scroll-sentinel-75" aria-hidden="true" style="height:0;overflow:hidden;"></div>
 
   <!-- SCOPE NOTE -->
   <p style="max-width:480px;margin:0 auto clamp(4rem,9vw,6rem);padding:0 1.5rem;
@@ -660,17 +891,17 @@
     <p><strong>Impressum</strong></p>
     <p>Mauricio Morkun &nbsp;·&nbsp; Uespelterwee 9 &nbsp;·&nbsp; L-5740 Filsdorf &nbsp;·&nbsp; Luxembourg</p>
     <p><a href="mailto:dev@mauriciomorkun.com">dev@mauriciomorkun.com</a></p>
-    <p style="margin-top:.5rem;margin-bottom:.75rem;font-size:.72rem;color:#333">AudioRouterNow started as <a href="https://github.com/mauriciomorkun/AudioRouterNow" style="color:#3a3a3a;text-decoration:none;border-bottom:1px solid #2a2a2a" target="_blank" rel="noopener">open source (GPL-3.0)</a>. Legacy v3.4.6 available for macOS 11+</p>
+    <p style="margin-top:.5rem;margin-bottom:.75rem;font-size:.72rem;color:#333">AudioRouterNow started as <a href="https://github.com/mauriciomorkun/AudioRouterNow" style="color:#3a3a3a;text-decoration:none;border-bottom:1px solid #2a2a2a" target="_blank" rel="noopener" data-umami-event="github-link">open source (GPL-3.0)</a>. Legacy v3.4.6 available for macOS 11+</p>
     <div class="footer-links">
-      <a href="https://github.com/mauriciomorkun/AudioRouterNow">GitHub</a>
+      <a href="https://github.com/mauriciomorkun/AudioRouterNow" data-umami-event="github-link">GitHub</a>
       <a href="https://twitter.com/mauriciomorkun" target="_blank" rel="noopener">X / Twitter</a>
       <a href="https://github.com/mauriciomorkun/AudioRouterNow/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a>
       <a href="/privacy/">Privacy Policy</a>
       <a href="https://www.buymeacoffee.com/mauriciomorkun">Buy me a coffee ☕</a>
     </div>
 
-    <div class="crypto-donations">
-      <p class="crypto-label">or donate crypto</p>
+    <details class="crypto-donations">
+      <summary class="crypto-label">or donate crypto</summary>
       <div class="crypto-row">
         <div class="crypto-top">
           <span class="crypto-coin">₿</span>
@@ -696,7 +927,7 @@
         </div>
         <div class="crypto-addr">E93EUW1XoUsqjR3ifvydJv93dkc7SoRt2UBdkGbfMTMN</div>
       </div>
-    </div>
+    </details>
   </footer>
 
   <!-- MM Logo -->
@@ -739,6 +970,68 @@
         clearTimeout(t);
         t = setTimeout(function() { b.classList.remove('is-scrolling'); }, 600);
       }, { passive: true });
+    })();
+  </script>
+
+  <!-- Umami tracking: scroll depth, legacy gate, video play events -->
+  <!-- E8: IntersectionObserver for demo.mp4 autoplay pause when off-screen -->
+  <script>
+    (function () {
+      function utrack(name) { if (typeof umami !== 'undefined') { umami.track(name); } }
+
+      // Scroll depth sentinels (25 / 50 / 75%)
+      ['25', '50', '75'].forEach(function (pct) {
+        var el = document.getElementById('scroll-sentinel-' + pct);
+        if (!el || !('IntersectionObserver' in window)) return;
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { utrack('scroll-' + pct); obs.disconnect(); }
+          });
+        }, { threshold: 0.1 });
+        obs.observe(el);
+      });
+
+      // Legacy gate open event
+      var lg = document.getElementById('legacy-gate-details');
+      if (lg) {
+        lg.addEventListener('toggle', function () {
+          if (lg.open) { utrack('legacy-gate-open'); }
+        });
+      }
+
+      // Short demo video: play event + E8 IntersectionObserver (pause when off-screen)
+      var vid = document.querySelector('.demo-section video');
+      if (vid) {
+        vid.addEventListener('play', function () { utrack('video-play'); }, { once: true });
+        if ('IntersectionObserver' in window) {
+          var vidObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                vid.play().catch(function () {});
+              } else {
+                vid.pause();
+              }
+            });
+          }, { threshold: 0.1 });
+          vidObs.observe(vid);
+        }
+      }
+
+      // Long demo video: play event
+      var longvid = document.querySelector('.long-demo-section video');
+      if (longvid) {
+        longvid.addEventListener('play', function () { utrack('long-video-play'); }, { once: true });
+      }
+
+      // FAQ toggle events
+      ['1', '2', '3', '4', '5'].forEach(function (n) {
+        var el = document.getElementById('faq-' + n);
+        if (el) {
+          el.addEventListener('toggle', function () {
+            if (el.open) { utrack('faq-open-' + n); }
+          });
+        }
+      });
     })();
   </script>
 
