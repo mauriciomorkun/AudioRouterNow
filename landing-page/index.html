@@ -647,15 +647,15 @@
 
   </section>
 
-  <!-- DEMO VIDEO -->
-  <!-- Source: demo.mp4 (1.4 MB h264/yuv420p, converted from AppStore demo GIF) -->
-  <!-- File lives on server at /opt/audiorouternow/demo.mp4, not in git (binary media) -->
+  <!-- DEMO VIDEO (temporary: ARN_landingpage_hd1080.mp4 until demo.mp4 is remade) -->
+  <!-- File lives on server at /opt/audiorouternow/ARN_landingpage_hd1080.mp4, not in git -->
+  <!-- TODO: replace with new demo.mp4 (autoplay loop, no controls) once recorded -->
   <div class="demo-section">
-    <video autoplay loop muted playsinline
-      poster="screenshot.webp"
-      aria-label="Demo of AudioRouterNow routing audio to multiple outputs simultaneously">
-      <source src="demo.mp4" type="video/mp4">
-      <img src="screenshot.webp" alt="AudioRouterNow routing to multiple audio outputs" loading="lazy">
+    <video controls preload="none" playsinline
+      poster="thumbnail_fanout.jpg"
+      aria-label="AudioRouterNow explained: routing one audio source to every output on your Mac at once, with volume keys intact">
+      <source src="ARN_landingpage_hd1080.mp4" type="video/mp4">
+      <p>Your browser does not support the video tag. <a href="ARN_landingpage_hd1080.mp4">Download the video</a> instead.</p>
     </video>
   </div>
 
@@ -724,17 +724,6 @@
       </div>
     </a>
     <p class="badge-meta">macOS 14.4+ &nbsp;&middot;&nbsp; Tested on Apple Silicon &nbsp;&middot;&nbsp; Free</p>
-  </div>
-
-  <!-- LONG DEMO VIDEO (E3): click-to-play, 43s explainer -->
-  <!-- File lives on server at /opt/audiorouternow/ARN_landingpage_hd1080.mp4 (1080p), not in git -->
-  <div class="long-demo-section">
-    <video controls preload="none" playsinline
-      poster="thumbnail_fanout.jpg"
-      aria-label="AudioRouterNow explained: routing one audio source to every output on your Mac at once, with volume keys intact">
-      <source src="ARN_landingpage_hd1080.mp4" type="video/mp4">
-      <p>Your browser does not support the video tag. <a href="ARN_landingpage_hd1080.mp4">Download the video</a> instead.</p>
-    </video>
   </div>
 
   <!-- APP STORE SCREENSHOTS 4.1 -->
@@ -974,7 +963,6 @@
   </script>
 
   <!-- Umami tracking: scroll depth, legacy gate, video play events -->
-  <!-- E8: IntersectionObserver for demo.mp4 autoplay pause when off-screen -->
   <script>
     (function () {
       function utrack(name) { if (typeof umami !== 'undefined') { umami.track(name); } }
@@ -999,28 +987,10 @@
         });
       }
 
-      // Short demo video: play event + E8 IntersectionObserver (pause when off-screen)
+      // Demo video play event (click-to-play, temporary until new demo.mp4 is recorded)
       var vid = document.querySelector('.demo-section video');
       if (vid) {
         vid.addEventListener('play', function () { utrack('video-play'); }, { once: true });
-        if ('IntersectionObserver' in window) {
-          var vidObs = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                vid.play().catch(function () {});
-              } else {
-                vid.pause();
-              }
-            });
-          }, { threshold: 0.1 });
-          vidObs.observe(vid);
-        }
-      }
-
-      // Long demo video: play event
-      var longvid = document.querySelector('.long-demo-section video');
-      if (longvid) {
-        longvid.addEventListener('play', function () { utrack('long-video-play'); }, { once: true });
       }
 
       // FAQ toggle events
