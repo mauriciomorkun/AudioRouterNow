@@ -44,10 +44,15 @@ final class VolumeScalingTests: XCTestCase {
         XCTAssertEqual(result, [true, true])
     }
 
-    /// Dieselbe UID wie das Default-Gerät, aber `channelOffset == 2`:
-    /// `kAudioDevicePropertyVolumeScalar` steuert nur das primäre Stereo-Paar,
-    /// Kanal 3/4 braucht `vol` weiterhin als Proxy.
-    func testSameUIDWithChannelOffsetTwoStillAppliesVol() {
+    /// CASE-004-B (Audio-Melder): dieselbe UID wie das Default-Gerät, aber
+    /// ein zweites Kanalpaar (`channelOffset == 2`). `kAudioDevicePropertyVolumeScalar`
+    /// ist GERÄTEWEIT, die Hardware skaliert die gesamte Ausgabe des Geräts. Das
+    /// zweite Paar erbt die Abschwächung also bereits aus der Hardware und darf
+    /// `vol` NICHT zusätzlich in Software bekommen, sonst `vol²`.
+    ///
+    /// Vor dem CASE-004-B-Fix erwartete dieser Test `[false, true]` und hat damit
+    /// genau den gemeldeten Fehler festgenagelt statt ihn zu verhindern.
+    func testSameUIDSecondPairAlsoSkipsSoftwareScaling() {
         let outputs = [
             OutputConfig(uid: defaultUID, channelOffset: 0),
             OutputConfig(uid: defaultUID, channelOffset: 2),
@@ -57,7 +62,41 @@ final class VolumeScalingTests: XCTestCase {
             defaultOutputUID: defaultUID,
             defaultHasHardwareVolume: true
         )
-        XCTAssertEqual(result, [false, true])
+        XCTAssertEqual(result, [false, false],
+                       "Beide Paare desselben Geräts erben den geräteweiten HW-Pegel")
+    }
+
+    /// CASE-004-B exakt in der Konstellation des Audio-Melders: analog 1&2 (`channelOffset 0`)
+    /// und SPDIF 5&6 (`channelOffset 4`) auf demselben Multi-Channel-Interface.
+    /// Beide Paare liegen auf dem Default-Gerät, beide bekommen Faktor 1.0.
+    func testAudioReporterTwoPairsSameInterfaceBothSkipVolume() {
+        let interfaceUID = "AggregateMultiChannelInterface"
+        let outputs = [
+            OutputConfig(uid: interfaceUID, channelOffset: 0),   // analog 1&2
+            OutputConfig(uid: interfaceUID, channelOffset: 4),   // SPDIF 5&6
+        ]
+        let result = FanOutEngine.computeSlotAppliesVol(
+            outputs: outputs,
+            defaultOutputUID: interfaceUID,
+            defaultHasHardwareVolume: true
+        )
+        XCTAssertEqual(result, [false, false],
+                       "SPDIF 5&6 darf nicht vol² abbekommen (gemeldeter 20 dB-Verlust)")
+    }
+
+    /// Software-Volume-Modus auch für das zweite Paar: ohne Hardwareregler trägt
+    /// die Hardware nichts bei, dann brauchen beide Paare `vol`.
+    func testSameUIDSecondPairKeepsVolInSoftwareMode() {
+        let outputs = [
+            OutputConfig(uid: defaultUID, channelOffset: 0),
+            OutputConfig(uid: defaultUID, channelOffset: 4),
+        ]
+        let result = FanOutEngine.computeSlotAppliesVol(
+            outputs: outputs,
+            defaultOutputUID: defaultUID,
+            defaultHasHardwareVolume: false
+        )
+        XCTAssertEqual(result, [true, true])
     }
 
     // MARK: Zuordnung über die UID, nicht über den Index
@@ -105,13 +144,17 @@ final class VolumeScalingTests: XCTestCase {
         XCTAssertEqual(result, [true, true])
     }
 
-    /// Höchstens EIN Slot darf den Faktor 1.0 bekommen.
+    /// Nur Slots AUF DEM Default-Gerät bekommen Faktor 1.0, fremde Geräte nie.
     ///
-    /// Zwei `false` hieße, ein Fan-out-Ziel spielt auf Anschlag: die laute
-    /// Fehlerrichtung. Die Invariante folgt aus dem Dedup-Schlüssel
-    /// `"<uid>:<channelOffset>"` in `appendConfig` und war als Messung am Gerät
-    /// vorgesehen. Hier wird sie zur Prüfung in der Testsuite.
-    func testAtMostOneSlotSkipsVolume() {
+    /// Die ursprüngliche Invariante "höchstens EIN `false`" war an die falsche
+    /// Annahme gebunden, nur das primäre Paar erbe die Hardware-Abschwächung. Mit
+    /// CASE-004-B gilt sie nicht mehr: ein Gerät mit mehreren Paaren hat mehrere
+    /// `false`, und das ist korrekt, weil die geräteweite Hardware jedem dieser
+    /// Paare die Abschwächung liefert. Die eigentliche Sicherheitsaussage bleibt:
+    /// KEIN fremder Slot darf `false` werden (sonst spielt ein reglerloses Ziel
+    /// auf Anschlag). Hier geprüft: zwei Default-Geräte-Paare sind `false`, beide
+    /// Fremdgeräte `true`.
+    func testOnlyDefaultDeviceSlotsSkipVolume() {
         let outputs = [
             OutputConfig(uid: otherUID, channelOffset: 0),
             OutputConfig(uid: defaultUID, channelOffset: 0),
@@ -123,8 +166,18 @@ final class VolumeScalingTests: XCTestCase {
             defaultOutputUID: defaultUID,
             defaultHasHardwareVolume: true
         )
-        XCTAssertEqual(result, [true, false, true, true])
-        XCTAssertEqual(result.filter { !$0 }.count, 1)
+        XCTAssertEqual(result, [true, false, false, true])
+
+        // Jeder `false`-Slot liegt auf dem Default-Gerät (die laute Fehlerrichtung
+        // wäre ein Fremdgerät mit `false`).
+        for (i, applies) in result.enumerated() where !applies {
+            XCTAssertEqual(outputs[i].uid, defaultUID,
+                           "Nur Default-Geräte-Slots dürfen Faktor 1.0 bekommen")
+        }
+        // Kein Fremdgerät spielt auf Anschlag.
+        for (i, config) in outputs.enumerated() where config.uid != defaultUID {
+            XCTAssertTrue(result[i], "Fremdgerät muss vol behalten")
+        }
     }
 
     /// Leere Ausgabeliste: leeres Ergebnis. Nagelt den Grenzfall fest gegen
@@ -194,6 +247,43 @@ final class VolumeScalingTests: XCTestCase {
         let targetSV = FanOutEngine.slotTargetSV(
             vol: 0.3, slotIndex: 1, slotAppliesVol: flags, gain: 1.0)
         XCTAssertEqual(targetSV, 0.3, accuracy: 1e-6)
+    }
+
+    /// CASE-004-B end-to-end durch die Verdrahtung: das zweite Paar desselben
+    /// Geräts (SPDIF 5&6) bei 30 % Systemlautstärke muss Faktor 1.0 liefern, nicht
+    /// 0.3 (vol, der gemeldete Fehler) und nicht 0.09 (vol²).
+    func testSlotTargetSVSecondPairSameDeviceDoesNotApplyVolumeTwice() {
+        // slotAppliesVol wie von computeSlotAppliesVol für [analog 1&2, SPDIF 5&6]
+        // auf dem Default-Gerät: beide false.
+        let flags = [false, false]
+        let spdif = FanOutEngine.slotTargetSV(
+            vol: 0.3, slotIndex: 1, slotAppliesVol: flags, gain: 1.0)
+
+        XCTAssertEqual(spdif, 1.0,
+                       "SPDIF 5&6 darf vol nicht in Software anwenden (geräteweite HW)")
+        XCTAssertNotEqual(spdif, 0.3, "0.3 wäre der gemeldete Abschwächungsfehler")
+        XCTAssertNotEqual(spdif, 0.09, "0.09 ist vol im Quadrat")
+    }
+
+    /// Bug B (transienter Boost beim Hinzufügen/Entfernen eines Paares) hat
+    /// dieselbe Wurzel: beim Aggregate-Rebuild wechselte das betroffene Paar
+    /// kurz zwischen vol² und 1.0. Nach dem Fix trägt ein Default-Geräte-Paar vor
+    /// und nach dem Rebuild denselben konstanten Faktor 1.0, unabhängig davon, ob
+    /// ein weiteres Paar hinzukommt. Ein konstanter Faktor kann keinen Sprung
+    /// erzeugen (dieselbe Lehre wie CASE-004 beim Gerätewechsel).
+    func testSlotTargetSVSecondPairFactorConstantAcrossRebuild() {
+        // Vor dem Hinzufügen des zweiten Paares: nur analog 1&2 auf dem Default.
+        let before = FanOutEngine.slotTargetSV(
+            vol: 0.3, slotIndex: 0, slotAppliesVol: [false], gain: 1.0)
+        // Nach dem Hinzufügen: analog 1&2 plus SPDIF 5&6, beide auf dem Default.
+        let afterPair0 = FanOutEngine.slotTargetSV(
+            vol: 0.3, slotIndex: 0, slotAppliesVol: [false, false], gain: 1.0)
+        let afterPair1 = FanOutEngine.slotTargetSV(
+            vol: 0.3, slotIndex: 1, slotAppliesVol: [false, false], gain: 1.0)
+
+        XCTAssertEqual(before, 1.0)
+        XCTAssertEqual(afterPair0, 1.0, "Paar 1&2 bleibt über den Rebuild konstant")
+        XCTAssertEqual(afterPair1, 1.0, "Paar 5&6 springt nicht auf vol oder vol²")
     }
 
     /// Der Per-Slot-Gain muss in beiden Zweigen multiplikativ bleiben.

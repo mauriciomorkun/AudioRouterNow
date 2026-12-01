@@ -586,9 +586,12 @@ public final class FanOutEngine {
         slotDeviceKeys = resolvableOutputs.map { "\($0.uid):\($0.channelOffset)" }
 
         // CASE-004: pro Slot entscheiden, ob vol in Software anzuwenden ist.
-        // Regel: Default-Output mit Hardware-Volume bekommt Faktor 1.0, seine
-        //        Hardware skaliert vol bereits selbst. Alle anderen Slots
-        //        bekommen vol, sonst spielen reglerlose Ziele auf Anschlag.
+        // Regel: Jeder Slot AUF DEM Default-Output-Gerät mit Hardware-Volume
+        //        bekommt Faktor 1.0, seine geräteweite Hardware skaliert vol
+        //        bereits selbst. Das gilt auch für ein zweites Kanalpaar desselben
+        //        Geräts (CASE-004-B, Audio-Melder, analog 1&2 plus SPDIF 5&6).
+        //        Alle fremden Slots bekommen vol, sonst spielen reglerlose Ziele
+        //        auf Anschlag.
         let defaultHasHW = volumeTracker?.defaultDeviceHasHardwareVolume ?? true
         let slotAppliesVol = Self.computeSlotAppliesVol(
             outputs: resolvableOutputs,
@@ -1399,31 +1402,44 @@ public final class FanOutEngine {
     /// Entscheidet pro Slot, ob der System-Lautstärke-Skalar `vol` zusätzlich
     /// in Software angewendet werden muss.
     ///
-    /// `false` (Faktor 1.0) bekommt ausschließlich der Slot, der das
-    /// Default-Output-Gerät selbst IST und dessen Hardware `vol` bereits
-    /// anwendet. Jede zweite Anwendung ergäbe `vol²`, gemessen 10,5 dB
-    /// Verlust bei 30 % Systemlautstärke (CASE-004).
+    /// `false` (Faktor 1.0) bekommt jeder Slot, der auf dem Default-Output-Gerät
+    /// liegt, dessen Hardware `vol` bereits anwendet. Jede zweite Anwendung ergäbe
+    /// `vol²`, gemessen 10,5 dB Verlust bei 30 % Systemlautstärke (CASE-004).
     ///
-    /// Zugeordnet wird über `uid == defaultOutputUID && channelOffset == 0`,
-    /// NICHT über den Slot-Index: gewinnt ein anderes Gerät die Master-Rolle,
-    /// stehen dessen Slots zuerst. `channelOffset == 0` ist nötig, weil
-    /// `kAudioDevicePropertyVolumeScalar` nur das primäre Stereo-Paar steuert,
-    /// Kanal 3/4 desselben Geräts braucht `vol` weiterhin als Proxy.
+    /// Zugeordnet wird über `uid == defaultOutputUID`, NICHT über den Slot-Index
+    /// und NICHT über `channelOffset`: gewinnt ein anderes Gerät die Master-Rolle,
+    /// stehen dessen Slots zuerst, die UID bleibt der verlässliche Bezug.
+    ///
+    /// `channelOffset` wird bewusst ignoriert (CASE-004-B, gemeldet vom
+    /// Audio-Melder für ein Multi-Channel-Interface mit zwei Paaren, analog 1&2 und
+    /// SPDIF 5&6). `kAudioDevicePropertyVolumeScalar` ist der GERÄTEWEITE
+    /// Hardware-Pegel: die Hardware skaliert damit die gesamte Ausgabe des Geräts,
+    /// jedes Kanalpaar eingeschlossen. Ein zweites Paar auf demselben Gerät erbt
+    /// diese Abschwächung also bereits aus der Hardware. Bekäme es zusätzlich `vol`
+    /// in Software, wäre es `vol²` und damit um bis zu 20 dB zu leise. Die frühere
+    /// Annahme, `VolumeScalar` steuere nur das primäre Stereo-Paar und Kanal 3/4
+    /// brauche `vol` als Proxy, war nie am Gerät belegt und ist durch diese Meldung
+    /// widerlegt.
+    ///
+    /// Folge: auf einem Gerät mit mehreren Paaren bekommen MEHRERE Slots den
+    /// Faktor 1.0. Das ist korrekt und nicht die laute Fehlerrichtung, denn für
+    /// jeden dieser Slots liefert die geräteweite Hardware die Abschwächung selbst.
+    /// Fremde Geräte sind davon unberührt und behalten `vol`.
     ///
     /// Im Software-Volume-Modus (`defaultHasHardwareVolume == false`) trägt die
-    /// Hardware nichts bei, dann bekommt auch der Default-Slot `vol`, sonst
-    /// wirkte der Systemregler gar nicht mehr.
+    /// Hardware nichts bei, dann bekommt auch jeder Default-Geräte-Slot `vol`,
+    /// sonst wirkte der Systemregler gar nicht mehr.
     ///
     /// - Returns: Array in der Reihenfolge von `outputs`. `true` = `vol`
-    ///   anwenden (bisheriges Verhalten), `false` = Faktor 1.0.
+    ///   anwenden (Fremdgerät oder Software-Volume-Modus), `false` = Faktor 1.0.
     nonisolated static func computeSlotAppliesVol(
         outputs: [OutputConfig],
         defaultOutputUID: String,
         defaultHasHardwareVolume: Bool
     ) -> [Bool] {
         outputs.map { config in
-            let isDefaultMain = config.uid == defaultOutputUID && config.channelOffset == 0
-            if isDefaultMain && defaultHasHardwareVolume { return false }
+            let isDefaultDevice = config.uid == defaultOutputUID
+            if isDefaultDevice && defaultHasHardwareVolume { return false }
             return true
         }
     }

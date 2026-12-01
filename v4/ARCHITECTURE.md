@@ -125,9 +125,14 @@ pro Slot in `FanOutEngine.computeSlotAppliesVol`, die Anwendung in
 
 Zwei Punkte, die beim Ändern dieser Stelle zu kennen sind:
 
-- Die Zuordnung läuft über `uid` plus `channelOffset`, **nicht** über den
-  Slot-Index. Gewinnt ein fremdes Gerät die Master-Rolle im Aggregate, stehen
-  dessen Slots vorn.
+- Die Zuordnung läuft über `uid`, **nicht** über den Slot-Index und **nicht**
+  über `channelOffset`. Gewinnt ein fremdes Gerät die Master-Rolle im Aggregate,
+  stehen dessen Slots vorn, die UID bleibt der verlässliche Bezug.
+- `kAudioDevicePropertyVolumeScalar` ist **geräteweit** (CASE-004-B): hat ein
+  Gerät mehrere Kanalpaare (z. B. analog 1&2 plus SPDIF 5&6), erbt jedes Paar die
+  Hardware-Abschwächung. Deshalb bekommen **alle** Slots dieses Geräts Faktor
+  1.0, nicht nur das primäre Paar. Die frühere Annahme, nur Kanal 1&2 sei
+  betroffen, war nie am Gerät belegt und wurde durch eine Nutzermeldung widerlegt.
 - **Stummschaltung ist hier als `volumeScale == 0` codiert**, es gibt keinen
   eigenen Mute-Zustand. Deshalb enthält `effectiveVolume` einen ausdrücklichen
   Zweig dafür. Ohne ihn hinge die Stille auf dem Default-Gerät allein am
