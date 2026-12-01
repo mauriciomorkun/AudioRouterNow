@@ -90,6 +90,14 @@ struct MenuBarView: View {
                 deviceListSection(ui)
             }
             .frame(maxHeight: 400)
+            // Scroller ausblenden: der Overlay-Scroller lag rechts innerhalb der
+            // ScrollView-Bounds und verdeckte die rechten 14 pt Padding, während
+            // links die vollen 14 pt sichtbar blieben. Das wirkte asymmetrisch
+            // eingerückt (UI-Melder, Tahoe 26.7.3). Der Overlay-Scroller reserviert
+            // keine Layoutbreite; Ausblenden stellt die Symmetrie her, Scrollen
+            // per Trackpad/Rad bleibt möglich. ScrollView-Bounds, maxHeight und
+            // der Footer außerhalb des ScrollViews bleiben unverändert.
+            .scrollIndicators(.hidden)
 
             Divider()
 

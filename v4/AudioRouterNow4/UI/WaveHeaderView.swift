@@ -118,11 +118,18 @@ struct WaveHeaderView: View {
                     let samples = frame.samples.map(WaveformGeometry.sanitize)
                     if !samples.isEmpty {
                         let scale = size.height * 0.30   // ±30% von Mitte = 60% der Höhe genutzt
-                        // Spaltenbreite aus der GELIEFERTEN Menge, nicht aus der
-                        // angeforderten: der Ring gibt höchstens seine Kapazität
-                        // her. Die n Spalten spannen n-1 Schritte über die Breite,
-                        // die letzte sitzt damit genau am rechten Rand.
-                        let step = size.width / CGFloat(max(1, samples.count - 1))
+                        // Spaltenbreite über `visibleColumns - 1`. So sitzt die
+                        // letzte SICHTBARE Spalte (Index visibleColumns - 1) genau
+                        // am rechten Rand und die zusätzlich angeforderte
+                        // Reservespalte (Index visibleColumns) einen Schritt
+                        // jenseits des Randes. Beim Links-Versatz rückt sie in den
+                        // sonst leeren Randstreifen nach, statt eine Lücke zu
+                        // lassen. Teilte man durch `samples.count - 1` (früher) oder
+                        // durch `visibleColumns`, säße die Reserve am Rand statt
+                        // dahinter und rechts bliebe eine sichtbare Lücke
+                        // (UI-Melder, Tahoe 26.7.3). Siehe WaveformGeometry.columnStep.
+                        let step = WaveformGeometry.columnStep(
+                            width: size.width, visibleColumns: visibleColumns)
                         // Teilpixel-Versatz gegen das Ruckeln: pro Callback trifft
                         // genau eine Spalte ein, bei 86 Callbacks/s und 60 Bildern/s
                         // ist das kein ganzzahliges Verhältnis. Ohne den Bruchteil
@@ -249,7 +256,12 @@ struct WaveHeaderView: View {
                 .foregroundStyle(intensity > 0.5 ? ARNColor.accent : Color.secondary)
             Text("AudioRouterNow")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.primary)
+                // Feste Farbe statt `.primary`: `.primary` ist eine Vibrancy-Farbe
+                // und löst unter Tahoes Liquid-Glass-Material im MenuBarExtra-Panel
+                // zu Dunkel auf, der Titel verschwand dann auf dem fast schwarzen
+                // Header-Gradient (UI-Melder, Tahoe 26.7.3). Der Header ist in beiden
+                // Zuständen dunkelgrün, Weiß hat dort immer Kontrast.
+                .foregroundStyle(.white)
         }
         .padding(.horizontal, 14)
         .padding(.top, 12)

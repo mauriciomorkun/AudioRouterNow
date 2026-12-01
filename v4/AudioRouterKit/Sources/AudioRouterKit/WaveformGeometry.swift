@@ -76,4 +76,30 @@ public enum WaveformGeometry {
         // das Ergebnis kann die Schleife nicht nicht-endlich verlassen.
         return amplitude
     }
+
+    /// Spaltenbreite der Oszilloskop-Darstellung.
+    ///
+    /// Der Aufrufer fordert `visibleColumns + 1` Spalten an (die eine extra ist
+    /// die Reservespalte) und zeichnet sie an den Indizes `0 ... visibleColumns`.
+    /// Geteilt wird durch `visibleColumns - 1`, damit die letzte SICHTBARE Spalte
+    /// (Index `visibleColumns - 1`) genau am rechten Rand (`width`) sitzt und die
+    /// Reservespalte (Index `visibleColumns`) bei `width + step`, also genau einen
+    /// Schritt JENSEITS des Randes. Beim Teilpixel-Versatz nach links (gegen das
+    /// Ruckeln) rueckt diese Reservespalte in den sonst freien Streifen am rechten
+    /// Rand und fuellt ihn; bei kleinem Versatz ragt sie ueber den Rand und wird
+    /// vom Clip beschnitten. So bleibt der rechte Rand in jeder Phase gedeckt.
+    ///
+    /// Teilte man stattdessen durch `samples.count - 1` (frueher) oder durch
+    /// `visibleColumns`, saesse die Reservespalte bei `width` statt dahinter und
+    /// wanderte mit allen anderen nach links; der rechte Streifen bliebe sichtbar
+    /// leer (UI-Melder, Tahoe 26.7.3).
+    ///
+    /// - Parameters:
+    ///   - width: Breite der Zeichenflaeche in Punkten (muss endlich, > 0 sein).
+    ///   - visibleColumns: Zahl der sichtbaren Spalten. Der Divisor
+    ///     `visibleColumns - 1` wird auf >= 1 geklemmt (schmale Flaechen).
+    /// - Returns: Endliche, positive Spaltenbreite.
+    public static func columnStep(width: CGFloat, visibleColumns: Int) -> CGFloat {
+        width / CGFloat(Swift.max(1, visibleColumns - 1))
+    }
 }
