@@ -77,29 +77,34 @@ public enum WaveformGeometry {
         return amplitude
     }
 
-    /// Spaltenbreite der Oszilloskop-Darstellung.
+    /// Spaltenbreite der Oszilloskop-Darstellung (rechtsbuendig verankert).
     ///
-    /// Der Aufrufer fordert `visibleColumns + 1` Spalten an (die eine extra ist
-    /// die Reservespalte) und zeichnet sie an den Indizes `0 ... visibleColumns`.
-    /// Geteilt wird durch `visibleColumns - 1`, damit die letzte SICHTBARE Spalte
-    /// (Index `visibleColumns - 1`) genau am rechten Rand (`width`) sitzt und die
-    /// Reservespalte (Index `visibleColumns`) bei `width + step`, also genau einen
-    /// Schritt JENSEITS des Randes. Beim Teilpixel-Versatz nach links (gegen das
-    /// Ruckeln) rueckt diese Reservespalte in den sonst freien Streifen am rechten
-    /// Rand und fuellt ihn; bei kleinem Versatz ragt sie ueber den Rand und wird
-    /// vom Clip beschnitten. So bleibt der rechte Rand in jeder Phase gedeckt.
+    /// Die Kurve ist ein scrollendes Oszilloskop: der NEUESTE Messwert kommt
+    /// rechts herein, aeltere wandern nach links hinaus. ``WaveformBridge/frame``
+    /// liefert die Paare chronologisch (oldest -> newest), das NEUESTE steht am
+    /// letzten Index. Der Aufrufer fordert `visibleColumns + 1` Paare an; das
+    /// eine zusaetzliche Paar sitzt LINKS (ein aelterer Wert) und deckt den
+    /// linken Rand ab, waehrend die Kurve nach links driftet.
     ///
-    /// Teilte man stattdessen durch `samples.count - 1` (frueher) oder durch
-    /// `visibleColumns`, saesse die Reservespalte bei `width` statt dahinter und
-    /// wanderte mit allen anderen nach links; der rechte Streifen bliebe sichtbar
-    /// leer (UI-Melder, Tahoe 26.7.3).
+    /// `visibleColumns` Spalten spannen genau `visibleColumns` Intervalle ueber
+    /// die Breite, also ist die Spaltenbreite `width / visibleColumns`. Der
+    /// Aufrufer verankert die NEUESTE Spalte am rechten Rand (`x = width`) und
+    /// legt jede aeltere Spalte `step` weiter links. Mit dem Teilpixel-Versatz
+    /// nach rechts (`+ phase * step`, gegen das Ruckeln) sitzt die neueste Spalte
+    /// bei `width + shift >= width`: der rechte Rand ist damit in JEDER Phase
+    /// durch eine Spalte gedeckt, die ueberstehende Flaeche beschneidet der Clip.
+    ///
+    /// Die fruehere Fassung teilte durch `visibleColumns - 1` und versetzte nach
+    /// links; dadurch landete die neueste Spalte bei `width + step - shift > width`
+    /// und wurde IMMER weggeclippt. Der neueste Messwert war nie zu sehen und am
+    /// rechten Rand blieb ein `shift`-breiter Leerstreifen (UI-Melder, Tahoe 26.7.3).
     ///
     /// - Parameters:
     ///   - width: Breite der Zeichenflaeche in Punkten (muss endlich, > 0 sein).
     ///   - visibleColumns: Zahl der sichtbaren Spalten. Der Divisor
-    ///     `visibleColumns - 1` wird auf >= 1 geklemmt (schmale Flaechen).
+    ///     `visibleColumns` wird auf >= 1 geklemmt (schmale Flaechen).
     /// - Returns: Endliche, positive Spaltenbreite.
     public static func columnStep(width: CGFloat, visibleColumns: Int) -> CGFloat {
-        width / CGFloat(Swift.max(1, visibleColumns - 1))
+        width / CGFloat(Swift.max(1, visibleColumns))
     }
 }

@@ -107,35 +107,33 @@ struct WaveHeaderView: View {
                     // ── Oszilloskop: echte IOProc-Samples ────────────────
                     // 2pt pro Sample-Spalte (320pt → 160 Samples ≈ 1,9 s Audio).
                     let visibleColumns = max(1, Int(size.width / 2))
-                    // Eine Spalte mehr als sichtbar anfordern: die Zeichnung wird
-                    // gleich um einen Bruchteil einer Spalte nach links versetzt
-                    // und wandert dabei vom rechten Rand weg. Die Reservespalte
-                    // sitzt genau am Rand und rückt nach, ohne sie klaffte dort
-                    // eine ganze Spalte plus Versatz.
+                    // Eine Spalte mehr als sichtbar anfordern. Der Frame liefert
+                    // oldest -> newest; das zusätzliche (älteste) Paar sitzt LINKS
+                    // und deckt den linken Rand, während die Kurve nach links driftet.
                     let frame = controller.waveformFrame(count: visibleColumns + 1)
                     // CASE-003: Härten, BEVOR aus den Werten Koordinaten werden.
                     // Der Ring kann ±Infinity enthalten, siehe WaveformGeometry.
                     let samples = frame.samples.map(WaveformGeometry.sanitize)
                     if !samples.isEmpty {
                         let scale = size.height * 0.30   // ±30% von Mitte = 60% der Höhe genutzt
-                        // Spaltenbreite über `visibleColumns - 1`. So sitzt die
-                        // letzte SICHTBARE Spalte (Index visibleColumns - 1) genau
-                        // am rechten Rand und die zusätzlich angeforderte
-                        // Reservespalte (Index visibleColumns) einen Schritt
-                        // jenseits des Randes. Beim Links-Versatz rückt sie in den
-                        // sonst leeren Randstreifen nach, statt eine Lücke zu
-                        // lassen. Teilte man durch `samples.count - 1` (früher) oder
-                        // durch `visibleColumns`, säße die Reserve am Rand statt
-                        // dahinter und rechts bliebe eine sichtbare Lücke
-                        // (UI-Melder, Tahoe 26.7.3). Siehe WaveformGeometry.columnStep.
+                        // Spaltenbreite `width / visibleColumns`: die sichtbaren
+                        // Spalten spannen genau `visibleColumns` Intervalle über die
+                        // Breite. Die NEUESTE Spalte (letzter Index) wird gleich am
+                        // rechten Rand verankert, jede ältere `step` weiter links.
+                        // Siehe WaveformGeometry.columnStep.
                         let step = WaveformGeometry.columnStep(
                             width: size.width, visibleColumns: visibleColumns)
                         // Teilpixel-Versatz gegen das Ruckeln: pro Callback trifft
                         // genau eine Spalte ein, bei 86 Callbacks/s und 60 Bildern/s
                         // ist das kein ganzzahliges Verhältnis. Ohne den Bruchteil
                         // springt die Kurve abwechselnd um eine und um zwei Spalten.
-                        // Mit ihm läuft sie zwischen zwei Callbacks weiter.
+                        // Mit ihm läuft sie zwischen zwei Callbacks weiter. Der
+                        // Versatz geht nach RECHTS: die neueste Spalte sitzt bei
+                        // `width + shift >= width`, der rechte Rand bleibt in jeder
+                        // Phase gedeckt (der Überstand wird geclippt).
                         let shift = CGFloat(frame.phase) * step
+                        // Index der neuesten Spalte (Frame ist oldest -> newest).
+                        let newestIndex = samples.count - 1
 
                         // Normalisierung: grösste Absolut-Amplitude (|max| bzw.
                         // |min|) über den GESAMTEN Snapshot bestimmen. Diese dient
@@ -157,7 +155,12 @@ struct WaveHeaderView: View {
                         // (±Halbwellen um die Nulllinie, wie in Logic/Audacity).
                         var path = Path()
                         for (i, sample) in samples.enumerated() {
-                            let x = CGFloat(i) * step
+                            // Rechtsbündig: die neueste Spalte sitzt bei `width`,
+                            // jede ältere `step` weiter links. Der Rechts-Versatz
+                            // (translateBy weiter unten) schiebt sie dann ins
+                            // Teilpixel, sodass die neueste Spalte den rechten Rand
+                            // deckt, statt eine Lücke zu lassen.
+                            let x = size.width - CGFloat(newestIndex - i) * step
                             if isSilence {
                                 // Stille: dünner 1pt-Strich exakt an der Nulllinie.
                                 path.move(to: CGPoint(x: x, y: midY - 0.5))
@@ -193,10 +196,13 @@ struct WaveHeaderView: View {
                         // enden mit der Kopie. Die Nulllinie ist ohnehin schon
                         // gezeichnet und bleibt deshalb ortsfest, ebenso der
                         // Idle-Zweig im else. Geclippt wird VOR dem Verschieben,
-                        // sonst ragte die Reservespalte über den Rand hinaus.
+                        // sonst ragte die neueste Spalte über den rechten Rand hinaus.
                         var wave = ctx
                         wave.clip(to: Path(CGRect(origin: .zero, size: size)))
-                        wave.translateBy(x: -shift, y: 0)
+                        // Versatz nach RECHTS (+shift): die neueste Spalte (bei `width`)
+                        // rückt auf `width + shift >= width` und deckt damit den rechten
+                        // Rand in jeder Phase; der Überstand fällt in den Clip.
+                        wave.translateBy(x: shift, y: 0)
 
                         // Glow: energie-skalierter Blur-Schein hinter der Waveform
                         if state.isActive, energy > 0.02, !isSilence {
