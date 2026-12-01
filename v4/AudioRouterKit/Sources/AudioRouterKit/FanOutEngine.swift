@@ -324,7 +324,7 @@ public final class FanOutEngine {
         //     Aggregate (zweiter IOProc → doppeltes Audio).
         // Identitätsvergleich deckt BEIDE Fälle ab.
         guard status == .routing, let uuid = tapUUID, uuid == expectedUUID else {
-            logger.debug("K1: updateOutputs abandoned — tap identity changed or status no longer routing")
+            logger.debug("K1: updateOutputs abandoned: tap identity changed or status no longer routing")
             return
         }
 
@@ -363,7 +363,7 @@ public final class FanOutEngine {
         // Global-Tap einfließen (Feedback-Loop).
         let excludeList: [AudioObjectID] = Self.ownProcessObjectID().map { [$0] } ?? []
         if excludeList.isEmpty {
-            logger.warning("FanOutEngine: eigene PID nicht zu AudioObjectID auflösbar — Tap ohne Exclude-Liste (Feedback-Loop möglich!)")
+            logger.warning("FanOutEngine: eigene PID nicht zu AudioObjectID auflösbar: Tap ohne Exclude-Liste (Feedback-Loop möglich!)")
         }
         let tapDescription = CATapDescription(
             stereoGlobalTapButExcludeProcesses: excludeList
@@ -374,7 +374,7 @@ public final class FanOutEngine {
         // Quelle am Tap muten, der Direct-IOProc übernimmt die Wiedergabe für
         // ALLE Outputs inkl. Default-Output. Kein paralleler nativer Signalweg.
         tapDescription.muteBehavior = .mutedWhenTapped
-        tapDescription.name = "AudioRouterNow Global Tap (Fan-out — muted at source)"
+        tapDescription.name = "AudioRouterNow Global Tap (Fan-out, muted at source)"
 
         // ── Schritt 2: Process Tap erzeugen ─────────────────────────────
         var newTapID = AudioObjectID(kAudioObjectUnknown)
@@ -531,7 +531,7 @@ public final class FanOutEngine {
         let resolvableOutputs = allOutputs.filter { Self.deviceIDForUID($0.uid) != nil }
         let skippedCount = allOutputs.count - resolvableOutputs.count
         if skippedCount > 0 {
-            diagLogger.warning("L1: \(skippedCount, privacy: .public) output(s) unavailable — skipped for this session")
+            diagLogger.warning("L1: \(skippedCount, privacy: .public) output(s) unavailable, skipped for this session")
         }
 
         // ── Schritt 3: Privates Aggregate Device ────────────────────────
