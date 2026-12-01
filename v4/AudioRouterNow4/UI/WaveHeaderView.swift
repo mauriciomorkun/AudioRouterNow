@@ -253,7 +253,12 @@ struct WaveHeaderView: View {
     private var titleOverlay: some View {
         HStack(spacing: 7) {
             Image(systemName: "waveform")
-                .foregroundStyle(intensity > 0.5 ? ARNColor.accent : Color.secondary)
+                // Fixed opacity-white instead of Color.secondary: Color.secondary is
+                // Vibrancy-based and can resolve to dark on the dark header gradient
+                // under Tahoe Liquid Glass (same issue as the title's former .primary),
+                // making the icon invisible. White with reduced opacity is stable and
+                // gives the icon a slightly lower weight than the full-white title.
+                .foregroundStyle(intensity > 0.5 ? ARNColor.accent : .white.opacity(0.6))
             Text("AudioRouterNow")
                 .font(.system(size: 13, weight: .semibold))
                 // Feste Farbe statt `.primary`: `.primary` ist eine Vibrancy-Farbe
