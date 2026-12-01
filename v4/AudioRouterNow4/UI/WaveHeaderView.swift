@@ -116,10 +116,10 @@ struct WaveHeaderView: View {
                     let samples = frame.samples.map(WaveformGeometry.sanitize)
                     if !samples.isEmpty {
                         let scale = size.height * 0.30   // ±30% von Mitte = 60% der Höhe genutzt
-                        // Spaltenbreite `width / visibleColumns`: die sichtbaren
-                        // Spalten spannen genau `visibleColumns` Intervalle über die
-                        // Breite. Die NEUESTE Spalte (letzter Index) wird gleich am
-                        // rechten Rand verankert, jede ältere `step` weiter links.
+                        // Spaltenbreite `width / (visibleColumns - 1)`: die letzte
+                        // sichtbare Spalte (Index visibleColumns - 1) sitzt damit bei
+                        // Drawing-x `width`, die Reserve-Spalte (Index visibleColumns)
+                        // bei `width + step`. Spalte i liegt links davon bei `i * step`.
                         // Siehe WaveformGeometry.columnStep.
                         let step = WaveformGeometry.columnStep(
                             width: size.width, visibleColumns: visibleColumns)
@@ -128,12 +128,10 @@ struct WaveHeaderView: View {
                         // ist das kein ganzzahliges Verhältnis. Ohne den Bruchteil
                         // springt die Kurve abwechselnd um eine und um zwei Spalten.
                         // Mit ihm läuft sie zwischen zwei Callbacks weiter. Der
-                        // Versatz geht nach RECHTS: die neueste Spalte sitzt bei
-                        // `width + shift >= width`, der rechte Rand bleibt in jeder
-                        // Phase gedeckt (der Überstand wird geclippt).
+                        // Versatz geht nach LINKS (translateBy mit -shift): die Kurve
+                        // driftet nach links, der neueste Messwert kommt von rechts
+                        // herein (korrekte Scroll-Richtung).
                         let shift = CGFloat(frame.phase) * step
-                        // Index der neuesten Spalte (Frame ist oldest -> newest).
-                        let newestIndex = samples.count - 1
 
                         // Normalisierung: grösste Absolut-Amplitude (|max| bzw.
                         // |min|) über den GESAMTEN Snapshot bestimmen. Diese dient
@@ -155,12 +153,14 @@ struct WaveHeaderView: View {
                         // (±Halbwellen um die Nulllinie, wie in Logic/Audacity).
                         var path = Path()
                         for (i, sample) in samples.enumerated() {
-                            // Rechtsbündig: die neueste Spalte sitzt bei `width`,
-                            // jede ältere `step` weiter links. Der Rechts-Versatz
-                            // (translateBy weiter unten) schiebt sie dann ins
-                            // Teilpixel, sodass die neueste Spalte den rechten Rand
-                            // deckt, statt eine Lücke zu lassen.
-                            let x = size.width - CGFloat(newestIndex - i) * step
+                            // Linksbuendig: Spalte i sitzt bei Drawing-x `i * step`.
+                            // Die letzte sichtbare Spalte (Index visibleColumns - 1)
+                            // liegt damit bei `width`, die Reserve-Spalte (Index
+                            // visibleColumns) bei `width + step`. Der Links-Versatz
+                            // (translateBy weiter unten) schiebt alles ins Teilpixel,
+                            // sodass zusammen mit lineWidth == step der rechte Rand in
+                            // jeder Phase gedeckt bleibt.
+                            let x = CGFloat(i) * step
                             if isSilence {
                                 // Stille: dünner 1pt-Strich exakt an der Nulllinie.
                                 path.move(to: CGPoint(x: x, y: midY - 0.5))
@@ -199,10 +199,15 @@ struct WaveHeaderView: View {
                         // sonst ragte die neueste Spalte über den rechten Rand hinaus.
                         var wave = ctx
                         wave.clip(to: Path(CGRect(origin: .zero, size: size)))
-                        // Versatz nach RECHTS (+shift): die neueste Spalte (bei `width`)
-                        // rückt auf `width + shift >= width` und deckt damit den rechten
-                        // Rand in jeder Phase; der Überstand fällt in den Clip.
-                        wave.translateBy(x: shift, y: 0)
+                        // Versatz nach LINKS (-shift): alle Spalten driften zwischen
+                        // zwei Callbacks nach links (korrekte Scroll-Richtung, der
+                        // neueste Messwert kommt von rechts herein). Die letzte
+                        // sichtbare Spalte (bei `width`) rueckt auf `width - shift`,
+                        // die Reserve-Spalte (bei `width + step`) auf
+                        // `width + step - shift`. Zusammen mit lineWidth == step deckt
+                        // erstere den rechten Rand fuer shift <= step/2, letztere fuer
+                        // shift >= step/2; der Ueberstand faellt in den Clip.
+                        wave.translateBy(x: -shift, y: 0)
 
                         // Glow: energie-skalierter Blur-Schein hinter der Waveform
                         if state.isActive, energy > 0.02, !isSilence {
@@ -213,7 +218,14 @@ struct WaveHeaderView: View {
                         }
                         let waveColor = ARNColor.accent
                             .opacity(0.85 * max(0.1, intensity))
-                        wave.stroke(path, with: .color(waveColor), lineWidth: 1.5)
+                        // lineWidth == step: jede Spalte ist genau so breit wie ihr
+                        // Abstand zur naechsten. Dadurch bleibt zwischen den Spalten
+                        // keine Luecke, und am rechten Rand deckt entweder die letzte
+                        // sichtbare Spalte (shift <= step/2, rechter Balkenrand bei
+                        // width - shift + step/2 >= width) oder die Reserve-Spalte
+                        // (shift >= step/2, linker Balkenrand bei width + step/2 - shift
+                        // <= width) den Pixel bei `width` ab.
+                        wave.stroke(path, with: .color(waveColor), lineWidth: step)
                     }
                 } else {
                     // Bezugswert fallen lassen, sonst startete die Kurve beim
