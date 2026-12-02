@@ -7,38 +7,57 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03B728D3D76E65F5C8377452 /* OutputLimitsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7CDC7CC69562787EE39FCF5 /* OutputLimitsTests.swift */; };
 		065F6E25379212B086A79456 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 8C5C2457054F5D487E24DED9 /* README.md */; };
 		0CCBC3EA7574CE8AC3FD5878 /* RoutingControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F846B0D609C9CD99B0D6F8 /* RoutingControls.swift */; };
+		0F2375D314A05F2EBF2086CB /* SoloSlotRangeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C2C99DDD62EF5E834C8D158 /* SoloSlotRangeTests.swift */; };
 		13E69707240F7ECC1C33631A /* EngineController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79DF8597C2793331AC6C3E10 /* EngineController.swift */; };
+		193B1C6C45F6703C85DBDC3F /* SRListenerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E47C48564D0DAC14B6F53EF /* SRListenerTests.swift */; };
 		25FE9F12EC074F1DEFB24802 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9070C5CFF77A6BF32DE051 /* OnboardingView.swift */; };
 		2EDF2FAC2EF5208A2C40C5BA /* TipJarStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BD8323DEC9F4BE9321B532D /* TipJarStore.swift */; };
 		39666A0D7018B0EB76CA5C33 /* WaveformGeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0144CF34096FC403A86CD3A4 /* WaveformGeometryTests.swift */; };
+		3D20A20889BE15D6304FEC62 /* VolumeScalingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0D39B4B5A75083A5E5E122 /* VolumeScalingTests.swift */; };
 		3F46993CF89A935CCA620B10 /* WaveHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF60009A2D3E78F787E2A27 /* WaveHeaderView.swift */; };
+		53159D2C91459D928E2030DB /* WaveEnergyMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A15A936EE609AF280EE9E83 /* WaveEnergyMathTests.swift */; };
 		604A0CBD3B3ED10613523F12 /* AudioRouterNowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB266406160BB3741B5FE42 /* AudioRouterNowApp.swift */; };
+		68E7D35963A2335E6CC9998D /* ExclusiveRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E243647C7722F28984F4EDAA /* ExclusiveRoutingTests.swift */; };
+		701CA10551FA036E3232F720 /* WaveformPhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD142B4EEB308C692F97C797 /* WaveformPhaseTests.swift */; };
 		70FB468AF09A0C617CDCF600 /* DeviceCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26551DEE2CC0C9EC56EBD85D /* DeviceCardView.swift */; };
 		7115531B94BA0E9DF2DA87A6 /* AudioRouterKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B98FDB53F61010BF230A941C /* AudioRouterKitTests.swift */; };
 		7EF9EF1FB2D68DD07B41E847 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 014FD48878E629F533B86187 /* Assets.xcassets */; };
 		830B2A0485BB02ABF88D5200 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D53535CC9DE7CBE38BAABD0E /* PrivacyInfo.xcprivacy */; };
 		997CA0C300EED3D2E124D5F7 /* WaveClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCFA42955CC57D9D2C8DEBAB /* WaveClock.swift */; };
 		9DEE30D68FA6AE19047C4E4D /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 631476EA35031D21D3106EBD /* Theme.swift */; };
+		A3E6C8EE7C351831EFAD3A3C /* FooterTipsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BEB365C44C57A8FD49D4DC5 /* FooterTipsTests.swift */; };
+		AE0025555EF833ED8BF36EE2 /* SoloGainTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D44FC761280BBF66CD4B4CC /* SoloGainTests.swift */; };
 		AF57C12BF149965A25477D90 /* TipJarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CED67DB0AB6D1756E378170 /* TipJarView.swift */; };
 		B8389104B9AB2E8FA8D0A6E1 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1ECF3D80DBFF34C85BB47CDA /* MenuBarView.swift */; };
 		B920DDB6A84F690C96624D61 /* AudioRouterNow.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 35BC3881509937A6F008735A /* AudioRouterNow.storekit */; };
+		C0B24AE534AA9095CD0D790A /* AddDeviceMenuModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AA99B6274576229A97CFA1 /* AddDeviceMenuModelTests.swift */; };
 		C2B0674831C4A95053E191BC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49B89F76CABE326345D32E6 /* AppDelegate.swift */; };
+		CB53A9A93B7166BEAC681BAD /* PeakMetersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DF402AB77A9FFA8C3D2957 /* PeakMetersTests.swift */; };
+		E3C11FC20E2DC41F77BE9905 /* ScrollViewFixer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BDD80A965E91AEADB7DF01 /* ScrollViewFixer.swift */; };
 		E7B291523E5F9BF03535CA0A /* AudioRouterKit in Frameworks */ = {isa = PBXBuildFile; productRef = EBD933CC0F28D96A5245FFB9 /* AudioRouterKit */; };
 		EB46DF71A16D1A91383FA3CD /* SlotGainsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 700AEE35540E72ACC1C86503 /* SlotGainsTests.swift */; };
+		F468C1F0476F84D537824F25 /* VolumeFreezeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED25EC2DF338E249FBFEBE9 /* VolumeFreezeTests.swift */; };
 		F746F193A19323256CEA2453 /* AudioRouterKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AC03CDD32B47CECC1FC638E /* AudioRouterKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0144CF34096FC403A86CD3A4 /* WaveformGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformGeometryTests.swift; sourceTree = "<group>"; };
 		014FD48878E629F533B86187 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		06DF402AB77A9FFA8C3D2957 /* PeakMetersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakMetersTests.swift; sourceTree = "<group>"; };
+		0D44FC761280BBF66CD4B4CC /* SoloGainTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloGainTests.swift; sourceTree = "<group>"; };
+		1A15A936EE609AF280EE9E83 /* WaveEnergyMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveEnergyMathTests.swift; sourceTree = "<group>"; };
 		1ECF3D80DBFF34C85BB47CDA /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		26551DEE2CC0C9EC56EBD85D /* DeviceCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceCardView.swift; sourceTree = "<group>"; };
 		2888E63CBAE6EB83B79D12D6 /* AudioRouterNow4.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AudioRouterNow4.xcconfig; sourceTree = "<group>"; };
+		2C2C99DDD62EF5E834C8D158 /* SoloSlotRangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoloSlotRangeTests.swift; sourceTree = "<group>"; };
 		3135543B5EFB799118FADD04 /* AudioRouterNow4-Debug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "AudioRouterNow4-Debug.entitlements"; sourceTree = "<group>"; };
 		351B993715D113FB2C7CEA9F /* AudioRouterNow4.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AudioRouterNow4.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		35BC3881509937A6F008735A /* AudioRouterNow.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = AudioRouterNow.storekit; sourceTree = "<group>"; };
+		35BC3881509937A6F008735A /* AudioRouterNow.storekit */ = {isa = PBXFileReference; path = AudioRouterNow.storekit; sourceTree = "<group>"; };
+		3BEB365C44C57A8FD49D4DC5 /* FooterTipsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FooterTipsTests.swift; sourceTree = "<group>"; };
+		5E47C48564D0DAC14B6F53EF /* SRListenerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRListenerTests.swift; sourceTree = "<group>"; };
 		5F9070C5CFF77A6BF32DE051 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		631476EA35031D21D3106EBD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		68F846B0D609C9CD99B0D6F8 /* RoutingControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutingControls.swift; sourceTree = "<group>"; };
@@ -47,15 +66,22 @@
 		700AEE35540E72ACC1C86503 /* SlotGainsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotGainsTests.swift; sourceTree = "<group>"; };
 		74E9A681D53A6C11F701ABB6 /* AudioRouterNow4.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AudioRouterNow4.entitlements; sourceTree = "<group>"; };
 		79DF8597C2793331AC6C3E10 /* EngineController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineController.swift; sourceTree = "<group>"; };
+		89BDD80A965E91AEADB7DF01 /* ScrollViewFixer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewFixer.swift; sourceTree = "<group>"; };
 		8C5C2457054F5D487E24DED9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		ACF60009A2D3E78F787E2A27 /* WaveHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveHeaderView.swift; sourceTree = "<group>"; };
 		B98FDB53F61010BF230A941C /* AudioRouterKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRouterKitTests.swift; sourceTree = "<group>"; };
 		C49B89F76CABE326345D32E6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		CA0D39B4B5A75083A5E5E122 /* VolumeScalingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeScalingTests.swift; sourceTree = "<group>"; };
 		CEB266406160BB3741B5FE42 /* AudioRouterNowApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRouterNowApp.swift; sourceTree = "<group>"; };
-		D53535CC9DE7CBE38BAABD0E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		DB30957D7B44C998B9912850 /* AudioRouterKit */ = {isa = PBXFileReference; lastKnownFileType = folder; path = AudioRouterKit; sourceTree = SOURCE_ROOT; };
+		D53535CC9DE7CBE38BAABD0E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D7CDC7CC69562787EE39FCF5 /* OutputLimitsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputLimitsTests.swift; sourceTree = "<group>"; };
+		DB30957D7B44C998B9912850 /* AudioRouterKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AudioRouterKit; path = AudioRouterKit; sourceTree = SOURCE_ROOT; };
+		DD142B4EEB308C692F97C797 /* WaveformPhaseTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformPhaseTests.swift; sourceTree = "<group>"; };
+		E243647C7722F28984F4EDAA /* ExclusiveRoutingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExclusiveRoutingTests.swift; sourceTree = "<group>"; };
 		E3F7387550039CA30B39AC96 /* AudioRouterKitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AudioRouterKitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5AA99B6274576229A97CFA1 /* AddDeviceMenuModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddDeviceMenuModelTests.swift; sourceTree = "<group>"; };
 		E8A444C4945C7A89E74FA695 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EED25EC2DF338E249FBFEBE9 /* VolumeFreezeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeFreezeTests.swift; sourceTree = "<group>"; };
 		FCFA42955CC57D9D2C8DEBAB /* WaveClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveClock.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -154,9 +180,21 @@
 		EE2132A83969B1D10D9BAB47 /* AudioRouterKitTests */ = {
 			isa = PBXGroup;
 			children = (
+				E5AA99B6274576229A97CFA1 /* AddDeviceMenuModelTests.swift */,
 				B98FDB53F61010BF230A941C /* AudioRouterKitTests.swift */,
+				E243647C7722F28984F4EDAA /* ExclusiveRoutingTests.swift */,
+				3BEB365C44C57A8FD49D4DC5 /* FooterTipsTests.swift */,
+				D7CDC7CC69562787EE39FCF5 /* OutputLimitsTests.swift */,
+				06DF402AB77A9FFA8C3D2957 /* PeakMetersTests.swift */,
 				700AEE35540E72ACC1C86503 /* SlotGainsTests.swift */,
+				0D44FC761280BBF66CD4B4CC /* SoloGainTests.swift */,
+				2C2C99DDD62EF5E834C8D158 /* SoloSlotRangeTests.swift */,
+				5E47C48564D0DAC14B6F53EF /* SRListenerTests.swift */,
+				EED25EC2DF338E249FBFEBE9 /* VolumeFreezeTests.swift */,
+				CA0D39B4B5A75083A5E5E122 /* VolumeScalingTests.swift */,
+				1A15A936EE609AF280EE9E83 /* WaveEnergyMathTests.swift */,
 				0144CF34096FC403A86CD3A4 /* WaveformGeometryTests.swift */,
+				DD142B4EEB308C692F97C797 /* WaveformPhaseTests.swift */,
 			);
 			path = AudioRouterKitTests;
 			sourceTree = "<group>";
@@ -167,6 +205,7 @@
 				26551DEE2CC0C9EC56EBD85D /* DeviceCardView.swift */,
 				8C5C2457054F5D487E24DED9 /* README.md */,
 				68F846B0D609C9CD99B0D6F8 /* RoutingControls.swift */,
+				89BDD80A965E91AEADB7DF01 /* ScrollViewFixer.swift */,
 				631476EA35031D21D3106EBD /* Theme.swift */,
 				6CED67DB0AB6D1756E378170 /* TipJarView.swift */,
 				FCFA42955CC57D9D2C8DEBAB /* WaveClock.swift */,
@@ -225,6 +264,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8B9972C0F36E20A4E135413F = {
+						ProvisioningStyle = Automatic;
+					};
+				};
 			};
 			buildConfigurationList = 3967B40416301CA60770C624 /* Build configuration list for PBXProject "AudioRouterNow4" */;
 			developmentRegion = en;
@@ -275,6 +319,7 @@
 				B8389104B9AB2E8FA8D0A6E1 /* MenuBarView.swift in Sources */,
 				25FE9F12EC074F1DEFB24802 /* OnboardingView.swift in Sources */,
 				0CCBC3EA7574CE8AC3FD5878 /* RoutingControls.swift in Sources */,
+				E3C11FC20E2DC41F77BE9905 /* ScrollViewFixer.swift in Sources */,
 				9DEE30D68FA6AE19047C4E4D /* Theme.swift in Sources */,
 				2EDF2FAC2EF5208A2C40C5BA /* TipJarStore.swift in Sources */,
 				AF57C12BF149965A25477D90 /* TipJarView.swift in Sources */,
@@ -287,9 +332,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0B24AE534AA9095CD0D790A /* AddDeviceMenuModelTests.swift in Sources */,
 				7115531B94BA0E9DF2DA87A6 /* AudioRouterKitTests.swift in Sources */,
+				68E7D35963A2335E6CC9998D /* ExclusiveRoutingTests.swift in Sources */,
+				A3E6C8EE7C351831EFAD3A3C /* FooterTipsTests.swift in Sources */,
+				03B728D3D76E65F5C8377452 /* OutputLimitsTests.swift in Sources */,
+				CB53A9A93B7166BEAC681BAD /* PeakMetersTests.swift in Sources */,
+				193B1C6C45F6703C85DBDC3F /* SRListenerTests.swift in Sources */,
 				EB46DF71A16D1A91383FA3CD /* SlotGainsTests.swift in Sources */,
+				AE0025555EF833ED8BF36EE2 /* SoloGainTests.swift in Sources */,
+				0F2375D314A05F2EBF2086CB /* SoloSlotRangeTests.swift in Sources */,
+				F468C1F0476F84D537824F25 /* VolumeFreezeTests.swift in Sources */,
+				3D20A20889BE15D6304FEC62 /* VolumeScalingTests.swift in Sources */,
+				53159D2C91459D928E2030DB /* WaveEnergyMathTests.swift in Sources */,
 				39666A0D7018B0EB76CA5C33 /* WaveformGeometryTests.swift in Sources */,
+				701CA10551FA036E3232F720 /* WaveformPhaseTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,10 +479,7 @@
 			baseConfigurationReference = 2888E63CBAE6EB83B79D12D6 /* AudioRouterNow4.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 5D52U34B3W;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -433,7 +487,6 @@
 					"@loader_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.mauriciomorkun.audiorouternow.tests;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -443,10 +496,7 @@
 			baseConfigurationReference = 2888E63CBAE6EB83B79D12D6 /* AudioRouterNow4.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 5D52U34B3W;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -454,7 +504,6 @@
 					"@loader_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.mauriciomorkun.audiorouternow.tests;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -465,10 +514,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "AudioRouterNow4/AudioRouterNow4-Debug.entitlements";
-				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 5D52U34B3W;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -477,7 +524,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -488,10 +534,8 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = AudioRouterNow4/AudioRouterNow4.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				DEVELOPMENT_TEAM = 5D52U34B3W;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -500,7 +544,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 			};
 			name = Release;

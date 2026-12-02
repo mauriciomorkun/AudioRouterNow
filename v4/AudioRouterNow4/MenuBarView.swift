@@ -88,26 +88,26 @@ struct MenuBarView: View {
             // + Divider + Footer). Footer bleibt BEWUSST ausserhalb des ScrollViews.
             ScrollView(.vertical) {
                 deviceListSection(ui)
+                    .background(ScrollViewFixer())
             }
             .frame(maxHeight: 400)
-            // Scroller ausblenden: der Overlay-Scroller lag rechts innerhalb der
-            // ScrollView-Bounds und verdeckte die rechten 14 pt Padding, während
-            // links die vollen 14 pt sichtbar blieben. Das wirkte asymmetrisch
-            // eingerückt (UI-Melder, Tahoe 26.7.3). Der Overlay-Scroller reserviert
-            // keine Layoutbreite; Ausblenden stellt die Symmetrie her, Scrollen
-            // per Trackpad/Rad bleibt möglich. ScrollView-Bounds, maxHeight und
-            // der Footer außerhalb des ScrollViews bleiben unverändert.
-            // `.never` statt `.hidden`: `.hidden` kann auf Tahoe in bestimmten
-            // Situationen den Indikator noch zeigen, `.never` unterdrueckt ihn absolut.
+            // Scroller auf SwiftUI-Ebene ausblenden. Der Platz, den NSScrollView
+            // auf Tahoe fuer den Scroller reserviert, wird per ScrollViewFixer
+            // im Inhalt auf NSScrollView-Ebene entfernt (hasVerticalScroller = false).
+            //
+            // Vorgeschichte (UI-Melder, Tahoe 26.7.3): Der Overlay-Scroller lag rechts
+            // innerhalb der ScrollView-Bounds, die Cards wirkten rechts breiter als
+            // links. `.scrollIndicators(.never)` versteckt auf Tahoe nur die Sicht-
+            // barkeit des Scrollers, `.contentMargins(.trailing, 0)` wirkt auf
+            // SwiftUI-Ebene: beide erreichen den Platz nicht, den NSScrollView auf
+            // Frame-Ebene fuer den vertikalen Scroller reserviert. Dieser Rest-Inset
+            // schob den Inhalt weiter nach links. Der ScrollViewFixer (oben im
+            // Inhalt als `.background`) setzt `hasVerticalScroller = false` und
+            // `scrollerInsets = .zero` direkt am NSScrollView und entfernt damit
+            // genau diesen reservierten Platz. Scrollen per Trackpad/Rad bleibt
+            // moeglich. ScrollView-Bounds, maxHeight und der Footer ausserhalb des
+            // ScrollViews bleiben unveraendert.
             .scrollIndicators(.never)
-            // Trailing-Inset neutralisieren: `.scrollIndicators(.never)` versteckt
-            // auf Tahoe nur die Sichtbarkeit des Scrollers, entfernt aber nicht den
-            // Platz, den die ScrollView fuer ihn am rechten Rand reserviert. Dieser
-            // Inset schob den gesamten Inhalt nach links (rechts breiter als links,
-            // UI-Melder, Tahoe 26.7.3). `.contentMargins` setzt den reservierten Rand
-            // auf 0, ohne das eigene `.padding(.horizontal, 14)` der Zeilen anzutasten.
-            .contentMargins(.trailing, 0, for: .scrollContent)
-            .contentMargins(.leading, 0, for: .scrollContent)
 
             Divider()
 
