@@ -90,23 +90,30 @@ public enum WaveformGeometry {
     /// `visibleColumns - 1`. Mit `visibleColumns = width / 2` ergibt das
     /// `step = width / visibleColumns = 2.0` genau (keine Floating-Point-Reste).
     /// Spalte `i` liegt bei Screen-x `i * step - shift` (direkt berechnet, kein
-    /// translateBy, kein clip noetig), mit `shift = phase * step` in [0, step).
+    /// translateBy noetig), mit `shift = phase * step` in [0, step). Der Aufrufer
+    /// setzt zusaetzlich wave.clip() auf die Canvas-Bounds und verwendet
+    /// lineWidth: step + 1.0 (0.5pt Ueberstand je Seite) fuer Teilpixel-sichere
+    /// Randabdeckung.
     ///
     /// Deckungsbeweis (lueckenlose Abdeckung des rechten Randes fuer alle shift):
     /// - step = width / visibleColumns = 2.0 genau
     /// - shift in [0, 2)
+    /// - lineWidth = step + 1.0 = 3.0, halbe Linienbreite = 1.5
     /// - Bar i = visibleColumns: screen x = width - shift, rechter Rand =
-    ///   width - shift + 1. Fuer shift <= 1: >= width. Deckt den rechten Rand
-    ///   fuer die ERSTE Haelfte jedes Phase-Zyklus.
+    ///   width - shift + 1.5. Fuer shift <= 1.5: >= width. Deckt den rechten Rand
+    ///   fuer die ERSTE Haelfte jedes Phase-Zyklus (mit Reserve).
     /// - Bar i = visibleColumns + 1: screen x = width + step - shift, linker Rand
-    ///   = width + step - shift - 1 = width + 1 - shift. Fuer shift >= 1: <= width.
+    ///   = width + step - shift - 1.5 = width + 0.5 - shift. Fuer shift >= 0.5: <= width.
     ///   Deckt den rechten Rand fuer die ZWEITE Haelfte.
-    /// - ZUSAMMEN: lueckenlose Abdeckung fuer alle shift in [0, 2). QED.
+    /// - ZUSAMMEN: lueckenlose Abdeckung fuer alle shift in [0, 2), die beiden
+    ///   Bereiche ueberlappen sich (shift in [0.5, 1.5]). QED.
     ///
     /// Die letzte sichtbare Spalte (Index `visibleColumns`) deckt den rechten
     /// Rand fuer `shift <= step/2`, die Reserve-Spalte (Index `visibleColumns + 1`)
-    /// fuer `shift >= step/2`. Kein clip/translateBy noetig: die Screen-Koordinaten
-    /// werden direkt berechnet, der Canvas-Frame clippt den Ueberstand automatisch.
+    /// fuer `shift >= step/2`. Die Screen-Koordinaten werden direkt berechnet (kein
+    /// translateBy); der Aufrufer setzt wave.clip() auf die Canvas-Bounds und
+    /// verwendet lineWidth: step + 1.0 (0.5pt Ueberstand je Seite) fuer
+    /// Teilpixel-sichere Randabdeckung.
     ///
     /// Die Fassung aus 4eff307 teilte durch `visibleColumns` und verschob nach
     /// rechts; die Fassung mit `visibleColumns - 1` plus clip/translateBy schuf

@@ -100,6 +100,14 @@ struct MenuBarView: View {
             // `.never` statt `.hidden`: `.hidden` kann auf Tahoe in bestimmten
             // Situationen den Indikator noch zeigen, `.never` unterdrueckt ihn absolut.
             .scrollIndicators(.never)
+            // Trailing-Inset neutralisieren: `.scrollIndicators(.never)` versteckt
+            // auf Tahoe nur die Sichtbarkeit des Scrollers, entfernt aber nicht den
+            // Platz, den die ScrollView fuer ihn am rechten Rand reserviert. Dieser
+            // Inset schob den gesamten Inhalt nach links (rechts breiter als links,
+            // UI-Melder, Tahoe 26.7.3). `.contentMargins` setzt den reservierten Rand
+            // auf 0, ohne das eigene `.padding(.horizontal, 14)` der Zeilen anzutasten.
+            .contentMargins(.trailing, 0, for: .scrollContent)
+            .contentMargins(.leading, 0, for: .scrollContent)
 
             Divider()
 

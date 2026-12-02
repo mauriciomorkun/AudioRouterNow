@@ -151,7 +151,8 @@ struct WaveHeaderView: View {
                         // (±Halbwellen um die Nulllinie, wie in Logic/Audacity).
                         var path = Path()
                         for (i, sample) in samples.enumerated() {
-                            // Direkte Screen-Koordinate: kein translateBy, kein wave.clip() noetig
+                            // Direkte Screen-Koordinate: kein translateBy noetig.
+                            // wave.clip() wird nach der Schleife auf dem wave-Context gesetzt.
                             // i=0: x = -shift (linke Reserve, Canvas clippt automatisch)
                             // i=visibleColumns: x = width-shift (letzte sichtbare Spalte)
                             // i=visibleColumns+1: x = width+step-shift (rechte Reserve, Canvas clippt)
@@ -186,10 +187,14 @@ struct WaveHeaderView: View {
                             }
                         }
 
-                        // Kein wave.clip(), kein wave.translateBy(): der Canvas-Frame
-                        // clippt automatisch. Die Screen-Koordinaten sind bereits
-                        // korrekt berechnet (x = i*step - shift).
+                        // Die Screen-Koordinaten sind bereits korrekt berechnet
+                        // (x = i*step - shift). Der explizite Clip auf die Canvas-Bounds
+                        // gibt dem Compositor eine ausdrueckliche Rechteckgrenze: der
+                        // Ueberstand der verbreiterten Linie (lineWidth = step + 1.0 unten)
+                        // wird sauber bei x = size.width abgeschnitten, statt sich auf ein
+                        // schwaches Antialiasing-Band am Rand zu verlassen.
                         var wave = ctx
+                        wave.clip(to: Path(CGRect(origin: .zero, size: size)))
 
                         // Glow: energie-skalierter Blur-Schein hinter der Waveform
                         if state.isActive, energy > 0.02, !isSilence {
@@ -201,9 +206,13 @@ struct WaveHeaderView: View {
                         }
                         let waveColor = ARNColor.accent
                             .opacity(0.85 * max(0.1, intensity))
-                        // lineWidth == step (= 2.0): exakte Abdeckung ohne Luecken,
-                        // rechter Rand gedeckt fuer jeden Phase-Wert in [0, step).
-                        wave.stroke(path, with: .color(waveColor), lineWidth: step)
+                        // lineWidth = step + 1.0 (= 3.0 bei step = 2.0): 0.5pt Ueberlappung
+                        // je Seite garantiert, dass der rechte Rand auch auf Compositor-Ebene
+                        // (Tahoe, Teilpixel-Phase) lueckenlos gedeckt ist. Benachbarte Balken
+                        // laufen an ihren Raendern minimal ineinander; da sie identische Farbe
+                        // und Deckkraft haben, ist die Ueberlappung visuell nicht erkennbar.
+                        // Der Clip oben schneidet den Ueberstand sauber ab.
+                        wave.stroke(path, with: .color(waveColor), lineWidth: step + 1.0)
                     }
                 } else {
                     // Bezugswert fallen lassen, sonst startete die Kurve beim
