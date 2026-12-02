@@ -97,7 +97,9 @@ struct MenuBarView: View {
             // keine Layoutbreite; Ausblenden stellt die Symmetrie her, Scrollen
             // per Trackpad/Rad bleibt möglich. ScrollView-Bounds, maxHeight und
             // der Footer außerhalb des ScrollViews bleiben unverändert.
-            .scrollIndicators(.hidden)
+            // `.never` statt `.hidden`: `.hidden` kann auf Tahoe in bestimmten
+            // Situationen den Indikator noch zeigen, `.never` unterdrueckt ihn absolut.
+            .scrollIndicators(.never)
 
             Divider()
 

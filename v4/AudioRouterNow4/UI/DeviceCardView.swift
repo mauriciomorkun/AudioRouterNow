@@ -334,6 +334,7 @@ struct DeviceSelectionRow: View {
                 .stroke(selected ? ARNColor.cardStrokeActive : ARNColor.cardStroke,
                         lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 10))
+            .frame(maxWidth: .infinity)   // stellt volle Breite in der VStack-Hierarchie sicher
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -395,6 +396,7 @@ struct AddDeviceRow: View {
             .background(RoundedRectangle(cornerRadius: 10)
                 .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                 .foregroundStyle(Color.white.opacity(0.12)))
+            .frame(maxWidth: .infinity)   // volle Breite auch bei Menu-System-Insets
         }
         .menuStyle(.borderlessButton)
         .buttonStyle(.plain)

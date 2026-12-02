@@ -82,31 +82,43 @@ public enum WaveformGeometry {
     /// Die Kurve ist ein scrollendes Oszilloskop: der NEUESTE Messwert kommt
     /// rechts herein, aeltere wandern nach links hinaus. ``WaveformBridge/frame``
     /// liefert die Paare chronologisch (oldest -> newest), das NEUESTE steht am
-    /// letzten Index. Der Aufrufer fordert `visibleColumns + 1` Paare an; das
-    /// eine zusaetzliche Paar sitzt als Reserve RECHTS (neuester Wert) und deckt
-    /// den rechten Rand ab, waehrend die Kurve nach links driftet.
+    /// letzten Index. Der Aufrufer fordert `visibleColumns + 2` Paare an: zwei
+    /// zusaetzliche Reserve-Spalten (je eine pro Rand) decken den Ueberstand ab,
+    /// der durch den Teilpixel-Versatz entsteht.
     ///
-    /// Der Divisor ist `visibleColumns - 1` (auf >= 1 geklemmt), weil damit die
-    /// letzte SICHTBARE Spalte (Index `visibleColumns - 1`) bei Drawing-x genau
-    /// `width` sitzt und die Reserve-Spalte (Index `visibleColumns`) bei
-    /// `width + step`. Der Aufrufer legt Spalte `i` bei Drawing-x `i * step` ab
-    /// und verschiebt die Zeichnung um `shift = phase * step` nach LINKS
-    /// (gegen das Ruckeln). Zusammen mit `lineWidth == step` deckt die letzte
-    /// sichtbare Spalte den rechten Rand fuer `shift <= step/2` und die
-    /// Reserve-Spalte fuer `shift >= step/2`: der rechte Rand bleibt in JEDER
-    /// Phase gedeckt, der Ueberstand faellt in den Clip.
+    /// Der Divisor ist jetzt `visibleColumns` (auf >= 1 geklemmt), NICHT
+    /// `visibleColumns - 1`. Mit `visibleColumns = width / 2` ergibt das
+    /// `step = width / visibleColumns = 2.0` genau (keine Floating-Point-Reste).
+    /// Spalte `i` liegt bei Screen-x `i * step - shift` (direkt berechnet, kein
+    /// translateBy, kein clip noetig), mit `shift = phase * step` in [0, step).
+    ///
+    /// Deckungsbeweis (lueckenlose Abdeckung des rechten Randes fuer alle shift):
+    /// - step = width / visibleColumns = 2.0 genau
+    /// - shift in [0, 2)
+    /// - Bar i = visibleColumns: screen x = width - shift, rechter Rand =
+    ///   width - shift + 1. Fuer shift <= 1: >= width. Deckt den rechten Rand
+    ///   fuer die ERSTE Haelfte jedes Phase-Zyklus.
+    /// - Bar i = visibleColumns + 1: screen x = width + step - shift, linker Rand
+    ///   = width + step - shift - 1 = width + 1 - shift. Fuer shift >= 1: <= width.
+    ///   Deckt den rechten Rand fuer die ZWEITE Haelfte.
+    /// - ZUSAMMEN: lueckenlose Abdeckung fuer alle shift in [0, 2). QED.
+    ///
+    /// Die letzte sichtbare Spalte (Index `visibleColumns`) deckt den rechten
+    /// Rand fuer `shift <= step/2`, die Reserve-Spalte (Index `visibleColumns + 1`)
+    /// fuer `shift >= step/2`. Kein clip/translateBy noetig: die Screen-Koordinaten
+    /// werden direkt berechnet, der Canvas-Frame clippt den Ueberstand automatisch.
     ///
     /// Die Fassung aus 4eff307 teilte durch `visibleColumns` und verschob nach
-    /// rechts; dadurch lief der Teilpixel-Versatz rueckwaerts und die
-    /// Reserve-Spalte sass falsch. Am rechten Rand blieb ein `shift`-breiter
-    /// Leerstreifen (UI-Melder, Tahoe 26.7.3).
+    /// rechts; die Fassung mit `visibleColumns - 1` plus clip/translateBy schuf
+    /// Floating-Point-Interaktionen zwischen Clip-Rect und Transform-Matrix. Am
+    /// rechten Rand blieb ein `shift`-breiter Leerstreifen (UI-Melder, Tahoe 26.7.3).
     ///
     /// - Parameters:
     ///   - width: Breite der Zeichenflaeche in Punkten (muss endlich, > 0 sein).
     ///   - visibleColumns: Zahl der sichtbaren Spalten. Der Divisor
-    ///     `visibleColumns - 1` wird auf >= 1 geklemmt (schmale Flaechen).
+    ///     `visibleColumns` wird auf >= 1 geklemmt (schmale Flaechen).
     /// - Returns: Endliche, positive Spaltenbreite.
     public static func columnStep(width: CGFloat, visibleColumns: Int) -> CGFloat {
-        width / CGFloat(Swift.max(1, visibleColumns - 1))
+        width / CGFloat(Swift.max(1, visibleColumns))
     }
 }

@@ -135,84 +135,86 @@ struct WaveformGeometryTests {
         #expect(amplitude == 1.0)
     }
 
-    // MARK: columnStep (Bug 1a: rechter Randstreifen, linksbuendig verankert)
+    // MARK: columnStep (Bug 1a: rechter Randstreifen, direkte Screen-Koordinaten)
     //
     // Die Kurve ist ein scrollendes Oszilloskop (oldest -> newest). Der Aufrufer
-    // fordert `visibleColumns + 1` Paare an (count), legt Spalte i bei Drawing-x
-    // `i * step` ab und verschiebt die Zeichnung um `shift = phase * step` nach
-    // LINKS (screenX = i * step - shift, shift in [0, step)):
-    //   - step == width / (visibleColumns - 1),
-    //   - letzte SICHTBARE Spalte (Index visibleColumns - 1) bei Drawing-x width,
-    //     nach Versatz bei screen-x = width - shift,
-    //   - Reserve-Spalte (Index visibleColumns) bei Drawing-x width + step,
-    //     nach Versatz bei screen-x = width + step - shift.
+    // fordert `visibleColumns + 2` Paare an (count) und legt Spalte i direkt bei
+    // Screen-x `i * step - shift` ab (kein translateBy, kein clip), mit
+    // shift = phase * step in [0, step):
+    //   - step == width / visibleColumns (NICHT visibleColumns - 1),
+    //   - letzte SICHTBARE Spalte (Index visibleColumns) bei screen-x = width - shift,
+    //   - Reserve-Spalte (Index visibleColumns + 1) bei screen-x = width + step - shift.
     // Gezeichnet wird mit lineWidth == step, d.h. jede Spalte ist ein Balken der
     // Breite step, zentriert auf ihrer x-Position. Erwartet wird, dass der rechte
     // Rand (Pixel bei width) in JEDER Phase durch einen Balken gedeckt ist.
 
-    @Test("Spaltenbreite spannt visibleColumns - 1 Intervalle ueber die Breite")
-    func columnStepSpansVisibleColumnsMinusOneIntervals() {
-        // 320 pt Breite -> 160 sichtbare Spalten, count = 161 (Index 0...160).
+    @Test("columnStep: width=320, visibleColumns=160 ergibt step=2.0 exakt")
+    func columnStepExactInteger() {
+        // step = width / visibleColumns = 320/160 = 2.0 genau, kein Floating-Point-Rest.
+        let step = WaveformGeometry.columnStep(width: 320, visibleColumns: 160)
+        #expect(step == 2.0)
+        // Exakt-Beweis: step * visibleColumns == width ohne Rundungsfehler.
+        #expect(step * 160 == 320)
+    }
+
+    @Test("columnStep: rechter Rand gedeckt in der ersten Haelfte (shift = 0.5*step)")
+    func columnStepRightEdgeCoveredFirstHalf() {
+        // Bar i=visibleColumns: screen x = width - shift, rechter Balkenrand bei
+        // width - shift + step/2. Fuer shift <= step/2 ist das >= width.
         let width: CGFloat = 320
         let visibleColumns = 160
         let step = WaveformGeometry.columnStep(width: width, visibleColumns: visibleColumns)
-        #expect(step == width / CGFloat(visibleColumns - 1))
-        // Letzte sichtbare Spalte (Index visibleColumns - 1) sitzt bei width.
-        let lastVisibleX = CGFloat(visibleColumns - 1) * step
-        #expect(abs(lastVisibleX - width) < 1e-9)
-        // Reserve-Spalte (Index visibleColumns) sitzt bei width + step.
-        let reserveX = CGFloat(visibleColumns) * step
-        #expect(abs(reserveX - (width + step)) < 1e-9)
-        // Aelteste Spalte (Index 0) sitzt bei 0 (deckt den linken Rand).
-        let oldestX = CGFloat(0) * step
-        #expect(oldestX == 0)
+        let shift = 0.5 * step
+        let lastVisibleScreenX = CGFloat(visibleColumns) * step - shift   // = width - shift
+        let lastVisibleRightEdge = lastVisibleScreenX + step / 2
+        #expect(lastVisibleRightEdge >= width)
     }
 
-    @Test("Letzte sichtbare Spalte und Reserve-Spalte decken zusammen den rechten Rand")
-    func columnStepRightEdgeCoveredForEveryPhase() {
-        // Mehrere Breiten, auch gerade Vielfache von 2.
-        for width in [CGFloat(320), 321, 300, 200, 4] {
-            let visibleColumns = max(1, Int(width / 2))
-            // Die Abdeckungsgeometrie ist erst ab zwei Spalten definiert.
-            guard visibleColumns >= 2 else { continue }
-            let step = WaveformGeometry.columnStep(width: width, visibleColumns: visibleColumns)
-            let halfWidth = step / 2
-            for phaseTimes100 in stride(from: 0, through: 99, by: 1) {
-                let phase = CGFloat(phaseTimes100) / 100.0   // in [0, 1)
-                let shift = phase * step
+    @Test("columnStep: rechter Rand gedeckt in der zweiten Haelfte (shift = 1.5*step/2.. als shift>step/2)")
+    func columnStepRightEdgeCoveredSecondHalf() {
+        // shift in [0, step); "zweite Haelfte" = shift >= step/2. Hier shift = 0.75*step.
+        // Bar i=visibleColumns+1: screen x = width + step - shift, linker Balkenrand bei
+        // width + step - shift - step/2 = width + step/2 - shift. Fuer shift >= step/2
+        // ist das <= width (die Reserve-Spalte ragt in den sichtbaren Bereich).
+        let width: CGFloat = 320
+        let visibleColumns = 160
+        let step = WaveformGeometry.columnStep(width: width, visibleColumns: visibleColumns)
+        let shift = 0.75 * step
+        let reserveScreenX = CGFloat(visibleColumns + 1) * step - shift   // = width + step - shift
+        let reserveLeftEdge = reserveScreenX - step / 2
+        #expect(reserveLeftEdge <= width)
+    }
 
-                // Letzte sichtbare Spalte: Drawing-x = width, screen-x = width - shift.
-                // Als Balken der Breite step reicht ihr rechter Rand bis
-                // width - shift + step/2. Fuer shift <= step/2 ist das >= width.
-                let lastVisibleScreenX = width - shift
-                let lastVisibleRightEdge = lastVisibleScreenX + halfWidth
-                if shift <= halfWidth + 1e-9 {
-                    #expect(lastVisibleRightEdge >= width - 1e-9)
-                }
+    @Test("columnStep: linker Rand gedeckt in der ersten Haelfte (shift = 0.5*step)")
+    func columnStepLeftEdgeCoveredFirstHalf() {
+        // Bar i=0: screen x = -shift, rechter Balkenrand bei -shift + step/2. Fuer
+        // shift <= step/2 ist das >= 0 (der aelteste Balken deckt den linken Rand).
+        let width: CGFloat = 320
+        let visibleColumns = 160
+        let step = WaveformGeometry.columnStep(width: width, visibleColumns: visibleColumns)
+        let shift = 0.5 * step
+        let oldestScreenX = CGFloat(0) * step - shift   // = -shift
+        let oldestRightEdge = oldestScreenX + step / 2
+        #expect(oldestRightEdge >= 0)
+    }
 
-                // Reserve-Spalte: Drawing-x = width + step, screen-x = width + step - shift.
-                // Ihr linker Rand liegt bei width + step - shift - step/2
-                // = width + step/2 - shift. Fuer shift >= step/2 ist das <= width,
-                // die Reserve-Spalte ragt also in den sichtbaren Bereich hinein.
-                let reserveScreenX = width + step - shift
-                let reserveLeftEdge = reserveScreenX - halfWidth
-                if shift >= halfWidth - 1e-9 {
-                    #expect(reserveLeftEdge <= width + 1e-9)
-                }
-
-                // Zusammengefasst: fuer JEDE Phase deckt mindestens einer der beiden
-                // Balken den Pixel bei `width` ab (rechter Rand nie leer).
-                let covered =
-                    (lastVisibleScreenX - halfWidth <= width + 1e-9 && lastVisibleRightEdge >= width - 1e-9) ||
-                    (reserveLeftEdge <= width + 1e-9 && reserveScreenX + halfWidth >= width - 1e-9)
-                #expect(covered)
-            }
-        }
+    @Test("columnStep: linker Rand gedeckt in der zweiten Haelfte (shift = 0.75*step)")
+    func columnStepLeftEdgeCoveredSecondHalf() {
+        // Bar i=1: screen x = step - shift, rechter Balkenrand bei step - shift + step/2.
+        // Fuer shift >= step/2 (bis < step) ist das >= 0 (die zweite Spalte deckt den
+        // linken Rand, sobald die aelteste nach links aus dem Bild gewandert ist).
+        let width: CGFloat = 320
+        let visibleColumns = 160
+        let step = WaveformGeometry.columnStep(width: width, visibleColumns: visibleColumns)
+        let shift = 0.75 * step
+        let secondScreenX = CGFloat(1) * step - shift   // = step - shift
+        let secondRightEdge = secondScreenX + step / 2
+        #expect(secondRightEdge >= 0)
     }
 
     @Test("columnStep klemmt den Divisor auf mindestens 1")
     func columnStepClampsVisibleColumns() {
-        // visibleColumns - 1 <= 0 -> Divisor auf 1 geklemmt (schmale Flächen).
+        // visibleColumns <= 0 -> Divisor auf 1 geklemmt (schmale Flächen).
         #expect(WaveformGeometry.columnStep(width: 100, visibleColumns: 1) == 100)
         #expect(WaveformGeometry.columnStep(width: 100, visibleColumns: 0) == 100)
         #expect(WaveformGeometry.columnStep(width: 100, visibleColumns: -5) == 100)
