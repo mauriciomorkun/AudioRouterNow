@@ -13,7 +13,7 @@ Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 | Fix CASE-004-B (Audio) | umgesetzt, committet; Hoerprobe am Entwickler-Mac (07.12.2026): laut Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert |
 | Fix Tahoe-UI (UI-Melder), Bug 1a, 2, Icon | umgesetzt, committet; am Entwickler-Mac sichtbar behoben (Waveform bis an beide Raender, Titel lesbar), weitere Zustaende offen |
 | Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet; am 07.12.2026 auf dem Entwickler-Mac reproduziert (Store 4.1: Cards-Rand 9/47 px) und behoben (4.1.1: 28/28 px); Mac des UI-Melders ungeprueft |
-| Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), lokal, nicht gepusht |
+| Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), darauf `release/4.1.1` mit 4.1.1 (12); lokal, nicht gepusht |
 | Tests am Commit-Stand | 81 swift-testing plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen |
 | Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
 | Push | nur auf Anweisung des Nutzers (Verifikation auf dem Entwickler-Mac erfolgt); der UI-Melder kann erst nach Veroeffentlichung pruefen |
@@ -117,10 +117,11 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 - [x] Hoerprobe CASE-004-B auf dem Entwickler-Mac (Ch1-2 und Ch3-4, Systemlautstaerke 31 %): laut
       Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert
 - [ ] Push des Branches (nur auf Anweisung, einzeln per Refspec)
-- [ ] Merge beider Branches in `release/4.1.1`
-- [ ] Build-Nummer 11 auf 12, Version 4.1.1
-- [ ] CHANGELOG datieren (Entwurf liegt vor), RELEASE_NOTES-Abschnitt 4.1.1 anlegen
-- [ ] Archiv bauen, Preflight
+- [x] `release/4.1.1` vom bereinigten Stand angelegt (07.12.2026, enthaelt beide Fix-Branches)
+- [x] Build-Nummer 11 auf 12, Version 4.1.1 (`76003b7`)
+- [x] CHANGELOG-Abschnitt 4.1.1 (12) ohne Datum, RELEASE_NOTES-Abschnitt 4.1.1 angelegt (`8316a52`)
+- [x] Archiv gebaut, Preflight ohne Abbruch (07.12.2026, `14-release-vorbereitung.md`)
+- [ ] CHANGELOG datieren (erst bei Veroeffentlichung)
 - [ ] Upload, TestFlight, Einreichung App Store Connect
 - [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B)
 - [ ] Nach Veroeffentlichung: beim UI-Melder nachfragen, ob die Darstellung auf seinem Mac stimmt

@@ -14,7 +14,8 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 | 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
-| 6 | CHANGELOG und RELEASE_NOTES | Entwurf CHANGELOG liegt vor, RELEASE_NOTES bei Release | Release |
+| 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (12) angelegt, ohne Datum; Datum bei Veroeffentlichung | Release |
+| 10 | Upload, Einreichung (Archiv 4.1.1 (12) liegt vor) | offen, nur auf Anweisung | Nutzer |
 | 7 | Aufraeumliste lokaler Altdaten | offen, erst nach Push | Nutzer |
 | 8 | Gepushte Altlasten | bekannt, nicht angefasst | Nutzer |
 | 9 | Nebenbefunde an den Device-Cards, vorgemerkt fuer 4.2 | festgehalten fuer 4.2, ausser Punkt d (englische Labels, in 4.1.1 umgesetzt) | Entwicklung (4.2) |
@@ -149,7 +150,8 @@ Checkliste fuer den Tester:
 
 ## 3. Push-Entscheidung
 
-- Der Branch `fix/tahoe-ui-v4.1.1` ist lokal, `origin/main` steht auf `82999c3`.
+- Die Branches `fix/tahoe-ui-v4.1.1` und `release/4.1.1` sind lokal, `origin/main` steht auf `82999c3`.
+  `release/4.1.1` enthaelt `fix/tahoe-ui-v4.1.1` vollstaendig.
 - Die Verifikation auf dem Entwickler-Mac (Abschnitt 1) ist erfolgt. Push nur auf Anweisung des
   Nutzers. Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht moeglich und daher keine
   Bedingung (Restrisiko siehe 1b).
@@ -194,13 +196,13 @@ bereits entfernt (Audit-Fix B, `07-audit-fixes-log.md`).
 
 ## 6. CHANGELOG und RELEASE_NOTES
 
-- `CHANGELOG.md`: Abschnitt `[4.1.1], unreleased` als Entwurf angelegt (07.12.2026), Konvention
-  wie beim vorbereiteten Eintrag 3.4.5. Bei Release datieren und gegen das Ergebnis des
-  Geraetetests pruefen (Bug 1a und 1b am Entwickler-Mac im aktiven Zustand belegt, CASE-004-B nur
-  als Aussage "keine Auffaelligkeiten" ohne Einzelmessung, siehe 1a).
-- `RELEASE_NOTES.md`: kein Entwurf; nach bisheriger Praxis entsteht der Abschnitt mit dem Release.
-  Gehoert zur Release-Vorbereitung.
-- Kein Versionsbump bisher (Build 11 auf 12 und Version 4.1.1 erst in `release/4.1.1`).
+- `CHANGELOG.md`: Abschnitt `[4.1.1 (12)], unreleased` (07.12.2026, `8316a52`), Aussagen nach
+  Beleglage (gemessen am Entwickler-Mac im aktiven Zustand, durch Unit-Tests abgedeckt, oder nicht
+  am Geraet geprueft), Launch-at-Login-Reset als "Changed", W2 als "Known open point". Bei
+  Veroeffentlichung datieren.
+- `RELEASE_NOTES.md`: Abschnitt "4.1.1 (Build 12), not yet released" angelegt.
+- Versionsbump erledigt auf `release/4.1.1` (`76003b7`), Archiv und Preflight siehe
+  `14-release-vorbereitung.md`.
 
 ---
 

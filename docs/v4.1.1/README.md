@@ -1,7 +1,8 @@
 # AudioRouterNow v4.1.1: Arbeitsaufzeichnung
 
 Stand: 2026-12-07
-Branch: `fix/tahoe-ui-v4.1.1` (lokal, nicht gepusht; enthaelt `fix/case-004-multi-pair-offset`)
+Branch: `fix/tahoe-ui-v4.1.1` (lokal, nicht gepusht; enthaelt `fix/case-004-multi-pair-offset`), darauf
+`release/4.1.1` mit Version 4.1.1 (12) und Archiv (lokal, nicht gepusht, kein Tag)
 Basis: `origin/main` = `82999c3` (v4.1, Build 11, released 2026-11-26)
 
 v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
@@ -19,7 +20,8 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 | Tests am Stand `b85c87d` | 81 swift-testing (13 Suites) plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen (07.12.2026, sauberer Export per `git archive`) |
 | Audits | Selbst-Audit plus je ein unabhaengiger Audit fuer L1 bis L3 und fuer die Audit-Fixes A bis D |
 | Historie | unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und unabhaengig geprueft; Melder-Kuerzel am 07.12.2026 durch Rollenbezeichnungen ersetzt (`12-melder-rollenbezeichnungen.md`) |
-| Push, Merge, Versionsbump | offen; Verifikation auf dem Entwickler-Mac erfolgt (Vergleich V1, Teil A, Hoerprobe ohne Auffaelligkeiten), Reste der Checkliste siehe `11`; Push nur auf Anweisung des Nutzers |
+| Versionsbump, Archiv | erledigt 07.12.2026 auf `release/4.1.1`: 4.1.1 (12), Tests 81 plus 133 gruen, signiertes Archiv "AudioRouterNow4 07-12-2026, 10.53" im Organizer, Preflight ohne Abbruch (`14-release-vorbereitung.md`) |
+| Upload, Einreichung, Push, Merge, Tag | offen, nur auf Anweisung des Nutzers; Reste der Checkliste siehe `11` |
 | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung von 4.1.1 im App Store moeglich (er ist kein Beta-Tester), daher keine Vorbedingung fuer Push oder Release |
 
 ---
@@ -40,7 +42,9 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 | [`09-audit-fixes-independent.md`](09-audit-fixes-independent.md) | Unabhaengiger Audit der Audit-Fixes (W1, W2, N1 bis N7) |
 | [`10-offene-punkte.md`](10-offene-punkte.md) | Alle offenen Punkte geordnet: Geraetetest, W2, Push, Nits, Marketing-Grenzfaelle, Aufraeumliste, Altlasten |
 | [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) | Checkliste fuer den Test am Geraet mit Sollwerten und Ergebnisfeldern |
-| [`12-melder-rollenbezeichnungen.md`](12-melder-rollenbezeichnungen.md) | Ersetzung der Melder-Kuerzel durch Rollenbezeichnungen in der ungepushten Historie, Zuordnung alter zu neuen Hashes |
+| [`12-melder-rollenbezeichnungen.md`](12-melder-rollenbezeichnungen.md) | Ersetzung der Melder-Kuerzel und weiterer Kontakt-Kuerzel durch Rollenbezeichnungen in der ungepushten Historie, Zuordnung alter zu neuen Hashes (zwei Durchgaenge) |
+| [`13-appstore-texte.md`](13-appstore-texte.md) | Vorschlag "What's New" und Review-Notiz fuer 4.1.1 (Englisch) |
+| [`14-release-vorbereitung.md`](14-release-vorbereitung.md) | Pruefung build-abhaengiger Migrationen (Launch-at-Login-Reset), Versionssprung, Icon-Befund, Tests, Archiv, Preflight, Upload-Schritte |
 | [`evidence/`](evidence/) | Pixelmessung (6 PNGs), Messwerte, Nachbildung des Footers, Render-Skript; Vergleich am Entwickler-Mac vom 07.12.2026 (zwei Screenshots ohne Metadaten, `geraet-2026-12-07-messung.txt`) |
 
 Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nicht versioniert).
@@ -86,8 +90,9 @@ Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nich
 2. W2 (Geraete ohne Hauptregler): wartet auf den TestFlight-Befund des Audio-Melders.
 3. Push nur auf Anweisung, einzeln per Refspec.
 4. Marketing-Grenzfaelle in `docs/v4.1/README.md`: Nutzerentscheid.
-5. Release-Schritte: Merge in `release/4.1.1`, Build 12, Version 4.1.1, CHANGELOG datieren,
-   RELEASE_NOTES, Archiv, Preflight, Upload, TestFlight, Einreichung, Benachrichtigungen.
+5. Release-Schritte: `release/4.1.1`, Build 12, Version 4.1.1, CHANGELOG- und RELEASE_NOTES-Abschnitt,
+   Archiv und Preflight erledigt (07.12.2026). Offen: Upload, TestFlight, Einreichung, CHANGELOG
+   datieren, Tag, Merge, Push, Benachrichtigungen (Schritte in `14-release-vorbereitung.md`).
 6. Nach Veroeffentlichung: UI-Melder benachrichtigen und nachfragen, ob die Darstellung auf
    seinem Mac stimmt (erst dann ist Bug 1b auf seinem Geraet bestaetigt).
 7. Nebenbefunde an den Device-Cards (Pegel, Latenz, Kanalchips, CBs-Zaehler, Kontrast) sind fuer
