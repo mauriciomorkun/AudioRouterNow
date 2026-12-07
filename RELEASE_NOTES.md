@@ -153,6 +153,79 @@ commit, so the claim and its evidence sit together in the history.
 
 ---
 
+## AudioRouterNow 4.1.1 (Build 12), not yet released
+_Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
+
+> **Status: prepared, not yet uploaded or submitted.** The work record is in [`docs/v4.1.1/`](docs/v4.1.1/).
+
+### For Everyone
+
+#### Two channel pairs on one interface play at the same level again
+
+If you route to two pairs of the same multi-channel interface (for example
+outputs 1&2 and 5&6) and that interface is your Mac's sound output, the second
+pair could be much quieter than the first, especially at low system volume. Both
+pairs now follow the interface's volume control in the same way. Adding or
+removing a pair while audio plays no longer causes a short burst of louder sound.
+
+#### The panel is centred again on macOS Tahoe
+
+On macOS Tahoe the content of the panel could sit closer to the left edge than to
+the right, with a dark strip at the right end of the waveform. The panel content
+is now centred, the waveform reaches both edges, and the title in the header stays
+readable.
+
+#### English labels on the device cards
+
+Two statistics on the device cards were shown in German. They now read "Latency"
+and "Buffer".
+
+#### Launch at Login is reset after the update
+
+If you had "Launch at Login" turned on, the update turns it off. This is
+intentional and works the same way as in 4.1: the app links its consent to run at
+login to the exact build it was granted for. To turn it back on, open
+AudioRouterNow from the menu bar icon and check "Launch at Login" in the footer.
+Your routing settings and volume levels are kept.
+
+### For Power Users
+
+#### Volume on the second pair (CASE-004-B)
+
+`FanOutEngine.computeSlotAppliesVol` skipped software volume only for the default
+device slot at channel offset 0. A second pair on the same device inherited the
+hardware attenuation and still got the software factor on top, so it played at
+volume squared. Slots are now matched on the device UID alone, so every pair of
+the default device gets factor 1.0 and the hardware supplies the attenuation once.
+Because that factor no longer changes when the aggregate is rebuilt, the
+transient boost on adding or removing a pair is gone. Covered by
+`VolumeScalingTests`.
+
+Known open point: if a device exposes volume only per channel (no element 0),
+`VolumeTracker` falls back to channel 1 and 2. Pairs above that would then get
+neither hardware nor software attenuation. This follows from the code and has not
+been observed on a device; it is not changed in 4.1.1.
+
+#### Panel layout on Tahoe (Bug 1b)
+
+The footer reported an ideal width above the 292 pt the panel offers. The root
+container grew to about 339 pt and was centred in the 320 pt panel, which moved
+everything 9.5 pt to the left. The panel width is now fixed, and the footer
+picks one of three layouts with `ViewThatFits` (one regular row, one tighter row,
+two rows). The geometry lives in `PanelLayout.swift` and is covered by
+`PanelLayoutTests`. On the developer's Mac (macOS 26.7.3, routing active, default
+text size) the cards measured 28/28 px from both edges, against 9/47 px in 4.1.
+Larger text, the always-visible scroll bar setting and very long device lists
+were not checked on a device for this update.
+
+#### Waveform and header (Bug 1a, Bug 2)
+
+The waveform is drawn in screen coordinates with the newest sample anchored at the
+right edge (`WaveformGeometry.swift`, `WaveformGeometryTests`). The header title
+and icon use a fixed light colour instead of a vibrancy-dependent style.
+
+---
+
 ## AudioRouterNow 4.1 (Build 11), November 26, 2026
 _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 

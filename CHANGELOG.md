@@ -67,10 +67,11 @@
 
 ---
 
-## [4.1.1], unreleased · _Mac App Store (macOS 14.4+)_
+## [4.1.1 (12)], unreleased · _Mac App Store (macOS 14.4+)_
 
-> **Status: prepared, not yet released.** Bug fix update. Version and build number
-> are set at release. Work record in [`docs/v4.1.1/`](docs/v4.1.1/).
+> **Status: prepared, not yet uploaded or submitted.** Bug fix update. Version 4.1.1,
+> build 12. The date is set when the update is live. Work record in
+> [`docs/v4.1.1/`](docs/v4.1.1/).
 
 ### Fixed
 
@@ -79,16 +80,22 @@
   plus SPDIF 5&6) and that interface was the system output, the second pair got the
   system volume applied twice, up to about 20 dB quieter at low system volume. Every
   pair of the system output device now follows the device's own volume control once.
-  Adding or removing a pair no longer causes a short burst of loud audio either.
+  The same change keeps the volume factor of these pairs constant when the routing
+  is rebuilt, which removes a short burst of louder audio when adding or removing a
+  pair (covered by unit tests; a listening test on the developer's Mac showed no
+  issues, individual steps were not measured).
 
 - **On macOS Tahoe the panel content was shifted to the left.** The cards, buttons
   and sliders sat closer to the left edge than to the right, and the waveform header
   left a dark strip on the right. The cause was the footer row asking for more width
   than the panel offers. The panel now keeps a fixed width, and the footer uses a
-  tighter row or wraps into two rows when space runs out (for example with larger
-  text).
+  tighter row or wraps into two rows when space runs out. Checked on macOS 26.7.3
+  with routing active and default text size: the cards now sit 28/28 px from both
+  edges (4.1: 9/47 px). The tighter and two-row footer variants are covered by unit
+  tests and were not yet checked on a device.
 
-- **The waveform reaches the right edge of the header again.**
+- **The waveform reaches the right edge of the header again.** Measured on the same
+  Mac: the waveform spans the full panel width (4.1 stopped about 9 pt short).
 
 - **The app title and the waveform icon in the header stay readable on macOS Tahoe.**
   Under the Tahoe glass material both could turn dark on the dark header. They are
@@ -97,6 +104,22 @@
 - **Two labels on the device cards were in German.** The card statistics now read
   "Latency" and "Buffer" instead of "Latenz" and "Puffer", like the rest of the
   English interface.
+
+### Changed
+
+- **"Launch at Login" is reset after the update.** As in 4.1, the consent for the
+  launch at login item is tied to the build number it was granted for
+  (`EngineController.hasValidLaunchAtLoginConsent`), so the jump from build 11 to
+  build 12 turns the option off for anyone who had it on. This is intended under
+  Guideline 2.4.5(iii) (decision recorded in `docs/v4.1/09-final-report.md`,
+  section 12.5). Re-enable it with the "Launch at Login" checkbox in the footer.
+
+### Known open point
+
+- Not changed in this update: on an interface that exposes volume only per channel
+  (no main volume element), pairs above 1&2 of the system output may not follow the
+  system volume. This is an assumption from reading the code and has not been
+  observed on a device. Details: `docs/v4.1.1/10-offene-punkte.md`, section 2.
 
 ## [4.1 (11)], 2026-11-26 · _Mac App Store (macOS 14.4+)_
 
