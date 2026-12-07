@@ -22,6 +22,7 @@
 		604A0CBD3B3ED10613523F12 /* AudioRouterNowApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEB266406160BB3741B5FE42 /* AudioRouterNowApp.swift */; };
 		68E7D35963A2335E6CC9998D /* ExclusiveRoutingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E243647C7722F28984F4EDAA /* ExclusiveRoutingTests.swift */; };
 		701CA10551FA036E3232F720 /* WaveformPhaseTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD142B4EEB308C692F97C797 /* WaveformPhaseTests.swift */; };
+		7088A3A6B27BAEBE8A58980F /* VolumeControlChannelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED0F03E7A77DA0C679CB2D6 /* VolumeControlChannelsTests.swift */; };
 		70FB468AF09A0C617CDCF600 /* DeviceCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26551DEE2CC0C9EC56EBD85D /* DeviceCardView.swift */; };
 		7115531B94BA0E9DF2DA87A6 /* AudioRouterKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B98FDB53F61010BF230A941C /* AudioRouterKitTests.swift */; };
 		7EF9EF1FB2D68DD07B41E847 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 014FD48878E629F533B86187 /* Assets.xcassets */; };
@@ -68,6 +69,7 @@
 		74E9A681D53A6C11F701ABB6 /* AudioRouterNow4.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AudioRouterNow4.entitlements; sourceTree = "<group>"; };
 		79DF8597C2793331AC6C3E10 /* EngineController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineController.swift; sourceTree = "<group>"; };
 		8C5C2457054F5D487E24DED9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		8ED0F03E7A77DA0C679CB2D6 /* VolumeControlChannelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeControlChannelsTests.swift; sourceTree = "<group>"; };
 		ACF60009A2D3E78F787E2A27 /* WaveHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveHeaderView.swift; sourceTree = "<group>"; };
 		B98FDB53F61010BF230A941C /* AudioRouterKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRouterKitTests.swift; sourceTree = "<group>"; };
 		C49B89F76CABE326345D32E6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -191,6 +193,7 @@
 				0D44FC761280BBF66CD4B4CC /* SoloGainTests.swift */,
 				2C2C99DDD62EF5E834C8D158 /* SoloSlotRangeTests.swift */,
 				5E47C48564D0DAC14B6F53EF /* SRListenerTests.swift */,
+				8ED0F03E7A77DA0C679CB2D6 /* VolumeControlChannelsTests.swift */,
 				EED25EC2DF338E249FBFEBE9 /* VolumeFreezeTests.swift */,
 				CA0D39B4B5A75083A5E5E122 /* VolumeScalingTests.swift */,
 				1A15A936EE609AF280EE9E83 /* WaveEnergyMathTests.swift */,
@@ -342,6 +345,7 @@
 				EB46DF71A16D1A91383FA3CD /* SlotGainsTests.swift in Sources */,
 				AE0025555EF833ED8BF36EE2 /* SoloGainTests.swift in Sources */,
 				0F2375D314A05F2EBF2086CB /* SoloSlotRangeTests.swift in Sources */,
+				7088A3A6B27BAEBE8A58980F /* VolumeControlChannelsTests.swift in Sources */,
 				F468C1F0476F84D537824F25 /* VolumeFreezeTests.swift in Sources */,
 				3D20A20889BE15D6304FEC62 /* VolumeScalingTests.swift in Sources */,
 				53159D2C91459D928E2030DB /* WaveEnergyMathTests.swift in Sources */,

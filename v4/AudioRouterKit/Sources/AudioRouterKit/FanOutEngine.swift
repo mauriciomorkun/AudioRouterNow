@@ -586,18 +586,37 @@ public final class FanOutEngine {
         slotDeviceKeys = resolvableOutputs.map { "\($0.uid):\($0.channelOffset)" }
 
         // CASE-004: pro Slot entscheiden, ob vol in Software anzuwenden ist.
-        // Regel: Jeder Slot AUF DEM Default-Output-Gerät mit Hardware-Volume
-        //        bekommt Faktor 1.0, seine geräteweite Hardware skaliert vol
-        //        bereits selbst. Das gilt auch für ein zweites Kanalpaar desselben
-        //        Geräts (CASE-004-B, analog 1&2 plus SPDIF 5&6).
+        // Regel: Ein Slot AUF DEM Default-Output-Gerät bekommt Faktor 1.0 nur,
+        //        wenn die Hardware vol für genau seine Kanäle nachweislich selbst
+        //        anwendet. Mit Hauptregler (Element 0) gilt das für jedes Paar
+        //        (CASE-004-B, analog 1&2 plus SPDIF 5&6), mit reinen Kanalreglern
+        //        nur für Kanal 1 und ggf. 2 (W2).
         //        Alle fremden Slots bekommen vol, sonst spielen reglerlose Ziele
         //        auf Anschlag.
-        let defaultHasHW = volumeTracker?.defaultDeviceHasHardwareVolume ?? true
+        // W2: Faktor 1.0 nur fuer Kanaele, die die Hardware nachweislich regelt
+        //     (Hauptregler: alle; nur Kanalregler: Kanal 1, ggf. 2). Gehoert der
+        //     Tracker-Zustand zu einem anderen Geraet als dem eben gelesenen
+        //     Standardgeraet (Wechsel zur Laufzeit, Wettlauf), ist nichts belegt:
+        //     alle Default-Slots bekommen `vol` (leise Richtung). Ohne Tracker
+        //     bleibt es beim bisherigen Verhalten (`vol` ist dann ohnehin 1.0).
+        let defaultControl: DefaultVolumeControl
+        if let tracker = volumeTracker {
+            let snap = tracker.defaultVolumeControlSnapshot
+            defaultControl = (snap.deviceID == Self.deviceIDForUID(defaultOutputUID))
+                ? snap.control
+                : .channels([])
+        } else {
+            defaultControl = .main
+        }
+        let defaultChannelCount = Self.deviceIDForUID(defaultOutputUID)
+            .flatMap { Self.outputChannelCount(for: $0) }
         let slotAppliesVol = Self.computeSlotAppliesVol(
             outputs: resolvableOutputs,
             defaultOutputUID: defaultOutputUID,
-            defaultHasHardwareVolume: defaultHasHW
+            defaultVolumeControl: defaultControl,
+            defaultChannelCount: defaultChannelCount
         )
+        diagLogger.debug("W2: defaultControl=\(String(describing: defaultControl), privacy: .public) channels=\(defaultChannelCount ?? -1, privacy: .public) appliesVol=\(slotAppliesVol.description, privacy: .public)")
 
         reseedSlotGains()   // F16: Slot-Reihenfolge steht jetzt fest, Gains einsäen
 
@@ -1410,38 +1429,76 @@ public final class FanOutEngine {
     /// und NICHT über `channelOffset`: gewinnt ein anderes Gerät die Master-Rolle,
     /// stehen dessen Slots zuerst, die UID bleibt der verlässliche Bezug.
     ///
-    /// `channelOffset` wird bewusst ignoriert (CASE-004-B, gemeldet für ein
-    /// Multi-Channel-Interface mit zwei Paaren, analog 1&2 und
-    /// SPDIF 5&6). `kAudioDevicePropertyVolumeScalar` ist der GERÄTEWEITE
-    /// Hardware-Pegel: die Hardware skaliert damit die gesamte Ausgabe des Geräts,
-    /// jedes Kanalpaar eingeschlossen. Ein zweites Paar auf demselben Gerät erbt
-    /// diese Abschwächung also bereits aus der Hardware. Bekäme es zusätzlich `vol`
-    /// in Software, wäre es `vol²` und damit um bis zu 20 dB zu leise. Die frühere
-    /// Annahme, `VolumeScalar` steuere nur das primäre Stereo-Paar und Kanal 3/4
-    /// brauche `vol` als Proxy, war nie am Gerät belegt und ist durch diese Meldung
-    /// widerlegt.
+    /// Hauptregler (`.main`, Element 0): `channelOffset` wird ignoriert
+    /// (CASE-004-B, gemeldet für ein Multi-Channel-Interface mit zwei Paaren,
+    /// analog 1&2 und SPDIF 5&6). Der Pegel auf Element 0 gilt als GERÄTEWEIT:
+    /// die Hardware skaliert damit jedes Kanalpaar. Bekäme ein zweites Paar
+    /// zusätzlich `vol` in Software, wäre es `vol²`. Grundlage ist die
+    /// Nutzermeldung zu CASE-004-B, am Gerät gemessen ist das nicht.
     ///
-    /// Folge: auf einem Gerät mit mehreren Paaren bekommen MEHRERE Slots den
-    /// Faktor 1.0. Das ist korrekt und nicht die laute Fehlerrichtung, denn für
-    /// jeden dieser Slots liefert die geräteweite Hardware die Abschwächung selbst.
-    /// Fremde Geräte sind davon unberührt und behalten `vol`.
+    /// Nur Kanalregler (`.channels`, W2): geräteweit ist hier nichts. Faktor 1.0
+    /// bekommt ein Slot nur, wenn ALLE Kanäle, die er tatsächlich beschreibt, in
+    /// der Menge der nachweislich geregelten Kanäle liegen (siehe
+    /// `VolumeTracker.resolveVolumeControl`). Höhere Paare und Slots, die
+    /// geregelte und ungeregelte Kanäle mischen, bekommen `vol`. Liegt ein Teil
+    /// des Slots doch in Hardware, wird er dadurch leiser, nie lauter.
     ///
-    /// Im Software-Volume-Modus (`defaultHasHardwareVolume == false`) trägt die
-    /// Hardware nichts bei, dann bekommt auch jeder Default-Geräte-Slot `vol`,
-    /// sonst wirkte der Systemregler gar nicht mehr.
+    /// Im Software-Volume-Modus (`.software`) trägt die Hardware nichts bei, dann
+    /// bekommt auch jeder Default-Geräte-Slot `vol`, sonst wirkte der
+    /// Systemregler gar nicht mehr.
     ///
+    /// - Parameters:
+    ///   - defaultChannelCount: Ausgabekanäle des Default-Geräts, `nil` wenn
+    ///     nicht lesbar. Dann gelten beide Kanäle des Slots als beschrieben
+    ///     (strengere Prüfung).
     /// - Returns: Array in der Reihenfolge von `outputs`. `true` = `vol`
-    ///   anwenden (Fremdgerät oder Software-Volume-Modus), `false` = Faktor 1.0.
+    ///   anwenden, `false` = Faktor 1.0.
+    nonisolated static func computeSlotAppliesVol(
+        outputs: [OutputConfig],
+        defaultOutputUID: String,
+        defaultVolumeControl: DefaultVolumeControl,
+        defaultChannelCount: Int?
+    ) -> [Bool] {
+        outputs.map { config in
+            guard config.uid == defaultOutputUID else { return true }
+            switch defaultVolumeControl {
+            case .software:
+                return true
+            case .main:
+                return false
+            case .channels(let regulated):
+                let written = slotChannels(
+                    channelOffset: config.channelOffset,
+                    deviceChannelCount: defaultChannelCount)
+                guard !written.isEmpty else { return true }
+                return !written.isSubset(of: regulated)
+            }
+        }
+    }
+
+    /// Bisherige Form (Bool), gleichbedeutend mit `.main` bzw. `.software`.
+    /// Bleibt, damit die Tests des Hauptregler-Verhaltens unverändert gelten.
     nonisolated static func computeSlotAppliesVol(
         outputs: [OutputConfig],
         defaultOutputUID: String,
         defaultHasHardwareVolume: Bool
     ) -> [Bool] {
-        outputs.map { config in
-            let isDefaultDevice = config.uid == defaultOutputUID
-            if isDefaultDevice && defaultHasHardwareVolume { return false }
-            return true
-        }
+        computeSlotAppliesVol(
+            outputs: outputs,
+            defaultOutputUID: defaultOutputUID,
+            defaultVolumeControl: defaultHasHardwareVolume ? .main : .software,
+            defaultChannelCount: nil)
+    }
+
+    /// W2: die Gerätekanäle (1-basiert, wie die Core-Audio-Elemente), die ein
+    /// Slot beschreibt: `channelOffset + 1` und `channelOffset + 2`, begrenzt auf
+    /// die Kanalzahl (Mono-Gerät: nur einer). Unbekannte Kanalzahl: beide.
+    /// Negativer Offset: leer (ungültig, der Aufrufer dämpft dann in Software).
+    nonisolated static func slotChannels(channelOffset: Int, deviceChannelCount: Int?) -> Set<Int> {
+        guard channelOffset >= 0 else { return [] }
+        let pair = [channelOffset + 1, channelOffset + 2]
+        guard let n = deviceChannelCount, n > 0 else { return Set(pair) }
+        return Set(pair.filter { $0 <= n })
     }
 
     /// CASE-004: entscheidet den Software-Lautstärkefaktor für EINEN Slot.

@@ -10,6 +10,21 @@ import CoreAudio
 import Foundation
 import os
 
+/// W2: welche Kanaele des Standardgeraets ihre Lautstaerke nachweislich in
+/// Hardware bekommen. Grundlage fuer `FanOutEngine.computeSlotAppliesVol`.
+///
+/// - `software`: kein Hardware-Regler, die App daempft selbst.
+/// - `main`: Hauptregler (Element 0). Gilt fuer das ganze Geraet (CASE-004-B,
+///   am Geraet nicht gemessen), alle Kanaele.
+/// - `channels`: nur Kanalregler. Die Menge enthaelt die Kanaele (1-basiert,
+///   Core-Audio-Elementnummern), fuer die belegt ist, dass ihre Hardware genau
+///   `vol` anwendet. Leere Menge = nichts belegt, ueberall in Software daempfen.
+enum DefaultVolumeControl: Equatable, Sendable {
+    case software
+    case main
+    case channels(Set<Int>)
+}
+
 /// Verfolgt die System-Lautstärke (Volume + Mute) des aktuellen
 /// Default-Output-Geräts und stellt einen RT-sicheren Skalar für den IOProc bereit.
 ///
@@ -37,6 +52,14 @@ final class VolumeTracker: @unchecked Sendable {
         queue.sync { hasHardwareVolume }
     }
 
+    /// W2: Build-Zeit-Abfrage (nur aus MainActor-Kontext, nicht aus IOProc).
+    /// Liefert das Geraet, auf das sich der Tracker gerade bezieht, und welche
+    /// seiner Kanaele die Hardware nachweislich regelt. Die Geraete-ID dient dem
+    /// Aufrufer zum Abgleich mit dem Standardgeraet, das er selbst gelesen hat.
+    var defaultVolumeControlSnapshot: (deviceID: AudioObjectID, control: DefaultVolumeControl) {
+        queue.sync { (currentDeviceID, volumeControl) }
+    }
+
     // MARK: Interne State
 
     private let queue = DispatchQueue(
@@ -57,6 +80,16 @@ final class VolumeTracker: @unchecked Sendable {
     /// HDMI) → Software-Volume-Modus: der ARN-Slider steuert `softwareVolume`,
     /// das direkt als `volumeScale` in den IOProc fließt. Nur auf `queue` berühren.
     private var hasHardwareVolume = true
+
+    /// W2: Kanaele mit nachweislicher Hardware-Lautstaerke, siehe
+    /// `DefaultVolumeControl`. Einmal pro Geraetewechsel in `updateDevice`
+    /// ermittelt. Nur auf `queue` beruehren.
+    private var volumeControl: DefaultVolumeControl = .main
+
+    /// W2: Element, auf dem Mute gelesen und verfolgt wird. Element 0, sonst
+    /// Kanal 1 (Geraete mit Mute nur pro Kanal), `nil` = kein Mute-Regler.
+    /// Nur auf `queue` beruehren.
+    private var muteElement: AudioObjectPropertyElement? = kAudioObjectPropertyElementMain
 
     /// Interner Software-Gain [0…1] für den Software-Volume-Modus.
     /// Überlebt Default-Device-Wechsel innerhalb einer Tracker-Lebensdauer.
@@ -226,6 +259,20 @@ final class VolumeTracker: @unchecked Sendable {
             hasHardwareVolume = false
             logger.log("VolumeTracker: Gerät ohne Volume-Property → Software-Volume-Modus")
         }
+        // W2: Kanaele mit nachweislicher Hardware-Lautstaerke und Mute-Element
+        // einmal pro Geraetewechsel bestimmen. Abfragefehler zaehlen als "nicht
+        // vorhanden", das ist die leise Richtung. Aus demselben Ergebnis wie
+        // hasHardwareVolume/volumeElement abgeleitet, damit beide nie auseinanderlaufen.
+        volumeControl = Self.resolveVolumeControl(
+            hasMainVolume: hasHardwareVolume && volumeElement == kAudioObjectPropertyElementMain,
+            hasChannel1Volume: hasHardwareVolume && volumeElement == 1,
+            channel2Settable: Self.isOutputPropertySettable(newID, kAudioDevicePropertyVolumeScalar, 2)
+        )
+        muteElement = Self.resolveMuteElement(
+            hasMainMute: Self.hasOutputProperty(newID, kAudioDevicePropertyMute, kAudioObjectPropertyElementMain),
+            hasChannel1Mute: Self.hasOutputProperty(newID, kAudioDevicePropertyMute, 1)
+        )
+        logger.log("VolumeTracker: volumeControl=\(String(describing: self.volumeControl), privacy: .public) muteElement=\(self.muteElement.map { Int($0) } ?? -1, privacy: .public)")
         currentDeviceID = newID
         addDeviceListeners(to: newID)
         readEffectiveVolume(for: newID)
@@ -247,11 +294,12 @@ final class VolumeTracker: @unchecked Sendable {
             AudioObjectAddPropertyListenerBlock(deviceID, &volAddr, queue, block)
         }
 
-        // Mute-Listener
+        // Mute-Listener (W2: Element 0 oder Kanal 1, siehe resolveMuteElement)
+        guard let muteEl = muteElement else { return }
         var muteAddr = AudioObjectPropertyAddress(
             mSelector: kAudioDevicePropertyMute,
             mScope: kAudioObjectPropertyScopeOutput,
-            mElement: kAudioObjectPropertyElementMain
+            mElement: muteEl
         )
         if AudioObjectHasProperty(deviceID, &muteAddr) {
             let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
@@ -276,10 +324,13 @@ final class VolumeTracker: @unchecked Sendable {
             volumeListenerBlock = nil
         }
         if let block = muteListenerBlock {
+            // W2: dasselbe Element wie beim Anmelden. `muteElement` ist hier noch
+            // der Wert des alten Geraets, weil updateDevice ihn erst nach diesem
+            // Aufruf neu bestimmt. Ein Listener existiert nur, wenn es nicht nil war.
             var addr = AudioObjectPropertyAddress(
                 mSelector: kAudioDevicePropertyMute,
                 mScope: kAudioObjectPropertyScopeOutput,
-                mElement: kAudioObjectPropertyElementMain
+                mElement: muteElement ?? kAudioObjectPropertyElementMain
             )
             AudioObjectRemovePropertyListenerBlock(id, &addr, queue, block)
             muteListenerBlock = nil
@@ -312,20 +363,91 @@ final class VolumeTracker: @unchecked Sendable {
         return nil
     }
 
+    // MARK: W2, Kanalregler und Mute-Element (reine Funktionen, unit-testbar)
+
+    /// W2: bestimmt, welche Kanaele ihre Lautstaerke nachweislich in Hardware
+    /// bekommen. Reine Funktion, damit die Regel ohne Geraet pruefbar ist.
+    ///
+    /// - Element 0 vorhanden: `.main`, wie bisher (CASE-004-B).
+    /// - Nur Kanal 1: `vol` ist der gelesene Wert von Kanal 1, seine Hardware
+    ///   wendet also genau `vol` an. Kanal 2 zaehlt nur mit, wenn sein Regler
+    ///   einstellbar ist: `setSystemVolume` spiegelt dorthin, und die virtuelle
+    ///   Hauptlautstaerke des Systems haelt die Balance der Kanalregler
+    ///   (`AudioHardwareService.h`, `kAudioHardwareServiceDeviceProperty_VirtualMainVolume`).
+    ///   Kanal 3 und hoeher zaehlen nie: welche Kanaele das System dort regelt,
+    ///   haengt vom bevorzugten Layout des Geraets ab, und die App schreibt sie
+    ///   nicht. Unbelegt heisst: in Software daempfen.
+    /// - Nichts davon: `.software`.
+    nonisolated static func resolveVolumeControl(
+        hasMainVolume: Bool,
+        hasChannel1Volume: Bool,
+        channel2Settable: Bool
+    ) -> DefaultVolumeControl {
+        if hasMainVolume { return .main }
+        if hasChannel1Volume { return .channels(channel2Settable ? [1, 2] : [1]) }
+        return .software
+    }
+
+    /// W2: Element, auf dem Mute gelesen wird. Element 0 hat Vorrang, sonst
+    /// Kanal 1 (Mute nur pro Kanal), sonst keines. Ohne Mute-Regler setzt macOS
+    /// die Stummschaltung ueber Skalar 0 um, das deckt der Lautstaerke-Pfad ab.
+    nonisolated static func resolveMuteElement(
+        hasMainMute: Bool,
+        hasChannel1Mute: Bool
+    ) -> AudioObjectPropertyElement? {
+        if hasMainMute { return kAudioObjectPropertyElementMain }
+        if hasChannel1Mute { return 1 }
+        return nil
+    }
+
+    /// `AudioObjectHasProperty` im Output-Scope. Nur ausserhalb des IOProc.
+    private static func hasOutputProperty(
+        _ deviceID: AudioObjectID,
+        _ selector: AudioObjectPropertySelector,
+        _ element: AudioObjectPropertyElement
+    ) -> Bool {
+        var addr = AudioObjectPropertyAddress(
+            mSelector: selector,
+            mScope: kAudioObjectPropertyScopeOutput,
+            mElement: element
+        )
+        return AudioObjectHasProperty(deviceID, &addr)
+    }
+
+    /// Vorhanden UND einstellbar; ein Abfragefehler zaehlt als `false`.
+    private static func isOutputPropertySettable(
+        _ deviceID: AudioObjectID,
+        _ selector: AudioObjectPropertySelector,
+        _ element: AudioObjectPropertyElement
+    ) -> Bool {
+        var addr = AudioObjectPropertyAddress(
+            mSelector: selector,
+            mScope: kAudioObjectPropertyScopeOutput,
+            mElement: element
+        )
+        guard AudioObjectHasProperty(deviceID, &addr) else { return false }
+        var settable: DarwinBoolean = false
+        guard AudioObjectIsPropertySettable(deviceID, &addr, &settable) == noErr else { return false }
+        return settable.boolValue
+    }
+
     // MARK: Volume-Lese-Logik (läuft auf `queue`)
 
     private func readEffectiveVolume(for deviceID: AudioObjectID) {
-        // 1. Mute prüfen
-        var muteAddr = AudioObjectPropertyAddress(
-            mSelector: kAudioDevicePropertyMute,
-            mScope: kAudioObjectPropertyScopeOutput,
-            mElement: kAudioObjectPropertyElementMain
-        )
+        // 1. Mute prüfen (W2: Element 0, sonst Kanal 1, siehe resolveMuteElement).
+        //    Ein Kanal-Mute wird so wie die Stummtaste als vol 0 codiert und
+        //    stummt damit ueber effectiveVolume jedes Paar, nicht nur Kanal 1/2.
         var muted: UInt32 = 0
-        var muteSize = UInt32(MemoryLayout<UInt32>.size)
-        let hasMute = AudioObjectHasProperty(deviceID, &muteAddr)
-        if hasMute {
-            _ = AudioObjectGetPropertyData(deviceID, &muteAddr, 0, nil, &muteSize, &muted)
+        if let muteEl = muteElement {
+            var muteAddr = AudioObjectPropertyAddress(
+                mSelector: kAudioDevicePropertyMute,
+                mScope: kAudioObjectPropertyScopeOutput,
+                mElement: muteEl
+            )
+            var muteSize = UInt32(MemoryLayout<UInt32>.size)
+            if AudioObjectHasProperty(deviceID, &muteAddr) {
+                _ = AudioObjectGetPropertyData(deviceID, &muteAddr, 0, nil, &muteSize, &muted)
+            }
         }
         if muted != 0 {
             // CASE-007: Mute passiert den Freeze immer (isMute).
