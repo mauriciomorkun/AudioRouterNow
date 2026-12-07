@@ -255,9 +255,9 @@ struct StatsGrid: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            stat("Latenz", latency.map { String(format: "%.1f ms", $0.totalMilliseconds) } ?? "–")
+            stat("Latency", latency.map { String(format: "%.1f ms", $0.totalMilliseconds) } ?? "–")
             divider
-            stat("Puffer", "\(controller.bufferFrames)")
+            stat("Buffer", "\(controller.bufferFrames)")
             divider
             stat("Rate", latency.map { String(format: "%.1f kHz", $0.sampleRate / 1000) } ?? "–")
         }

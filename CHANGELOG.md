@@ -94,6 +94,10 @@
   Under the Tahoe glass material both could turn dark on the dark header. They are
   now drawn in a fixed light color.
 
+- **Two labels on the device cards were in German.** The card statistics now read
+  "Latency" and "Buffer" instead of "Latenz" and "Puffer", like the rest of the
+  English interface.
+
 ## [4.1 (11)], 2026-11-26 · _Mac App Store (macOS 14.4+)_
 
 > **Status: released. Live since 26.11.2026 (submitted 24.11.2026).** Work record in [`docs/v4.1/`](docs/v4.1/).
