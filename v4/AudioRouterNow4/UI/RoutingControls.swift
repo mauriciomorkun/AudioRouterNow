@@ -232,6 +232,10 @@ struct FooterRow: View {
             // Reihe. Keine weitere Funktion entfernt, nichts versteckt. Launch at
             // Login bleibt sichtbar und als Checkbox bedienbar (Guideline
             // 2.4.5(iii)). Support ist als Mint-Pille mit Wort aufgewertet (S1).
+            // v4.1.1: Reicht der Platz fuer eine Reihe nicht (groessere Metrik),
+            // weicht der Footer auf eine engere Reihe und zuletzt auf zwei Reihen
+            // aus (vom Nutzer freigegebene Abweichung von C3, siehe
+            // docs/v4.1.1/02-plan-footer-layout.md).
             footerControls
                 .coordinateSpace(name: Self.coordinateSpace)
                 .overlay(alignment: .top) { hoverBubble }
@@ -248,48 +252,67 @@ struct FooterRow: View {
 
     // MARK: Reihe
 
-    @ViewBuilder private var footerControls: some View {
-        HStack(spacing: 10) {
-            // Launch at Login (Checkbox, sichtbar, Guideline 2.4.5(iii)).
-            // `lineLimit(1)` plus `fixedSize(horizontal:)` verhindern, dass das Label
-            // bei groesserer Schrift zweizeilig umbricht (Audit C3, Punkt D). Die
-            // Reihe bleibt einzeilig; wenn der Platz sehr eng wird, schrumpft
-            // zuerst der flexible `Spacer`, erst danach wird das Label skaliert
-            // (`minimumScaleFactor`), bevor etwas abgeschnitten wuerde. Die Checkbox
-            // bleibt sichtbar und bedienbar.
-            tracked(.launchAtLogin, Toggle("Launch at Login", isOn: Binding(
-                get: { controller.launchAtLogin },
-                set: { newValue in
-                    if newValue {
-                        controller.requestLaunchAtLoginEnable()  // Consent-Gate
-                    } else {
-                        controller.launchAtLogin = false  // Deaktivieren immer direkt
-                    }
-                }
-            ))
-                .toggleStyle(.checkbox).font(.system(size: 11))
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .fixedSize(horizontal: true, vertical: false))
-
-            // Support-Pille (S1): Herz plus Wort, dezente Mint-Fuellung.
+    /// Footer-Elemente in einer von drei Anordnungen (eine Reihe, engere Reihe,
+    /// zwei Reihen), gewaehlt per `ViewThatFits` in ``FooterArrangement``
+    /// (AudioRouterKit, dort getestet). Die Knoepfe existieren nur einmal (Teil-
+    /// Views unten) und werden als Slots uebergeben; `tracked(...)` haengt an jedem
+    /// Slot, Koordinatenraum, Bubble und Breitenmessung am Container in `body`.
+    /// Damit sind Hover-Anker und VoiceOver-Hinweise in jeder Variante intakt.
+    ///
+    /// Bug 1b (v4.1.1): Der Footer darf nie breiter melden als vorgeschlagen
+    /// (320 - 2 x 14 = 292 pt). Frueher meldete die Reihe ca. 311 bis 316 pt, der
+    /// Root-Container wurde breiter als 320 pt und `.frame(width: 320)` zentrierte
+    /// ihn, alles rutschte nach links. Siehe docs/v4.1.1/02-plan-footer-layout.md.
+    private var footerControls: some View {
+        FooterArrangement {
+            launchToggle
+        } support: {
             supportPill
-
-            Spacer()
-
+        } icons: {
             // Icon-Gruppe: Lock, Exclusive, Bug.
             lockButton
             exclusiveButton
             bugButton
-
-            // Quit rechts. `lineLimit(1)` plus `fixedSize`, damit das Wort bei
-            // engem Platz nicht vertikal umbricht und die Reihe einzeilig bleibt.
-            tracked(.quit, Button("Quit") { clearHover(); NSApplication.shared.terminate(nil) }
-                .buttonStyle(.plain).font(.system(size: 11)).foregroundStyle(.secondary)
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .accessibilityLabel("Quit AudioRouterNow"))
+        } quit: {
+            quitButton
         }
+    }
+
+    // MARK: Launch at Login
+
+    /// Launch at Login (Checkbox, sichtbar, Guideline 2.4.5(iii)).
+    /// `lineLimit(1)` haelt das Label einzeilig (Audit C3, Punkt D). Bewusst OHNE
+    /// `fixedSize`: der Toggle ist das einzige schrumpffaehige Element (niedrige
+    /// Layout-Prioritaet, Support und Quit tragen 1). Wird es eng, waehlt
+    /// ``FooterArrangement`` zuerst eine engere Anordnung; erst wenn auch zwei
+    /// Reihen nicht passen, wird das Label skaliert (`minimumScaleFactor`). Die
+    /// Checkbox bleibt sichtbar und bedienbar.
+    private var launchToggle: some View {
+        tracked(.launchAtLogin, Toggle("Launch at Login", isOn: Binding(
+            get: { controller.launchAtLogin },
+            set: { newValue in
+                if newValue {
+                    controller.requestLaunchAtLoginEnable()  // Consent-Gate
+                } else {
+                    controller.launchAtLogin = false  // Deaktivieren immer direkt
+                }
+            }
+        ))
+            .toggleStyle(.checkbox).font(.system(size: 11))
+            .lineLimit(1)
+            .minimumScaleFactor(0.75))
+    }
+
+    // MARK: Quit
+
+    /// Quit. `lineLimit(1)` plus `fixedSize`, damit das Wort bei engem Platz
+    /// nicht vertikal umbricht.
+    private var quitButton: some View {
+        tracked(.quit, Button("Quit") { clearHover(); NSApplication.shared.terminate(nil) }
+            .buttonStyle(.plain).font(.system(size: 11)).foregroundStyle(.secondary)
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .accessibilityLabel("Quit AudioRouterNow"))
     }
 
     // MARK: Support-Pille (S1)
@@ -297,6 +320,11 @@ struct FooterRow: View {
     /// Herz plus Wort "Support" als dezente Mint-Pille (eingeklappt) bzw. X plus
     /// "Close" (aufgeklappt). Keine Dauer-Animation; Fuellung hellt nur beim Hover
     /// leicht auf. Oeffnet/schliesst den Tip Jar (freiwilliger In-App-Kauf).
+    ///
+    /// v4.1.1: Die Pille ist in beiden Zustaenden gleich breit
+    /// (``WidthReservingStack`` reserviert die breitere Variante, Icon und Wort).
+    /// Sonst aenderte sich beim Oeffnen die Idealbreite der Reihe und
+    /// ``FooterArrangement`` koennte nahe einer Schwelle die Anordnung wechseln.
     @ViewBuilder private var supportPill: some View {
         tracked(.support, Button {
             clearHover()
@@ -304,13 +332,11 @@ struct FooterRow: View {
                 showTipJar.toggle()
             }
         } label: {
-            HStack(spacing: 4) {
-                Image(systemName: showTipJar ? "xmark" : "heart.fill")
-                    .font(.system(size: 10, weight: .semibold))
-                Text(showTipJar ? "Close" : "Support")
-                    .font(.system(size: 11, weight: .medium))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
+            WidthReservingStack {
+                supportPillContent(open: showTipJar)
+            } reserving: {
+                supportPillContent(open: false)
+                supportPillContent(open: true)
             }
             .foregroundStyle(showTipJar ? Color.secondary : ARNColor.accent)
             .padding(.horizontal, 8)
@@ -327,6 +353,19 @@ struct FooterRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(showTipJar ? "Hide support" : "Support the developer"))
+    }
+
+    /// Icon plus Wort der Support-Pille fuer einen Zustand (`open` = Tip Jar offen).
+    /// Einmal sichtbar und je Zustand einmal unsichtbar als Breitenhalter genutzt.
+    private func supportPillContent(open: Bool) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: open ? "xmark" : "heart.fill")
+                .font(.system(size: 10, weight: .semibold))
+            Text(open ? "Close" : "Support")
+                .font(.system(size: 11, weight: .medium))
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+        }
     }
 
     // MARK: Icon-Knoepfe

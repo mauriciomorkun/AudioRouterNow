@@ -36,7 +36,7 @@
 		C0B24AE534AA9095CD0D790A /* AddDeviceMenuModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5AA99B6274576229A97CFA1 /* AddDeviceMenuModelTests.swift */; };
 		C2B0674831C4A95053E191BC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C49B89F76CABE326345D32E6 /* AppDelegate.swift */; };
 		CB53A9A93B7166BEAC681BAD /* PeakMetersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06DF402AB77A9FFA8C3D2957 /* PeakMetersTests.swift */; };
-		E3C11FC20E2DC41F77BE9905 /* ScrollViewFixer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89BDD80A965E91AEADB7DF01 /* ScrollViewFixer.swift */; };
+		E2F37A2FFB479431E766B8DB /* PanelLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466D441F839BE1CB32692730 /* PanelLayoutTests.swift */; };
 		E7B291523E5F9BF03535CA0A /* AudioRouterKit in Frameworks */ = {isa = PBXBuildFile; productRef = EBD933CC0F28D96A5245FFB9 /* AudioRouterKit */; };
 		EB46DF71A16D1A91383FA3CD /* SlotGainsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 700AEE35540E72ACC1C86503 /* SlotGainsTests.swift */; };
 		F468C1F0476F84D537824F25 /* VolumeFreezeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EED25EC2DF338E249FBFEBE9 /* VolumeFreezeTests.swift */; };
@@ -57,6 +57,7 @@
 		351B993715D113FB2C7CEA9F /* AudioRouterNow4.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AudioRouterNow4.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		35BC3881509937A6F008735A /* AudioRouterNow.storekit */ = {isa = PBXFileReference; path = AudioRouterNow.storekit; sourceTree = "<group>"; };
 		3BEB365C44C57A8FD49D4DC5 /* FooterTipsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FooterTipsTests.swift; sourceTree = "<group>"; };
+		466D441F839BE1CB32692730 /* PanelLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelLayoutTests.swift; sourceTree = "<group>"; };
 		5E47C48564D0DAC14B6F53EF /* SRListenerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRListenerTests.swift; sourceTree = "<group>"; };
 		5F9070C5CFF77A6BF32DE051 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		631476EA35031D21D3106EBD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -66,7 +67,6 @@
 		700AEE35540E72ACC1C86503 /* SlotGainsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotGainsTests.swift; sourceTree = "<group>"; };
 		74E9A681D53A6C11F701ABB6 /* AudioRouterNow4.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AudioRouterNow4.entitlements; sourceTree = "<group>"; };
 		79DF8597C2793331AC6C3E10 /* EngineController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineController.swift; sourceTree = "<group>"; };
-		89BDD80A965E91AEADB7DF01 /* ScrollViewFixer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewFixer.swift; sourceTree = "<group>"; };
 		8C5C2457054F5D487E24DED9 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		ACF60009A2D3E78F787E2A27 /* WaveHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveHeaderView.swift; sourceTree = "<group>"; };
 		B98FDB53F61010BF230A941C /* AudioRouterKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioRouterKitTests.swift; sourceTree = "<group>"; };
@@ -185,6 +185,7 @@
 				E243647C7722F28984F4EDAA /* ExclusiveRoutingTests.swift */,
 				3BEB365C44C57A8FD49D4DC5 /* FooterTipsTests.swift */,
 				D7CDC7CC69562787EE39FCF5 /* OutputLimitsTests.swift */,
+				466D441F839BE1CB32692730 /* PanelLayoutTests.swift */,
 				06DF402AB77A9FFA8C3D2957 /* PeakMetersTests.swift */,
 				700AEE35540E72ACC1C86503 /* SlotGainsTests.swift */,
 				0D44FC761280BBF66CD4B4CC /* SoloGainTests.swift */,
@@ -205,7 +206,6 @@
 				26551DEE2CC0C9EC56EBD85D /* DeviceCardView.swift */,
 				8C5C2457054F5D487E24DED9 /* README.md */,
 				68F846B0D609C9CD99B0D6F8 /* RoutingControls.swift */,
-				89BDD80A965E91AEADB7DF01 /* ScrollViewFixer.swift */,
 				631476EA35031D21D3106EBD /* Theme.swift */,
 				6CED67DB0AB6D1756E378170 /* TipJarView.swift */,
 				FCFA42955CC57D9D2C8DEBAB /* WaveClock.swift */,
@@ -319,7 +319,6 @@
 				B8389104B9AB2E8FA8D0A6E1 /* MenuBarView.swift in Sources */,
 				25FE9F12EC074F1DEFB24802 /* OnboardingView.swift in Sources */,
 				0CCBC3EA7574CE8AC3FD5878 /* RoutingControls.swift in Sources */,
-				E3C11FC20E2DC41F77BE9905 /* ScrollViewFixer.swift in Sources */,
 				9DEE30D68FA6AE19047C4E4D /* Theme.swift in Sources */,
 				2EDF2FAC2EF5208A2C40C5BA /* TipJarStore.swift in Sources */,
 				AF57C12BF149965A25477D90 /* TipJarView.swift in Sources */,
@@ -337,6 +336,7 @@
 				68E7D35963A2335E6CC9998D /* ExclusiveRoutingTests.swift in Sources */,
 				A3E6C8EE7C351831EFAD3A3C /* FooterTipsTests.swift in Sources */,
 				03B728D3D76E65F5C8377452 /* OutputLimitsTests.swift in Sources */,
+				E2F37A2FFB479431E766B8DB /* PanelLayoutTests.swift in Sources */,
 				CB53A9A93B7166BEAC681BAD /* PeakMetersTests.swift in Sources */,
 				193B1C6C45F6703C85DBDC3F /* SRListenerTests.swift in Sources */,
 				EB46DF71A16D1A91383FA3CD /* SlotGainsTests.swift in Sources */,

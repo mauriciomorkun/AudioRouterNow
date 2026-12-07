@@ -334,7 +334,6 @@ struct DeviceSelectionRow: View {
                 .stroke(selected ? ARNColor.cardStrokeActive : ARNColor.cardStroke,
                         lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 10))
-            .frame(maxWidth: .infinity)   // stellt volle Breite in der VStack-Hierarchie sicher
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -387,26 +386,21 @@ struct AddDeviceRow: View {
                 }
             }
         } label: {
-            // .frame(maxWidth: .infinity, alignment: .leading) am HStack erzwingt
-            // die Linksbuendigkeit, da .borderlessButton auf macOS den Inhalt sonst
-            // zentriert (Spacer() wird von diesem MenuStyle ignoriert).
             HStack(spacing: 8) {
                 Image(systemName: "plus.circle.fill").foregroundStyle(ARNColor.accent)
                 Text("Add device").font(.system(size: 12, weight: .medium))
+                Spacer()
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             .padding(10)
             .background(RoundedRectangle(cornerRadius: 10)
                 .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                 .foregroundStyle(Color.white.opacity(0.12)))
         }
+        // Stand 4.1 (C3 mit V2): Der Menue-Pfeil bleibt sichtbar, kein
+        // `.menuIndicator(.hidden)`. Bug 1b lag im Footer, nicht hier
+        // (docs/v4.1.1/06-plan-audit-fixes.md, Befund A).
         .menuStyle(.borderlessButton)
-        .menuIndicator(.hidden)
         .buttonStyle(.plain)
-        // .frame MUSS ausserhalb des Menu stehen: .borderlessButton ignoriert
-        // .frame innerhalb des Labels und zentriert den Inhalt trotzdem.
-        // Erst auf dem Menu-Control selbst wird die volle Breite garantiert.
-        .frame(maxWidth: .infinity)
     }
 }
 

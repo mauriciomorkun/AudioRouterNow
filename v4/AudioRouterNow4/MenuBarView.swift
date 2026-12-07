@@ -23,6 +23,8 @@ import AudioRouterKit
 ///
 /// - Note: `.fixedSize(…vertical: true)` ist notwendig, weil ein
 ///   `MenuBarExtra(.window)`-Panel sonst keine korrekte Inhaltshöhe erhält.
+///   Die Breite liefert ``PanelColumn`` (AudioRouterKit) fest mit
+///   `PanelMetrics.width` (v4.1.1, Bug 1b).
 struct MenuBarView: View {
 
     /// Der geteilte Engine-Controller (injiziert von ``AudioRouterNowApp``).
@@ -30,7 +32,10 @@ struct MenuBarView: View {
 
     var body: some View {
         let ui = ARNUIState(status: controller.status, isStarting: controller.isStarting)
-        VStack(alignment: .leading, spacing: 0) {
+        // Bug 1b (v4.1.1): `PanelColumn` statt `VStack` plus `.frame(width: 320)`.
+        // Die Spalte ist immer genau `PanelMetrics.width` breit; ein zu breites
+        // Kind kann die uebrigen Inhalte nicht mehr nach links verschieben.
+        PanelColumn {
 
             // ── Wellen-Header ────────────────────────────────────────────
             WaveHeaderView(state: ui, clock: controller.waveClock)
@@ -83,31 +88,20 @@ struct MenuBarView: View {
             // P1: In einen ScrollView gekapselt, damit lange Listen (BlackHole
             // 64ch + Interface = 45+ Zeilen) das Panel nicht ueber den Bildschirm
             // hinaus wachsen lassen. `maxHeight: 400` deckelt die Hoehe, wodurch
-            // das `.fixedSize(vertical: true)` am Root-VStack wieder eine endliche
+            // das `.fixedSize(vertical: true)` am Root-Container wieder eine endliche
             // ideale Hoehe berechnen kann (Header + Status-Bar + min(Inhalt, 400)
             // + Divider + Footer). Footer bleibt BEWUSST ausserhalb des ScrollViews.
+            //
+            // Bug 1b (v4.1.1): Die Verschiebung des Inhalts nach links kam nicht vom
+            // ScrollView, sondern vom zu breiten Footer (siehe `FooterRow` und
+            // docs/v4.1.1/02-plan-footer-layout.md). Die frueheren Eingriffe am
+            // ScrollView (Scroller ausblenden, contentMargins, NSScrollView-
+            // Introspection) sind deshalb zurueckgebaut; der Scroller verhaelt sich
+            // wieder wie in 4.1 (C3 mit V2).
             ScrollView(.vertical) {
                 deviceListSection(ui)
-                    .background(ScrollViewFixer())
             }
             .frame(maxHeight: 400)
-            // Scroller auf SwiftUI-Ebene ausblenden. Der Platz, den NSScrollView
-            // auf Tahoe fuer den Scroller reserviert, wird per ScrollViewFixer
-            // im Inhalt auf NSScrollView-Ebene entfernt (hasVerticalScroller = false).
-            //
-            // Vorgeschichte (UI-Melder, Tahoe 26.7.3): Der Overlay-Scroller lag rechts
-            // innerhalb der ScrollView-Bounds, die Cards wirkten rechts breiter als
-            // links. `.scrollIndicators(.never)` versteckt auf Tahoe nur die Sicht-
-            // barkeit des Scrollers, `.contentMargins(.trailing, 0)` wirkt auf
-            // SwiftUI-Ebene: beide erreichen den Platz nicht, den NSScrollView auf
-            // Frame-Ebene fuer den vertikalen Scroller reserviert. Dieser Rest-Inset
-            // schob den Inhalt weiter nach links. Der ScrollViewFixer (oben im
-            // Inhalt als `.background`) setzt `hasVerticalScroller = false` und
-            // `scrollerInsets = .zero` direkt am NSScrollView und entfernt damit
-            // genau diesen reservierten Platz. Scrollen per Trackpad/Rad bleibt
-            // moeglich. ScrollView-Bounds, maxHeight und der Footer ausserhalb des
-            // ScrollViews bleiben unveraendert.
-            .scrollIndicators(.never)
 
             Divider()
 
@@ -120,11 +114,12 @@ struct MenuBarView: View {
             // Hover-Erklaerungen sind eigene SwiftUI-Bubbles (kein `.help`), siehe
             // `FooterRow`.
             FooterRow()
-                .padding(14)
+                .padding(PanelMetrics.contentInset)
         }
-        .frame(width: 320)
         // Bug-Fix: MenuBarExtra(.window)-Panel erhält sonst keine korrekte
         // Inhaltshöhe, fixedSize erzwingt die ideale vertikale Größe.
+        // (`PanelColumn` ist ohnehin intrinsisch hoch; der Modifier bleibt, damit
+        // das Fensterverhalten exakt dem bisherigen entspricht.)
         .fixedSize(horizontal: false, vertical: true)
         .onAppear {
             // W5: SMAppService-Status bei jedem Öffnen neu spiegeln
