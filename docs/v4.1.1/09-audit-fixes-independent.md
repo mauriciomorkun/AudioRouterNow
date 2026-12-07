@@ -1,7 +1,7 @@
 # v4.1.1: Unabhaengiger Audit der Audit-Fixes (Befunde A bis D)
 
 Stand: 2026-12-04
-Gegenstand: uncommitteter Arbeitsbaum auf `fix/tahoe-ui-v4.1.1` (HEAD `694db4b`), Runde laut
+Gegenstand: uncommitteter Arbeitsbaum auf `fix/tahoe-ui-v4.1.1` (HEAD `ae472c5`), Runde laut
 `06-plan-audit-fixes.md`, `07-audit-fixes-log.md`, Selbst-Pruefung `08-self-audit-2.md`.
 Alles am Code und im Git selbst nachgeprueft; nichts im Repo geaendert ausser dieser Datei.
 Kein `git add`, kein Commit, Index leer (`git diff --cached`: leer).
@@ -84,8 +84,8 @@ als Annahme kennzeichnen (Projektregel "Doku-Zusagen nur belegt").
 - `git diff v4.1 -- v4/AudioRouterNow4/UI/DeviceCardView.swift`: genau +3 Kommentarzeilen, sonst
   identisch mit `v4.1` (auch die in L1 entfernte `.frame(maxWidth: .infinity)` an
   `DeviceSelectionRow` entspricht `v4.1`). Bestaetigt.
-- `git show bb5b4a6`: alle Zeilen zurueckgenommen. Eigenstaendig Sinnvolles ging nicht verloren:
-  Die Linksbuendigkeit kommt in `v4.1` ueber `Spacer()`, die Begruendung in `bb5b4a6`
+- `git show d093f30`: alle Zeilen zurueckgenommen. Eigenstaendig Sinnvolles ging nicht verloren:
+  Die Linksbuendigkeit kommt in `v4.1` ueber `Spacer()`, die Begruendung in `d093f30`
   ("Spacer wird ignoriert") ist nirgends belegt. `.menuIndicator(.hidden)` widersprach V2.
 - V2 im Code erfuellt: deaktivierter `Toggle(..., isOn: .constant(true)).disabled(true)` (Haken,
   ausgegraut, :378-379), `Button(AddDeviceMenuModel.allAddedNotice).disabled(true)` (:366-367),
@@ -128,12 +128,12 @@ als Annahme kennzeichnen (Projektregel "Doku-Zusagen nur belegt").
   (dazu Vorname in :69 und im damaligen Testnamen, inzwischen umbenannt in
   `testAnalogAndSpdifPairsOnSameInterfaceBothSkipVolume`) und eine
   fremde Lizenz-Adresse in `legacy-v3/vendor/Sparkle/LICENSE`. Zusaetzlich W1.
-- Historie bestaetigt: Nachname nur in `09fdce4`; E-Mail und Nachname des zweiten Melders nur in
-  `694db4b`; E-Mail/Ort von CASE-004-B in keinem Commit. Beide Commits auf keinem Remote-Branch
+- Historie bestaetigt: Nachname nur in `c1150cc`; E-Mail und Nachname des zweiten Melders nur in
+  `ae472c5`; E-Mail/Ort von CASE-004-B in keinem Commit. Beide Commits auf keinem Remote-Branch
   (`git branch -r --contains`: leer), also nicht veroeffentlicht.
 - `CASE-004-B` gehoert zum Fall: `feedback/CASE-004-B_*.md`
   (gitignoriert, Reporterzeile stimmt). "UI-Melder" sachlich korrekt, keine Case-ID vorhanden.
-- **Empfehlung (nicht geaendert):** Da `09fdce4` und `694db4b` noch lokal sind, vor dem ersten Push
+- **Empfehlung (nicht geaendert):** Da `c1150cc` und `ae472c5` noch lokal sind, vor dem ersten Push
   die Namen aus Code-Kommentaren und Testnamen entfernen (Ersatz "CASE-004-B"), idealerweise per
   neuem Commit auf dem CASE-004-B-Branch und, falls die Historie sauber sein soll, vor dem Push per
   interaktivem Umschreiben durch den Nutzer. Die Fallakte bleibt lokal die Quelle.
@@ -157,7 +157,7 @@ als Annahme kennzeichnen (Projektregel "Doku-Zusagen nur belegt").
 ## 6. Abgleich mit `08-self-audit-2.md`
 
 - Zustimmung: A (Diff gegen `v4.1`), L1 bis L3 unveraendert, Index leer, Testzahlen 81 plus 133,
-  Historienangaben `694db4b`/`09fdce4`, CASE-004-B, Marketing-Ablage.
+  Historienangaben `ae472c5`/`c1150cc`, CASE-004-B, Marketing-Ablage.
 - Widerspruch: "Personendaten Doku 0 Treffer" (W1); "0 Warnungen" (N2, Clean-Build).
 - Uebersehen: W2 (Gesamtbranch), N3 Push-Status (dort als offen erwaehnt, aber nicht als Fehler vor
   Commit), N5 `.serena/`, Aussagekraft der Tests (N1).

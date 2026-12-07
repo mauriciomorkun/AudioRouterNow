@@ -115,7 +115,7 @@ public enum WaveformGeometry {
     /// verwendet lineWidth: step + 1.0 (0.5pt Ueberstand je Seite) fuer
     /// Teilpixel-sichere Randabdeckung.
     ///
-    /// Die Fassung aus 4eff307 teilte durch `visibleColumns` und verschob nach
+    /// Die Fassung aus 6c4d30b teilte durch `visibleColumns` und verschob nach
     /// rechts; die Fassung mit `visibleColumns - 1` plus clip/translateBy schuf
     /// Floating-Point-Interaktionen zwischen Clip-Rect und Transform-Matrix. Am
     /// rechten Rand blieb ein `shift`-breiter Leerstreifen (UI-Melder, Tahoe 26.7.3).

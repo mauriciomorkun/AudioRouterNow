@@ -1,7 +1,7 @@
 # Bug 1b: Plan Footer-Layout (L1, L2, L3)
 
 Stand: 2026-12-04
-Branch: `fix/tahoe-ui-v4.1.1` (HEAD `694db4b`)
+Branch: `fix/tahoe-ui-v4.1.1` (HEAD `ae472c5`)
 Bezug: `01-bug1b-fix-log.md` (Versuche 1 bis 8), Umsetzung in `03-implementation-log.md`,
 Selbst-Audit in `04-self-audit.md`.
 
@@ -15,7 +15,7 @@ Patchdateien als Checkpoints (liegen außerhalb des Repos, nicht versioniert).
 
 ---
 
-## (a) Ist-Analyse (verifiziert am Code, HEAD `694db4b`)
+## (a) Ist-Analyse (verifiziert am Code, HEAD `ae472c5`)
 
 ### Zeilen
 
@@ -28,7 +28,7 @@ Patchdateien als Checkpoints (liegen außerhalb des Repos, nicht versioniert).
 | Versuch 4 | `MenuBarView.swift:91` | `.background(ScrollViewFixer())` |
 | Versuch 4 Kommentar | `MenuBarView.swift:94-109` | Begruendung mit Scroller-Platz (falsche Ursache) |
 | Versuch 2 | `MenuBarView.swift:110` | `.scrollIndicators(.never)` |
-| Versuch 3 | (entfernt) | `.contentMargins` steht seit `b4081dc` nicht mehr im Code, nur noch im Kommentar `:101` |
+| Versuch 3 | (entfernt) | `.contentMargins` steht seit `4bd58cd` nicht mehr im Code, nur noch im Kommentar `:101` |
 | Footer | `MenuBarView.swift:122-123` | `FooterRow().padding(14)`, also 320 - 28 = 292 pt verfuegbar |
 | FooterRow | `v4/AudioRouterNow4/UI/RoutingControls.swift:197-479` | Struktur, Hover-Bubble, `tracked(...)` |
 | Reihe | `RoutingControls.swift:252` | `HStack(spacing: 10)`, 7 Kinder, 6 Abstaende = 60 pt |
@@ -37,7 +37,7 @@ Patchdateien als Checkpoints (liegen außerhalb des Repos, nicht versioniert).
 | Quit | `RoutingControls.swift:287-291` | `.fixedSize(horizontal: true, ...)` `:290` |
 | Support-Wort | `RoutingControls.swift:313` | `.fixedSize(horizontal: true, ...)` |
 | Koordinatenraum | `RoutingControls.swift:236`, `:454` | `.coordinateSpace(name: "arn.footer.row")` |
-| Versuch 1b-Rest | `v4/AudioRouterNow4/UI/DeviceCardView.swift:337` | `.frame(maxWidth: .infinity)` an `pairRow` (Commit `463766c`) |
+| Versuch 1b-Rest | `v4/AudioRouterNow4/UI/DeviceCardView.swift:337` | `.frame(maxWidth: .infinity)` an `pairRow` (Commit `bbc34d2`) |
 | Versuch 4 Datei | `v4/AudioRouterNow4/UI/ScrollViewFixer.swift` | 59 Zeilen, `NSViewRepresentable` |
 | Versuch 4 Projekt | `v4/AudioRouterNow4.xcodeproj/project.pbxproj:39, :69, :208, :322` | Build-File, File-Ref, Gruppe, Sources-Phase |
 
@@ -123,10 +123,10 @@ Ausblenden die Verschiebung nicht behebt; es hat fuer 1b keine Wirkung.
 `.contentMargins`: steht nicht mehr im Code, nur der Kommentar wird entfernt.
 
 Entscheidung zu `DeviceCardView.swift:337` (`.frame(maxWidth: .infinity)` an `pairRow`,
-Versuch aus `463766c`): **entfernen**. Das Label-HStack enthaelt bereits `Spacer()`
+Versuch aus `bbc34d2`): **entfernen**. Das Label-HStack enthaelt bereits `Spacer()`
 und nimmt damit die volle vorgeschlagene Breite ein; der zusaetzliche Rahmen aendert
 die Groesse nicht (nachweislich ohne Wirkung) und war fuer 1b gedacht.
-Nicht entfernt: die `AddDeviceRow`-Aenderung aus `bb5b4a6` (eigene Ursache:
+Nicht entfernt: die `AddDeviceRow`-Aenderung aus `d093f30` (eigene Ursache:
 `.borderlessButton` zentriert das Label, nicht Teil von 1b).
 Nicht entfernt: Waveform-Aenderungen (Bug 1a, eigenes Thema).
 

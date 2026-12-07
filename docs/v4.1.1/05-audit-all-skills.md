@@ -2,7 +2,7 @@
 
 Stand: 2026-12-04
 Auditor: zweite, unabhaengige Instanz (Opus), nur lesend.
-Gegenstand: uncommitteter Arbeitsstand auf `fix/tahoe-ui-v4.1.1` (HEAD `694db4b`):
+Gegenstand: uncommitteter Arbeitsstand auf `fix/tahoe-ui-v4.1.1` (HEAD `ae472c5`):
 `v4/AudioRouterNow4/MenuBarView.swift`, `v4/AudioRouterNow4/UI/RoutingControls.swift`,
 `v4/AudioRouterNow4/UI/DeviceCardView.swift`, `v4/AudioRouterNow4.xcodeproj/project.pbxproj`,
 geloescht `v4/AudioRouterNow4/UI/ScrollViewFixer.swift`, neu
@@ -20,7 +20,7 @@ Keine Quelldatei geaendert, kein Commit. Build-Artefakte nur im Scratchpad
 **Freigeben mit Auflagen.** Die Ursache ist richtig erkannt und an der Wurzel behoben
 (Footer meldet nicht mehr mehr als 292 pt, und `PanelColumn` verhindert grundsaetzlich,
 dass ein zu breites Kind die Geschwister verschiebt). Kein kritischer Befund. Auflagen:
-W1 (Rueckbau unvollstaendig: `AddDeviceRow`-Workaround aus `bb5b4a6` bleibt), W2
+W1 (Rueckbau unvollstaendig: `AddDeviceRow`-Workaround aus `d093f30` bleibt), W2
 (`docs/v4.1/README.md` nicht mit diesem Fix committen, Marketing-Inhalt), W3 (Sichtpruefung
 am Geraet, insbesondere klassischer Scroller und VoiceOver).
 
@@ -62,12 +62,12 @@ Keine.
 `v4/AudioRouterNow4/UI/DeviceCardView.swift` (AddDeviceRow, Bereich um Zeile 386 bis 410,
 Unterschied zu `v4.1`): `.frame(maxWidth: .infinity, alignment: .leading)` am Label,
 `.menuIndicator(.hidden)` und `.frame(maxWidth: .infinity)` am Menu stammen aus Commit
-`bb5b4a6`, dessen Nachricht woertlich "Closes Bug 1b (UI reporter, Tahoe 26.7.3)" sagt, also
+`d093f30`, dessen Nachricht woertlich "Closes Bug 1b (UI reporter, Tahoe 26.7.3)" sagt, also
 derselben widerlegten Hypothese folgt. Plan (b) begruendet das Behalten mit "eigene
 Ursache", das widerspricht der Commit-Nachricht. Folge: sichtbare Abweichung von der
 abgenommenen Oberflaeche "C3 mit V2" (der Chevron am "Add device"-Menue ist ausgeblendet),
 ohne Beleg, dass sie noetig ist. Gleichzeitig wurde der gleichartige `pairRow`-Rahmen
-(`463766c`) zurueckgebaut: inkonsistent.
+(`bbc34d2`) zurueckgebaut: inkonsistent.
 Fix: `AddDeviceRow` auf Stand `v4.1` zuruecksetzen (`git show v4.1:...DeviceCardView.swift`)
 und am Geraet pruefen, ob "Add device" ohne den Workaround linksbuendig bleibt. Falls
 nicht, den Teil behalten, der wirkt, aber `.menuIndicator(.hidden)` nur mit Nutzerentscheid.
@@ -214,7 +214,7 @@ Zustimmung: Diagnose, Plan-Erfuellung L1 bis L3, Testzahlen (77 plus 133, selbst
 Build ohne Warnung, N1, N2, N4, N5, N6, N7.
 
 Abweichung bzw. uebersehen:
-- AddDeviceRow-Workaround aus `bb5b4a6` gehoert zur selben widerlegten Hypothese (W1); Selbst-Audit und
+- AddDeviceRow-Workaround aus `d093f30` gehoert zur selben widerlegten Hypothese (W1); Selbst-Audit und
   Plan nennen "eigene Ursache" ohne Beleg.
 - Marketing-Inhalt in `docs/v4.1/README.md` im Arbeitsbaum (W2) nur als "vorher offen" vermerkt, ohne
   Warnung vor dem Mitcommitten.
@@ -266,15 +266,15 @@ Ausserhalb des 1b-Umfangs (Branch-Commits und Doku), release-relevant:
   Entscheidung geben, Geraete-weites 1.0 nur bei `kAudioObjectPropertyElementMain`, bei Element 1
   alte Regel `channelOffset == 0`; danach Hoerprobe.
 - **CR4 (Wichtig)** Personenbezogene Daten im oeffentlichen Repo: E-Mail-Adressen der Melder in
-  `docs/v4.1.1/01-bug1b-fix-log.md:11` (bereits in `694db4b` committet) und
+  `docs/v4.1.1/01-bug1b-fix-log.md:11` (bereits in `ae472c5` committet) und
   `docs/v4.1.1/00-overview.md:20, :46` (ungetrackt, nicht gitignoriert, von mir per
-  `git check-ignore` geprueft), dazu ein Ortsname. Fix: durch Case-IDs ersetzen, `694db4b` ist
+  `git check-ignore` geprueft), dazu ein Ortsname. Fix: durch Case-IDs ersetzen, `ae472c5` ist
   Branch-Spitze und ungepusht, also per amend bereinigen; `00-overview.md` erst danach aufnehmen.
 - **CR5 (Wichtig)** `docs/v4.1/README.md:258-263`: Reddit-Strategie, verstoesst gegen die
   Marketing-Regel (= mein W2).
 - **CR6 (Nit)** `docs/v4.1/README.md:251`: "noch nicht gepusht" ist laut Fork veraltet (origin/main
   bereits auf `82999c3`).
-- **CR7 (Nit)** `DeviceCardView.swift:403`: `.menuIndicator(.hidden)` aus `bb5b4a6` (= mein W1),
+- **CR7 (Nit)** `DeviceCardView.swift:403`: `.menuIndicator(.hidden)` aus `d093f30` (= mein W1),
   Kommentare `:389-391` und `:405-407` widersprechen sich.
 - **CR8 (Nit)** `WaveHeaderView.swift:215`: `lineWidth` 1.5 auf `step + 1.0` (Bug 1a); Balken
   verschmelzen, sichtbare Abweichung von 4.1. Fix: 1.5, Rand ist durch Zusatz-Samples plus Clip gedeckt.

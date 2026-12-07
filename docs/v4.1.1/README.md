@@ -15,10 +15,10 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 |---|---|
 | CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | behoben und committet, Hoerprobe auf dem Entwickler-Mac offen |
 | Bug 1a (Waveform-Rand), Bug 2 (Titel), Icon | behoben und committet; Screenshot vom 07.12.2026 auf dem Entwickler-Mac (aktiver Zustand) zeigt Waveform bis an beide Raender und lesbaren Titel; uebrige Sichtpruefung offen |
-| Bug 1b (Inhalt nach links verschoben) | Ursache gemessen (Footer-Ueberbreite) und behoben in `f34ecd2`; Screenshot vom 07.12.2026 zeigt Cards symmetrisch (28/28 px) und Footer in einer Reihe. Die Verschiebung wurde auf dem Entwickler-Mac nie am echten Panel reproduziert, der Screenshot belegt den Fix daher nicht (siehe Restrisiko in `10-offene-punkte.md`) |
-| Tests am Stand `99003c1` | 81 swift-testing (13 Suites) plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen (07.12.2026, sauberer Export per `git archive`) |
+| Bug 1b (Inhalt nach links verschoben) | Ursache gemessen (Footer-Ueberbreite) und behoben in `7ea5075`; Screenshot vom 07.12.2026 zeigt Cards symmetrisch (28/28 px) und Footer in einer Reihe. Die Verschiebung wurde auf dem Entwickler-Mac nie am echten Panel reproduziert, der Screenshot belegt den Fix daher nicht (siehe Restrisiko in `10-offene-punkte.md`) |
+| Tests am Stand `b85c87d` | 81 swift-testing (13 Suites) plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen (07.12.2026, sauberer Export per `git archive`) |
 | Audits | Selbst-Audit plus je ein unabhaengiger Audit fuer L1 bis L3 und fuer die Audit-Fixes A bis D |
-| Historie | unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und unabhaengig geprueft |
+| Historie | unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und unabhaengig geprueft; Melder-Kuerzel am 07.12.2026 durch Rollenbezeichnungen ersetzt (`12-melder-rollenbezeichnungen.md`) |
 | Push, Merge, Versionsbump | offen; Voraussetzung ist die Verifikation auf dem Entwickler-Mac (UI plus Hoerprobe), Push nur auf Anweisung des Nutzers |
 | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung von 4.1.1 im App Store moeglich (er ist kein Beta-Tester), daher keine Vorbedingung fuer Push oder Release |
 
@@ -40,6 +40,7 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 | [`09-audit-fixes-independent.md`](09-audit-fixes-independent.md) | Unabhaengiger Audit der Audit-Fixes (W1, W2, N1 bis N7) |
 | [`10-offene-punkte.md`](10-offene-punkte.md) | Alle offenen Punkte geordnet: Geraetetest, W2, Push, Nits, Marketing-Grenzfaelle, Aufraeumliste, Altlasten |
 | [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) | Checkliste fuer den Test am Geraet mit Sollwerten und Ergebnisfeldern |
+| [`12-melder-rollenbezeichnungen.md`](12-melder-rollenbezeichnungen.md) | Ersetzung der Melder-Kuerzel durch Rollenbezeichnungen in der ungepushten Historie, Zuordnung alter zu neuen Hashes |
 | [`evidence/`](evidence/) | Pixelmessung (6 PNGs), Messwerte, Nachbildung des Footers, Render-Skript |
 
 Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nicht versioniert).
@@ -50,23 +51,26 @@ Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nich
 
 | Hash | Betreff |
 |---|---|
-| `09fdce4` | fix(engine): apply device-wide hardware volume to all pairs of default device (CASE-004-B) |
-| `54edc64` | fix(audit): remove em-dashes from FanOutEngine.swift comments |
-| `f97dcce` | fix(ui): resolve three Tahoe UI bugs from the UI reporter's report |
-| `9425f2d` | fix(ui): stabilize header icon color against Tahoe Vibrancy |
-| `4eff307` | fix(ui): fill waveform right edge by right-anchoring newest sample (Bug 1a) |
-| `ad81943` | fix(ui): correct waveform scroll direction and fill right edge with lineWidth=step |
-| `463766c` | fix(ui): direct screen-coords waveform + full-width selector cards (Bug 1a+1b) |
-| `bb5b4a6` | fix(ui): force left-alignment on AddDeviceRow (.frame on Menu, not label) |
-| `7890f92` | fix(ui): waveform clip+lineWidth und ScrollView contentMargins (Bug 1a+1b, Tahoe 26.7.3) |
-| `b4081dc` | fix(ui): NSScrollView-Introspection entfernt Scroller-Einschub (Bug 1b, Tahoe 26.7.3) |
-| `694db4b` | docs(v4.1.1): Fix-Log Bug 1b (Content-Alignment) mit 8 Versuchen und Debug-Plan |
-| `f34ecd2` | fix(ui): Footer-Ueberbreite verschob das Panel auf Tahoe (Bug 1b) |
-| `99003c1` | chore(engine): Melder-Verweise aus Kommentaren und Testnamen entfernt (CASE-004-B) |
-| `c7cbe23` | docs(v4.1.1): Plan, Umsetzung, Audits und Belege zu Bug 1b |
-| (dieser Commit) | docs(v4.1.1): Abschluss Bug 1b, Uebersicht, offene Punkte, Geraetetest-Checkliste (Hash per `git log`) |
+| `c1150cc` | fix(engine): apply device-wide hardware volume to all pairs of default device (CASE-004-B) |
+| `a76cca8` | fix(audit): remove em-dashes from FanOutEngine.swift comments |
+| `cbf3800` | fix(ui): resolve three Tahoe UI bugs from the UI reporter's report |
+| `23e0a10` | fix(ui): stabilize header icon color against Tahoe Vibrancy |
+| `6c4d30b` | fix(ui): fill waveform right edge by right-anchoring newest sample (Bug 1a) |
+| `afeadea` | fix(ui): correct waveform scroll direction and fill right edge with lineWidth=step |
+| `bbc34d2` | fix(ui): direct screen-coords waveform + full-width selector cards (Bug 1a+1b) |
+| `d093f30` | fix(ui): force left-alignment on AddDeviceRow (.frame on Menu, not label) |
+| `9381f95` | fix(ui): waveform clip+lineWidth und ScrollView contentMargins (Bug 1a+1b, Tahoe 26.7.3) |
+| `4bd58cd` | fix(ui): NSScrollView-Introspection entfernt Scroller-Einschub (Bug 1b, Tahoe 26.7.3) |
+| `ae472c5` | docs(v4.1.1): Fix-Log Bug 1b (Content-Alignment) mit 8 Versuchen und Debug-Plan |
+| `7ea5075` | fix(ui): Footer-Ueberbreite verschob das Panel auf Tahoe (Bug 1b) |
+| `b85c87d` | chore(engine): Melder-Verweise aus Kommentaren und Testnamen entfernt (CASE-004-B) |
+| `4002a73` | docs(v4.1.1): Plan, Umsetzung, Audits und Belege zu Bug 1b |
+| `72092c9` | docs(v4.1.1): Abschluss Bug 1b, Uebersicht, offene Punkte, Geraetetest-Checkliste |
+| `cfa00e9` | fix(ui): Kartenstatistik auf Englisch ("Latency", "Buffer") |
+| `3894389` | docs(v4.1.1): Verifikation am Entwickler-Mac, Restrisiko, Nebenbefunde |
+| (Folgecommit) | docs(v4.1.1): Hash-Verweise nach Ersetzung der Melder-Kuerzel nachgefuehrt (Hash per `git log`) |
 
-`fix/case-004-multi-pair-offset` zeigt auf `54edc64`.
+`fix/case-004-multi-pair-offset` zeigt auf `a76cca8`.
 
 ---
 

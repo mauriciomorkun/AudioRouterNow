@@ -1,7 +1,7 @@
 # Bug 1b Fix-Log: Tahoe Content-Alignment (fix/tahoe-ui-v4.1.1)
 
 Stand: 2026-12-07
-Status: BEHOBEN AN DER URSACHE (Versuch 9, Commit `f34ecd2`), VORBEHALT: am Geraet
+Status: BEHOBEN AN DER URSACHE (Versuch 9, Commit `7ea5075`), VORBEHALT: am Geraet
 (Tahoe 26.7.3) noch nicht bestaetigt. Geraetetest: `11-geraetetest-checkliste.md`.
 Aeltere Angaben unten (Stand 2026-12-02) bleiben als Verlauf stehen.
 
@@ -28,7 +28,7 @@ der App wie im orangen Teil."
 
 ## Bug 1a Status: WAHRSCHEINLICH GEFIXT
 
-Commit `7890f92` implementierte:
+Commit `9381f95` implementierte:
 - `wave.clip(to: Path(CGRect(origin: .zero, size: size)))` nach `var wave = ctx`
 - `lineWidth: step + 1.0` (war: `lineWidth: step`)
 
@@ -39,7 +39,7 @@ Visuelle Verifikation am Geraet noch ausstehend.
 
 ## Bug 1b Status: 8 Versuche ohne Wirkung, Ursache in Versuch 9 gefunden
 
-### Versuch 1: .scrollIndicators(.hidden) - Commit f97dcce
+### Versuch 1: .scrollIndicators(.hidden) - Commit cbf3800
 
 **Idee:** Overlay-Scroller verdeckt die rechten 14pt Padding. Ausblenden sollt
 Symmetrie wiederherstellen.
@@ -51,7 +51,7 @@ der Bug insgesamt nicht bewertet werden konnte. Ausserdem: `.hidden` vs `.never`
 
 ---
 
-### Versuch 2: .scrollIndicators(.never) - Commit 463766c
+### Versuch 2: .scrollIndicators(.never) - Commit bbc34d2
 
 **Idee:** Staerkere Variante, `.never` unterdrueckt absolut.
 
@@ -66,7 +66,7 @@ auf Tahoe trotzdem Layout-Platz.
 
 ---
 
-### Versuch 3: contentMargins - Commit 7890f92
+### Versuch 3: contentMargins - Commit 9381f95
 
 **Idee:** SwiftUI-Modifier `.contentMargins(.trailing, 0, for: .scrollContent)`
 neutralisiert den automatisch vom System reservierten Trailing-Rand.
@@ -89,7 +89,7 @@ AppKit-Ebene darunter und wird von diesem Modifier nicht erreicht.
 
 ---
 
-### Versuch 4: NSScrollView-Introspection (ScrollViewFixer) - Commit b4081dc
+### Versuch 4: NSScrollView-Introspection (ScrollViewFixer) - Commit 4bd58cd
 
 **Idee:** Direkter AppKit-Eingriff via NSViewRepresentable. `FixerView` sucht
 in der Superview-Kette den `NSScrollView` und setzt:
@@ -120,7 +120,7 @@ ScrollView(.vertical) {
 
 ---
 
-### Versuch 9: wahre Ursache = Footer-Ueberbreite (2026-12-04, committet 2026-12-07 als `f34ecd2`) - ERFOLGREICH (Vorbehalt Geraet)
+### Versuch 9: wahre Ursache = Footer-Ueberbreite (2026-12-04, committet 2026-12-07 als `7ea5075`) - ERFOLGREICH (Vorbehalt Geraet)
 
 **Befund:** Nicht der ScrollView, sondern der Footer (`FooterRow`) meldete eine
 Idealbreite ueber den 292 pt, die ihm zustehen (Nachbildung: 316 pt). Ursache:
@@ -150,7 +150,7 @@ L3 `PanelColumn` (feste Breite 320 pt, zu breite Kinder verschieben keine Geschw
 
 ## Zusammenfassung: Warum 8 Versuche scheiterten
 
-Gezaehlt sind die 8 Commits auf dem Branch vor Versuch 9 (`f97dcce` bis `b4081dc`). Vier davon
+Gezaehlt sind die 8 Commits auf dem Branch vor Versuch 9 (`cbf3800` bis `4bd58cd`). Vier davon
 zielten direkt auf Bug 1b (Versuche 1 bis 4 oben), die uebrigen betrafen Waveform, Icon und
 `AddDeviceRow`, liefen aber unter derselben Annahme.
 
@@ -265,38 +265,38 @@ Exakte Frame-Groessen und Positionen aller Views.
 ## Commits auf fix/tahoe-ui-v4.1.1 (chronologisch)
 
 ```
-f97dcce  fix(ui): resolve three Tahoe UI bugs from the UI reporter's report
+cbf3800  fix(ui): resolve three Tahoe UI bugs from the UI reporter's report
          (inkl. fehlerhafter Waveform-Fix und .scrollIndicators(.hidden))
 
-9425f2d  fix(ui): stabilize header icon color against Tahoe Vibrancy
+23e0a10  fix(ui): stabilize header icon color against Tahoe Vibrancy
          (isolierter Fix: Icon-Farbe weiss)
 
-4eff307  fix(ui): fill waveform right edge by right-anchoring newest sample (Bug 1a)
+6c4d30b  fix(ui): fill waveform right edge by right-anchoring newest sample (Bug 1a)
          (Waveform-Ansatz 2: verschobene Verankerung, falsche Richtung)
 
-ad81943  fix(ui): correct waveform scroll direction and fill right edge (Bug 1a)
+afeadea  fix(ui): correct waveform scroll direction and fill right edge (Bug 1a)
          (Waveform-Ansatz 3: clip+translateBy-Kombination, Rand-Interaktion)
 
-463766c  fix(ui): direct screen-coords waveform + full-width selector cards (Bug 1a+1b)
+bbc34d2  fix(ui): direct screen-coords waveform + full-width selector cards (Bug 1a+1b)
          (Waveform-Ansatz 4: direkte Screen-Koordinaten; .scrollIndicators(.never) fuer 1b)
 
-bb5b4a6  fix(ui): force left-alignment on AddDeviceRow (.frame on Menu, not label)
+d093f30  fix(ui): force left-alignment on AddDeviceRow (.frame on Menu, not label)
          (AddDeviceRow: .frame(maxWidth:.infinity) auf Menu, nicht auf Label)
 
-7890f92  fix(ui): waveform clip+lineWidth und ScrollView contentMargins (Bug 1a+1b)
+9381f95  fix(ui): waveform clip+lineWidth und ScrollView contentMargins (Bug 1a+1b)
          (Waveform-Ansatz 5: wave.clip + lineWidth:step+1.0; contentMargins fuer 1b)
 
-b4081dc  fix(ui): NSScrollView-Introspection entfernt Scroller-Einschub (Bug 1b)
+4bd58cd  fix(ui): NSScrollView-Introspection entfernt Scroller-Einschub (Bug 1b)
          (ScrollViewFixer: hasVerticalScroller=false, scrollerInsets=.zero)
 
-694db4b  docs(v4.1.1): Fix-Log Bug 1b (Content-Alignment) mit 8 Versuchen und Debug-Plan
+ae472c5  docs(v4.1.1): Fix-Log Bug 1b (Content-Alignment) mit 8 Versuchen und Debug-Plan
 
-f34ecd2  fix(ui): Footer-Ueberbreite verschob das Panel auf Tahoe (Bug 1b)
+7ea5075  fix(ui): Footer-Ueberbreite verschob das Panel auf Tahoe (Bug 1b)
          (Versuch 9: L1, L2, L3, Rueckbau, Audit-Fixes A und D)
 
-99003c1  chore(engine): Melder-Verweise aus Kommentaren und Testnamen entfernt (CASE-004-B)
+b85c87d  chore(engine): Melder-Verweise aus Kommentaren und Testnamen entfernt (CASE-004-B)
 
-c7cbe23  docs(v4.1.1): Plan, Umsetzung, Audits und Belege zu Bug 1b
+4002a73  docs(v4.1.1): Plan, Umsetzung, Audits und Belege zu Bug 1b
 ```
 
 Vollstaendige Liste mit Doku-Commit: [`README.md`](README.md).
@@ -306,8 +306,8 @@ Vollstaendige Liste mit Doku-Commit: [`README.md`](README.md).
 ## Test-Builds auf Desktop (nicht loeschen)
 
 - AudioRouterNow4-TEST-411.app: Frueherer Stand (vor Waveform-Fix)
-- AudioRouterNow4-TEST-411c.app: Waveform-Fix + contentMargins (7890f92)
-- AudioRouterNow4-TEST-411e.app: Waveform-Fix + ScrollViewFixer (b4081dc)
+- AudioRouterNow4-TEST-411c.app: Waveform-Fix + contentMargins (9381f95)
+- AudioRouterNow4-TEST-411e.app: Waveform-Fix + ScrollViewFixer (4bd58cd)
 
 ---
 
@@ -319,10 +319,10 @@ Produktiv-Code:
 - v4/AudioRouterKit/Tests/AudioRouterKitTests/WaveformGeometryTests.swift (Tests)
 - v4/AudioRouterNow4/MenuBarView.swift (scrollIndicators, contentMargins, ScrollViewFixer)
 - v4/AudioRouterNow4/UI/DeviceCardView.swift (AddDeviceRow Ausrichtung)
-- v4/AudioRouterNow4/UI/ScrollViewFixer.swift (NEU, b4081dc)
+- v4/AudioRouterNow4/UI/ScrollViewFixer.swift (NEU, 4bd58cd)
 - v4/AudioRouterNow4.xcodeproj/project.pbxproj (XcodeGen-Regeneration fuer ScrollViewFixer)
 
-Seit Versuch 9 (`f34ecd2`): `ScrollViewFixer.swift` geloescht; neu
+Seit Versuch 9 (`7ea5075`): `ScrollViewFixer.swift` geloescht; neu
 `v4/AudioRouterKit/Sources/AudioRouterKit/PanelLayout.swift` und
 `v4/AudioRouterKit/Tests/AudioRouterKitTests/PanelLayoutTests.swift`; geaendert
 `MenuBarView.swift`, `RoutingControls.swift`, `DeviceCardView.swift`, `project.pbxproj`.

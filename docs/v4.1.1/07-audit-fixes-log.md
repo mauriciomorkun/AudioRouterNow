@@ -2,7 +2,7 @@
 
 Stand: 2026-12-04
 Plan: `06-plan-audit-fixes.md`. Selbst-Pruefung: `08-self-audit-2.md`.
-Branch `fix/tahoe-ui-v4.1.1`, HEAD `694db4b`. Keine Commits, kein amend, kein Push, Index leer.
+Branch `fix/tahoe-ui-v4.1.1`, HEAD `ae472c5`. Keine Commits, kein amend, kein Push, Index leer.
 
 Kommandos: `swift test --package-path v4/AudioRouterKit --scratch-path <scratchpad>`;
 `xcodebuild -project v4/AudioRouterNow4.xcodeproj -scheme AudioRouterNow4 -configuration Debug
@@ -27,9 +27,9 @@ erscheint nur bei inkrementellen Builds.
 ## A: AddDeviceRow auf V2-Stand von 4.1
 
 Basis: Tag `v4.1` (existiert). `git diff v4.1 -- v4/AudioRouterNow4/UI/DeviceCardView.swift`
-zeigte vorher genau einen Hunk (`AddDeviceRow`), Zeile fuer Zeile identisch mit `git show bb5b4a6`.
+zeigte vorher genau einen Hunk (`AddDeviceRow`), Zeile fuer Zeile identisch mit `git show d093f30`.
 
-Zurueckgenommen (alle aus `bb5b4a6`, Nachricht "Closes Bug 1b"):
+Zurueckgenommen (alle aus `d093f30`, Nachricht "Closes Bug 1b"):
 
 | Zeile vorher | Inhalt | Aktion |
 |---|---|---|
@@ -45,7 +45,7 @@ dass der Pfeil laut C3 mit V2 sichtbar bleibt und 1b im Footer lag.
 
 Ergebnis: `git diff v4.1 -- DeviceCardView.swift` zeigt nur diese 3 Kommentarzeilen.
 
-Eigenstaendig sinnvolle Teile von `bb5b4a6`: keine behalten. Die Linksbuendigkeit ist in 4.1
+Eigenstaendig sinnvolle Teile von `d093f30`: keine behalten. Die Linksbuendigkeit ist in 4.1
 ueber `Spacer()` gegeben und wurde in C3 mit V2 am Geraet abgenommen; die Behauptung "Spacer
 wird von `.borderlessButton` ignoriert" ist nirgends belegt (Fix-Log zeigt fuer 1b eine andere
 Ursache). `.menuIndicator(.hidden)` aenderte die abgenommene Oberflaeche.
@@ -118,7 +118,7 @@ Historie (`git log --all -S`, `--grep`), nicht umgeschrieben:
 
 | Daten | Commit | Branch |
 |---|---|---|
-| E-Mail und Name des UI-Melders | `694db4b` (Datei `01-bug1b-fix-log.md`) | `fix/tahoe-ui-v4.1.1` |
-| Nachname des Audio-Melders (Code-Kommentar und Commit-Nachricht) | `09fdce4` | `fix/tahoe-ui-v4.1.1`, `fix/case-004-multi-pair-offset` |
+| E-Mail und Name des UI-Melders | `ae472c5` (Datei `01-bug1b-fix-log.md`) | `fix/tahoe-ui-v4.1.1` |
+| Nachname des Audio-Melders (Code-Kommentar und Commit-Nachricht) | `c1150cc` | `fix/tahoe-ui-v4.1.1`, `fix/case-004-multi-pair-offset` |
 | E-Mail und Ort des Audio-Melders | in keinem Commit (`00-overview.md` ist ungetrackt) | |
-| Vorname des UI-Melders in Commit-Nachrichten | `bb5b4a6`, `4eff307`, `f97dcce` sowie Branchname | |
+| Vorname des UI-Melders in Commit-Nachrichten | `d093f30`, `6c4d30b`, `cbf3800` sowie Branchname | |

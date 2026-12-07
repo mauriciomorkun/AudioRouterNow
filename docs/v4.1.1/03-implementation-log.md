@@ -1,7 +1,7 @@
 # Bug 1b: Implementierungslog Footer-Layout (L1, L2, L3)
 
 Stand: 2026-12-04
-Branch: `fix/tahoe-ui-v4.1.1`, Ausgangspunkt HEAD `694db4b`
+Branch: `fix/tahoe-ui-v4.1.1`, Ausgangspunkt HEAD `ae472c5`
 Plan: `02-plan-footer-layout.md`. Selbst-Audit: `04-self-audit.md`.
 Keine Commits, kein Push, kein Tag, kein Versionsbump (Auftrag).
 
@@ -52,7 +52,7 @@ Geaendert:
 - `v4/AudioRouterNow4.xcodeproj/project.pbxproj`: die vier ScrollViewFixer-Zeilen
   entfernt (spaeter von `scripts/xcodegen.sh` identisch bestaetigt).
 - `v4/AudioRouterNow4/UI/DeviceCardView.swift`: `.frame(maxWidth: .infinity)` an
-  `pairRow` entfernt (Versuch aus `463766c`; das Label-HStack enthaelt `Spacer()` und
+  `pairRow` entfernt (Versuch aus `bbc34d2`; das Label-HStack enthaelt `Spacer()` und
   fuellt die Breite ohnehin).
 
 Begruendung je Rueckbau (Fix-Log `01-bug1b-fix-log.md`):
@@ -61,9 +61,9 @@ Begruendung je Rueckbau (Fix-Log `01-bug1b-fix-log.md`):
 |---|---|---|
 | ScrollViewFixer | Versuch 4: "Problem bleibt" | entfernt, Annahme (Scroller-Platz) widerlegt |
 | `.scrollIndicators(.never)` | Versuch 1/2: "Problem bleibt" | entfernt, siehe Plan (b): einziger Zweck war 1b; C3 mit V2 wurde mit sichtbarem Scroller abgenommen |
-| `.contentMargins` | Versuch 3: "Problem bleibt" | stand seit `b4081dc` nicht mehr im Code, Kommentar entfernt |
-| `pairRow`-Rahmen | Commit `463766c` (1b) | entfernt, ohne Wirkung |
-| `AddDeviceRow` (`bb5b4a6`) | eigene Ursache | bleibt |
+| `.contentMargins` | Versuch 3: "Problem bleibt" | stand seit `4bd58cd` nicht mehr im Code, Kommentar entfernt |
+| `pairRow`-Rahmen | Commit `bbc34d2` (1b) | entfernt, ohne Wirkung |
+| `AddDeviceRow` (`d093f30`) | eigene Ursache | bleibt |
 
 Messung (Nachbildung, `evidence/probe-L1-footer-replica.txt`):
 

@@ -1,7 +1,7 @@
 # v4.1.1: Geraetetest-Checkliste
 
 Stand: 2026-12-07
-Gegenstand: Branch `fix/tahoe-ui-v4.1.1` ab Commit `f34ecd2` (Footer-Fix) inkl. CASE-004-B.
+Gegenstand: Branch `fix/tahoe-ui-v4.1.1` ab Commit `7ea5075` (Footer-Fix) inkl. CASE-004-B.
 Quellen der Sollwerte: `02-plan-footer-layout.md`, Abschnitt (f); `05-audit-all-skills.md`,
 Abschnitt 9; `06-plan-audit-fixes.md`, Verifikation; `09-audit-fixes-independent.md`, Abschnitt 7.
 

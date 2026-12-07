@@ -30,7 +30,7 @@ v4.1.1 ist ein reines Bugfix-Update ohne neue Features.
 **Reporter:** CASE-004-B, im Folgenden Audio-Melder (Kontaktdaten nur in der lokalen Feedback-Akte)
 **Gemeldet:** 2026-11-30
 **Branch:** `fix/case-004-multi-pair-offset` (Vorfahre von `fix/tahoe-ui-v4.1.1`)
-**Commits:** `09fdce4` (Kern-Fix), `54edc64` (Audit-Cleanup), `99003c1` (Kommentare und
+**Commits:** `c1150cc` (Kern-Fix), `a76cca8` (Audit-Cleanup), `b85c87d` (Kommentare und
 Testname ohne Melder-Verweis, keine Logik)
 
 **Symptome:**
@@ -47,7 +47,7 @@ Hardware-VolumeScalar geraeteweit wirkt (sofern das Geraet einen Hauptregler hat
 **Fix:**
 Bedingung von `uid == defaultOutputUID && channelOffset == 0` auf `uid == defaultOutputUID`
 reduziert. Alle Paare desselben Default-Geraets bekommen Faktor 1.0. Laut Commit-Nachricht
-von `09fdce4` entfaellt damit auch der Spike (Faktor bleibt ueber Aggregate-Neuaufbauten
+von `c1150cc` entfaellt damit auch der Spike (Faktor bleibt ueber Aggregate-Neuaufbauten
 konstant, per Test belegt, am Geraet ungeprueft).
 
 **Tests:** 60 swift-testing + 133 XCTest zum Zeitpunkt des Fixes (+6 neue Tests in
@@ -73,17 +73,17 @@ konstant, per Test belegt, am Geraet ungeprueft).
 
 | Bug | Ursache | Fix | Commit |
 |---|---|---|---|
-| 1a | Spaltenbreite der Waveform, Rand-Interaktion | `columnStep`, Clip auf Canvas, `lineWidth: step + 1.0` | `f97dcce` bis `7890f92` |
-| 1b | Footer meldete Idealbreite ueber 292 pt (Nachbildung 316 pt), Root-VStack breiter als 320 pt, `.frame(width: 320)` zentrierte, alles rutschte nach links | L1 Footer schrumpft, L2 `ViewThatFits` (drei Varianten), L3 `PanelColumn` (feste Breite 320 pt), Rueckbau der Versuche am ScrollView | `f34ecd2` |
-| 2 | Vibrancy-Farbe `.primary` loest unter Liquid Glass dunkel auf | `.foregroundStyle(.white)` | `f97dcce` |
-| Icon | `Color.secondary` ebenso | `.white.opacity(0.6)` | `9425f2d` |
+| 1a | Spaltenbreite der Waveform, Rand-Interaktion | `columnStep`, Clip auf Canvas, `lineWidth: step + 1.0` | `cbf3800` bis `9381f95` |
+| 1b | Footer meldete Idealbreite ueber 292 pt (Nachbildung 316 pt), Root-VStack breiter als 320 pt, `.frame(width: 320)` zentrierte, alles rutschte nach links | L1 Footer schrumpft, L2 `ViewThatFits` (drei Varianten), L3 `PanelColumn` (feste Breite 320 pt), Rueckbau der Versuche am ScrollView | `7ea5075` |
+| 2 | Vibrancy-Farbe `.primary` loest unter Liquid Glass dunkel auf | `.foregroundStyle(.white)` | `cbf3800` |
+| Icon | `Color.secondary` ebenso | `.white.opacity(0.6)` | `23e0a10` |
 
 Bug 1b: Die acht frueheren Commits auf dem Branch setzten fuer 1b am ScrollView an
 (`.scrollIndicators`, `.contentMargins`, `ScrollViewFixer`) und blieben ohne Wirkung.
 Die Ursache lag ausserhalb des vermuteten Bereichs. Details und Lehren:
 [`01-bug1b-fix-log.md`](01-bug1b-fix-log.md).
 
-**Audit-Fixes A bis D** (ebenfalls in `f34ecd2` bzw. in der Doku): A Add-device-Menue auf den
+**Audit-Fixes A bis D** (ebenfalls in `7ea5075` bzw. in der Doku): A Add-device-Menue auf den
 Stand von 4.1 zurueck, B Marketing-Block aus `docs/v4.1/README.md` entfernt, C Personendaten aus
 dem Repo entfernt, D Support-Pille mit stabiler Breite (`WidthReservingStack`). Siehe `06` bis `09`.
 

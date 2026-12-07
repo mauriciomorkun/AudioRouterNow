@@ -28,7 +28,7 @@ struct Icon: View {
     var body: some View { Button {} label: { Image(systemName: name).font(.system(size: size + 1)) }.buttonStyle(.plain) }
 }
 
-/// Footer wie in 4.1 / HEAD 694db4b (RoutingControls.swift:252-292).
+/// Footer wie in 4.1 / HEAD ae472c5 (RoutingControls.swift:252-292).
 struct OldFooter: View {
     var size: CGFloat = 11
     var body: some View {

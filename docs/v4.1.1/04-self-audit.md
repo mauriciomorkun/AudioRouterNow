@@ -1,7 +1,7 @@
 # Bug 1b: Selbst-Audit Footer-Layout (Opus)
 
 Stand: 2026-12-04
-Gegenstand: vollstaendiger `git diff` (Arbeitsverzeichnis gegen HEAD `694db4b`)
+Gegenstand: vollstaendiger `git diff` (Arbeitsverzeichnis gegen HEAD `ae472c5`)
 plus die zwei neuen Dateien im Paket. Plan `02`, Log `03`.
 
 Hinweis zur Unabhaengigkeit: Dies ist ein Selbst-Audit des Umsetzers. Der

@@ -1,7 +1,7 @@
 # v4.1.1: Plan Audit-Fixes (Befunde A bis D)
 
 Stand: 2026-12-04
-Branch: `fix/tahoe-ui-v4.1.1` (HEAD `694db4b`), Arbeitsbaum mit uncommitteten L1 bis L3.
+Branch: `fix/tahoe-ui-v4.1.1` (HEAD `ae472c5`), Arbeitsbaum mit uncommitteten L1 bis L3.
 Bezug: `05-audit-all-skills.md` (W1, W2, CR4 bis CR7, N9/CR1). Log: `07-audit-fixes-log.md`.
 Selbst-Pruefung: `08-self-audit-2.md`.
 
@@ -16,9 +16,9 @@ Waveform-Strichbreite (CR8), `ARCHITECTURE.md`, uebrige Nits.
 |---|---|
 | Tag `v4.1` existiert | `git tag -l` zeigt `v4.0.0`, `v4.0.1`, `v4.1` |
 | `AddDeviceRow` gegen `v4.1` | `git diff v4.1 -- DeviceCardView.swift`: einziger Hunk `@@ -386,18 +386,26 @@` in `AddDeviceRow`, sonst identisch |
-| Herkunft des Hunks | `git show bb5b4a6`: genau diese Zeilen (Kommentar :389-391, Label-`.frame(..., alignment: .leading)`, `Spacer()` entfernt, `.menuIndicator(.hidden)`, Kommentar und `.frame(maxWidth: .infinity)` am Menu). Die einzige weitere Zeile im Verlauf (`.frame(maxWidth: .infinity)` im Label aus `463766c`) hat `bb5b4a6` schon wieder entfernt |
-| Commit-Zweck | Nachricht `bb5b4a6`: "Closes Bug 1b (UI reporter, Tahoe 26.7.3)" |
-| V2-Logik | Menue-Inhalt (Haken per deaktiviertem Toggle, Hinweis `AddDeviceMenuModel.allAddedNotice`) ist von `bb5b4a6` unberuehrt (nur Label und Menu-Modifier geaendert) |
+| Herkunft des Hunks | `git show d093f30`: genau diese Zeilen (Kommentar :389-391, Label-`.frame(..., alignment: .leading)`, `Spacer()` entfernt, `.menuIndicator(.hidden)`, Kommentar und `.frame(maxWidth: .infinity)` am Menu). Die einzige weitere Zeile im Verlauf (`.frame(maxWidth: .infinity)` im Label aus `bbc34d2`) hat `d093f30` schon wieder entfernt |
+| Commit-Zweck | Nachricht `d093f30`: "Closes Bug 1b (UI reporter, Tahoe 26.7.3)" |
+| V2-Logik | Menue-Inhalt (Haken per deaktiviertem Toggle, Hinweis `AddDeviceMenuModel.allAddedNotice`) ist von `d093f30` unberuehrt (nur Label und Menu-Modifier geaendert) |
 | Reddit-Block | `docs/v4.1/README.md:258-263` (Ueberschrift plus 4 Zeilen plus Leerzeile), Teil des uncommitteten Zusatzblocks (`git diff`: +52 Zeilen ab :213) |
 | Marketing-Ablage | `git check-ignore -v docs/marketing/x.md` -> `.gitignore:79:docs/marketing/` |
 | Personendaten | `git grep --untracked -i -w`: `00-overview.md:20` (Name, E-Mail, Ort), `:46` (Name, E-Mail), `01-bug1b-fix-log.md:11` (Name, E-Mail); dazu Nachname in `FanOutEngine.swift:592, :1414` und `VolumeScalingTests.swift:47` (ausser Umfang, siehe C4) |
@@ -35,16 +35,16 @@ A, D, B, C. Nach A und nach D: Build plus `swift test` plus `xcodebuild test`. N
 
 | Nr | Schritt |
 |---|---|
-| A1 | `DeviceCardView.swift`, `AddDeviceRow.body`, Bereich `} label: {` bis Ende `body` (ca. :388-410): die von `bb5b4a6` stammenden Zeilen zuruecknehmen, Stand `git show v4.1:...` :388-401: `Spacer()` im Label-HStack wieder rein, Label-`.frame(maxWidth: .infinity, alignment: .leading)` raus, `.menuIndicator(.hidden)` raus, `.frame(maxWidth: .infinity)` am Menu raus, beide widerspruechlichen Kommentare raus |
+| A1 | `DeviceCardView.swift`, `AddDeviceRow.body`, Bereich `} label: {` bis Ende `body` (ca. :388-410): die von `d093f30` stammenden Zeilen zuruecknehmen, Stand `git show v4.1:...` :388-401: `Spacer()` im Label-HStack wieder rein, Label-`.frame(maxWidth: .infinity, alignment: .leading)` raus, `.menuIndicator(.hidden)` raus, `.frame(maxWidth: .infinity)` am Menu raus, beide widerspruechlichen Kommentare raus |
 | A2 | Statt der Kommentare ein kurzer, nicht widerspruechlicher Kommentar: Pfeil (Menue-Indikator) bleibt sichtbar laut Entscheidung C3 mit V2; Bug 1b lag im Footer, nicht hier. Einzige Abweichung von `v4.1` in der Datei |
-| A3 | Entscheidung zu eigenstaendig sinnvollen Teilen von `bb5b4a6`: keiner behalten. Begruendung: Die Linksbuendigkeit ist in `v4.1` ueber `Spacer()` gegeben und wurde in C3 mit V2 am Geraet abgenommen; die Behauptung "Spacer wird ignoriert" ist unbelegt (gehoerte zur widerlegten 1b-Hypothese). `.menuIndicator(.hidden)` aendert sichtbar die abgenommene Oberflaeche |
+| A3 | Entscheidung zu eigenstaendig sinnvollen Teilen von `d093f30`: keiner behalten. Begruendung: Die Linksbuendigkeit ist in `v4.1` ueber `Spacer()` gegeben und wurde in C3 mit V2 am Geraet abgenommen; die Behauptung "Spacer wird ignoriert" ist unbelegt (gehoerte zur widerlegten 1b-Hypothese). `.menuIndicator(.hidden)` aendert sichtbar die abgenommene Oberflaeche |
 
 Akzeptanz: `git diff v4.1 -- v4/AudioRouterNow4/UI/DeviceCardView.swift` zeigt nur den
 Kommentar aus A2. V2 im Code belegt: Toggle mit `.disabled(true)` (Haken, ausgegraut),
 `allAddedNotice` deaktiviert, kein `menuIndicator`. Build und Tests gruen (77 plus 133).
 Risiko: Falls `.borderlessButton` am Geraet doch zentriert, waere "Add device" mittig. Das
 war 4.1-Zustand und abgenommen; Pruefpunkt am Geraet. Rollback: `git diff` des Bereichs
-rueckwaerts bzw. Zeilen aus `git show bb5b4a6` wieder einsetzen.
+rueckwaerts bzw. Zeilen aus `git show d093f30` wieder einsetzen.
 
 ## Befund D: Support-Pille mit stabiler Breite
 

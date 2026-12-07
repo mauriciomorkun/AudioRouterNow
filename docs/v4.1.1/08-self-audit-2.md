@@ -41,7 +41,7 @@ Keine Befunde ab Schwere mittel.
 
 1. Nachname CASE-004-B in `FanOutEngine.swift:592, :1414` und `VolumeScalingTests.swift:47`
    (Auftrag schliesst FanOutEngine/Audio aus). Nutzerentscheid.
-2. Historie: `694db4b` (E-Mail, Name), `09fdce4` (Nachname); Bereinigung nur per Nutzerentscheid.
+2. Historie: `ae472c5` (E-Mail, Name), `c1150cc` (Nachname); Bereinigung nur per Nutzerentscheid.
 3. Vornamen in Branchname und Commit-Nachrichten.
 4. README "noch nicht gepusht" (:251) nach lokalem Tracking-Stand veraltet, nicht geaendert.
 
