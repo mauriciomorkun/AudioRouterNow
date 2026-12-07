@@ -128,17 +128,25 @@ Zwei Punkte, die beim Ändern dieser Stelle zu kennen sind:
 - Die Zuordnung läuft über `uid`, **nicht** über den Slot-Index und **nicht**
   über `channelOffset`. Gewinnt ein fremdes Gerät die Master-Rolle im Aggregate,
   stehen dessen Slots vorn, die UID bleibt der verlässliche Bezug.
-- `kAudioDevicePropertyVolumeScalar` ist **geräteweit** (CASE-004-B): hat ein
-  Gerät mehrere Kanalpaare (z. B. analog 1&2 plus SPDIF 5&6), erbt jedes Paar die
-  Hardware-Abschwächung. Deshalb bekommen **alle** Slots dieses Geräts Faktor
-  1.0, nicht nur das primäre Paar. Die frühere Annahme, nur Kanal 1&2 sei
-  betroffen, war nie am Gerät belegt. Grundlage der Änderung ist die Nutzermeldung
-  zu CASE-004-B (zweites Paar ca. 20 dB leiser, passend zu `vol²`); gemessen ist
-  das noch nicht, die Hörprobe am Gerät steht aus. Geräteweit wirkt der Pegel
-  nur, wenn das Gerät den Hauptregler (Element 0,
-  `kAudioObjectPropertyElementMain`) hat. Beim Kanal-Fallback in
-  `VolumeTracker.findVolumeElement` (Element 1) ist das nicht belegt; offener
-  Punkt W2 in [`docs/v4.1.1/10-offene-punkte.md`](../docs/v4.1.1/10-offene-punkte.md).
+- Hauptregler (Element 0, `kAudioObjectPropertyElementMain`): der Pegel gilt als
+  **geräteweit** (CASE-004-B). Hat ein Gerät mehrere Kanalpaare (z. B. analog
+  1&2 plus SPDIF 5&6), bekommen **alle** Slots dieses Geräts Faktor 1.0.
+  Grundlage ist die Nutzermeldung zu CASE-004-B (zweites Paar ca. 20 dB leiser,
+  passend zu `vol²`); gemessen ist die geräteweite Wirkung nicht.
+- Nur Kanalregler (seit 4.1.1 Build 13, W2): `VolumeTracker` liest dann nur
+  Kanal 1 und schreibt Kanal 1/2. `VolumeTracker.resolveVolumeControl` liefert
+  `DefaultVolumeControl` (`.main`, `.channels(Set)`, `.software`) mit den
+  nachweislich hardwaregeregelten Kanälen (Kanal 1, Kanal 2 nur wenn einstellbar).
+  `computeSlotAppliesVol` gibt Faktor 1.0 nur, wenn **alle** Kanäle, die ein Slot
+  beschreibt, in dieser Menge liegen; höhere Paare und gemischte Slots bekommen
+  `vol`. Passt das Tracker-Gerät nicht zum beim Aufbau gelesenen Standardgerät,
+  bekommen alle Default-Slots `vol`. Grundsatz: im Zweifel dämpfen. Die
+  Lautstärketasten wirken laut `AudioHardwareService.h` auf das bevorzugte
+  Kanal-Layout, höhere Paare können daher zusätzlich in Hardware gedämpft und
+  leiser sein, nie lauter. Plan und Fälle:
+  [`docs/v4.1.1/15-plan-w2-kanalregler.md`](../docs/v4.1.1/15-plan-w2-kanalregler.md).
+- Mute wird auf Element 0 gelesen, ohne Element-0-Mute auf Kanal 1
+  (`VolumeTracker.resolveMuteElement`).
 - **Stummschaltung ist hier als `volumeScale == 0` codiert**, es gibt keinen
   eigenen Mute-Zustand. Deshalb enthält `effectiveVolume` einen ausdrücklichen
   Zweig dafür. Ohne ihn hinge die Stille auf dem Default-Gerät allein am

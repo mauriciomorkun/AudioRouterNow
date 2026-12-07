@@ -67,23 +67,32 @@
 
 ---
 
-## [4.1.1 (12)], unreleased · _Mac App Store (macOS 14.4+)_
+## [4.1.1 (13)], unreleased · _Mac App Store (macOS 14.4+)_
 
 > **Status: prepared, not yet uploaded or submitted.** Bug fix update. Version 4.1.1,
-> build 12. The date is set when the update is live. Work record in
-> [`docs/v4.1.1/`](docs/v4.1.1/).
+> build 13 (build 12 was archived but never uploaded). The date is set when the
+> update is live. Work record in [`docs/v4.1.1/`](docs/v4.1.1/).
 
 ### Fixed
 
 - **A second channel pair on the same audio interface was much quieter.** When
   routing to two pairs of the same multi-channel interface (for example analog 1&2
   plus SPDIF 5&6) and that interface was the system output, the second pair got the
-  system volume applied twice, up to about 20 dB quieter at low system volume. Every
-  pair of the system output device now follows the device's own volume control once.
-  The same change keeps the volume factor of these pairs constant when the routing
-  is rebuilt, which removes a short burst of louder audio when adding or removing a
-  pair (covered by unit tests; a listening test on the developer's Mac showed no
-  issues, individual steps were not measured).
+  system volume applied twice, up to about 20 dB quieter at low system volume. If the
+  interface has a main volume control, every pair of it now follows that control
+  once. This rests on the assumption that the main volume control affects every
+  channel of the device; it has not been measured on such a device. The same change
+  keeps the volume factor of these pairs constant when the routing is rebuilt, which
+  removes the cause found for a short burst of louder audio when adding or removing
+  a pair (covered by unit tests; not confirmed on a device).
+
+- **Interfaces with volume controls only per channel no longer risk full volume on
+  higher pairs.** Some interfaces have no main volume control, only one per channel.
+  The app reads and sets channels 1 and 2 there. Pairs above 1&2 now get the system
+  volume applied in software instead of none, and a mute on channel 1 silences every
+  pair. When unsure, the app now attenuates: such a pair can end up quieter than
+  pair 1&2 (if the hardware also lowers it), but not louder. Covered by unit tests;
+  no device of this kind was available for testing.
 
 - **On macOS Tahoe the panel content was shifted to the left.** The cards, buttons
   and sliders sat closer to the left edge than to the right, and the waveform header
@@ -110,16 +119,16 @@
 - **"Launch at Login" is reset after the update.** As in 4.1, the consent for the
   launch at login item is tied to the build number it was granted for
   (`EngineController.hasValidLaunchAtLoginConsent`), so the jump from build 11 to
-  build 12 turns the option off for anyone who had it on. This is intended under
+  build 13 turns the option off for anyone who had it on. This is intended under
   Guideline 2.4.5(iii) (decision recorded in `docs/v4.1/09-final-report.md`,
   section 12.5). Re-enable it with the "Launch at Login" checkbox in the footer.
 
-### Known open point
+### Known limits
 
-- Not changed in this update: on an interface that exposes volume only per channel
-  (no main volume element), pairs above 1&2 of the system output may not follow the
-  system volume. This is an assumption from reading the code and has not been
-  observed on a device. Details: `docs/v4.1.1/10-offene-punkte.md`, section 2.
+- On an interface with volume controls only per channel, the keyboard volume keys
+  may move channels other than 1 and 2, depending on the device's preferred channel
+  layout. Pairs above 1&2 can then be quieter than pair 1&2. Details:
+  `docs/v4.1.1/10-offene-punkte.md`, section 2.
 
 ## [4.1 (11)], 2026-11-26 · _Mac App Store (macOS 14.4+)_
 

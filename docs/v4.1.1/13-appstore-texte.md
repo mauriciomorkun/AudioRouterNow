@@ -1,9 +1,11 @@
 # v4.1.1: Texte fuer App Store Connect (Vorschlag)
 
-Stand: 2026-12-07. Vorschlag, vom Entwickler vor dem Eintragen zu pruefen. Nur belegte Aussagen,
-keine Namen, keine Superlative. W2 (Lautstaerke weiterer Kanalpaare bei Geraeten ohne
-Hauptregler) ist nicht behoben und wird nicht erwaehnt. Quellen: `CHANGELOG.md` und
-`RELEASE_NOTES.md` (Abschnitt 4.1.1), `10-offene-punkte.md`, Abschnitt 1a.
+Stand: 2026-12-07, ueberarbeitet fuer Build 13 (vorher Build 12). Vorschlag, vom Entwickler vor
+dem Eintragen zu pruefen. Nur belegte Aussagen, keine Namen, keine Superlative. W2 ist in Build 13
+im Code abgesichert (`15-plan-w2-kanalregler.md`) und wird vorsichtig erwaehnt. Die Aussage zum
+kurzen lauten Ton ist abgeschwaecht: belegt ist die beseitigte Ursache (Unit-Tests), nicht die
+Wirkung am Geraet. Quellen: `CHANGELOG.md` und `RELEASE_NOTES.md` (Abschnitt 4.1.1),
+`10-offene-punkte.md`, Abschnitte 1a und 2.
 
 ## 1. "What's New" (Versionshinweise, max. 4000 Zeichen)
 
@@ -14,9 +16,13 @@ problem on macOS Tahoe.
 
 Two channel pairs on one interface play at the same level again. When you route
 to two pairs of the same interface (for example outputs 1&2 and 5&6) and that
-interface is your sound output, the second pair is no longer quieter than the
-first. Adding or removing a pair while audio plays no longer causes a short burst
-of louder sound.
+interface is your sound output with its own volume control, the second pair is no
+longer turned down twice. The cause of a short burst of louder sound when adding
+or removing a pair has been addressed as well.
+
+On interfaces that only have a volume control per channel, pairs above 1&2 now
+follow the system volume, and muting silences every pair. When in doubt the app
+turns a pair down rather than up.
 
 The panel is centred again on macOS Tahoe. The content no longer sits closer to
 the left edge, the waveform reaches both edges, and the header title stays
@@ -30,7 +36,7 @@ open the app and check "Launch at Login" in the footer to re-enable it.
 
 ---
 
-Laenge: rund 900 Zeichen, weit unter 4000.
+Laenge: rund 1100 Zeichen, weit unter 4000.
 
 ## 2. Review-Notiz (nicht oeffentlich, fuer den Reviewer)
 
@@ -41,8 +47,11 @@ entitlements.
 
 1. Volume: when two channel pairs of the same multi-channel interface were routed
    and that interface was the system output, the second pair received the system
-   volume twice. Every pair of the system output device now follows the device's
-   hardware volume once. Test coverage in VolumeScalingTests.swift.
+   volume twice. With a main volume control, every pair of the system output
+   device now follows the device's hardware volume once. On devices with volume
+   controls per channel only, pairs that the hardware does not provably control
+   get the system volume in software. Test coverage in VolumeScalingTests.swift
+   and VolumeControlChannelsTests.swift.
 
 2. Layout on macOS Tahoe: the footer requested more width than the 320 pt panel,
    which shifted the panel content to the left. The panel width is fixed and the

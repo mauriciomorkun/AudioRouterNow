@@ -153,7 +153,7 @@ commit, so the claim and its evidence sit together in the history.
 
 ---
 
-## AudioRouterNow 4.1.1 (Build 12), not yet released
+## AudioRouterNow 4.1.1 (Build 13), not yet released
 _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 
 > **Status: prepared, not yet uploaded or submitted.** The work record is in [`docs/v4.1.1/`](docs/v4.1.1/).
@@ -164,9 +164,17 @@ _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 
 If you route to two pairs of the same multi-channel interface (for example
 outputs 1&2 and 5&6) and that interface is your Mac's sound output, the second
-pair could be much quieter than the first, especially at low system volume. Both
-pairs now follow the interface's volume control in the same way. Adding or
-removing a pair while audio plays no longer causes a short burst of louder sound.
+pair could be much quieter than the first, especially at low system volume. If
+the interface has a main volume control, both pairs now follow it in the same
+way. The cause we found for a short burst of louder sound when adding or removing
+a pair is removed as well; this has not yet been confirmed on a device.
+
+#### Safer volume on interfaces without a main volume control
+
+Some interfaces only have a volume control per channel. On those, pairs above
+1&2 now follow the system volume in software, and muting silences every pair.
+When in doubt the app turns a pair down rather than up, so such a pair may be a
+little quieter than pair 1&2, never louder.
 
 #### The panel is centred again on macOS Tahoe
 
@@ -196,15 +204,28 @@ Your routing settings and volume levels are kept.
 device slot at channel offset 0. A second pair on the same device inherited the
 hardware attenuation and still got the software factor on top, so it played at
 volume squared. Slots are now matched on the device UID alone, so every pair of
-the default device gets factor 1.0 and the hardware supplies the attenuation once.
-Because that factor no longer changes when the aggregate is rebuilt, the
-transient boost on adding or removing a pair is gone. Covered by
-`VolumeScalingTests`.
+the default device with a main volume control (element 0) gets factor 1.0 and the
+hardware supplies the attenuation once. That element 0 scales every channel of the
+device is an assumption based on the user report, not a measurement. Because the
+factor no longer changes when the aggregate is rebuilt, the identified cause of the
+transient boost on adding or removing a pair is removed (unit tests, not confirmed
+on a device). Covered by `VolumeScalingTests`.
 
-Known open point: if a device exposes volume only per channel (no element 0),
-`VolumeTracker` falls back to channel 1 and 2. Pairs above that would then get
-neither hardware nor software attenuation. This follows from the code and has not
-been observed on a device; it is not changed in 4.1.1.
+#### Devices with per-channel volume only (W2)
+
+With CASE-004-B alone, a device exposing volume only per channel (no element 0)
+would have given every pair factor 1.0, although `VolumeTracker` only reads
+channel 1 and writes channels 1 and 2. Pairs above that could play unattenuated.
+`VolumeTracker.resolveVolumeControl` now reports which channels are provably
+hardware controlled (`.main`, `.channels([1, 2])` or `[1]`, `.software`), and
+`computeSlotAppliesVol` gives factor 1.0 only if every channel a slot writes is in
+that set. If the tracker's device does not match the default output read during
+the build, all default slots get the software factor. Mute is read on element 0,
+or on channel 1 if the device only has per-channel mute. No change in the IOProc.
+Covered by `VolumeControlChannelsTests`. No such device was available, so the
+branch is verified by unit tests only. Known limit: the system volume keys act on
+the device's preferred channel layout (`AudioHardwareService.h`), so pairs above
+1&2 may be attenuated in hardware too and end up quieter, never louder.
 
 #### Panel layout on Tahoe (Bug 1b)
 
