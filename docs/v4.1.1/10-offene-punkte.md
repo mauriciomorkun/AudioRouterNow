@@ -8,23 +8,57 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
 | Nr. | Punkt | Status | Wer |
 |---|---|---|---|
-| 1 | Geraetetest UI und Hoerprobe CASE-004-B | offen | Nutzer, UI-Melder |
+| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | offen (Teilbeleg Screenshot 07.12.2026, siehe 1a) | Nutzer |
+| 1c | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung im App Store, keine Vorbedingung | Nutzer, danach UI-Melder |
 | 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | offen, wartet auf TestFlight | Audio-Melder, danach Entwicklung |
-| 3 | Push des Branches | offen, erst nach Punkt 1 | Nutzer |
+| 3 | Push des Branches | offen, erst nach Punkt 1 und nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
 | 6 | CHANGELOG und RELEASE_NOTES | Entwurf CHANGELOG liegt vor, RELEASE_NOTES bei Release | Release |
 | 7 | Aufraeumliste lokaler Altdaten | offen, erst nach Push | Nutzer |
 | 8 | Gepushte Altlasten | bekannt, nicht angefasst | Nutzer |
+| 9 | Nebenbefunde an den Device-Cards, vorgemerkt fuer 4.2 | festgehalten fuer 4.2, ausser Punkt d (englische Labels, in 4.1.1 umgesetzt) | Entwicklung (4.2) |
 
 ---
 
-## 1. Geraetetest
+## 1. Verifikation vor Release (Entwickler-Mac)
+
+Neue Tatsache (07.12.2026, Angabe des Entwicklers): Der Melder des Tahoe-UI-Bugs ist kein
+Beta-Tester. Er sieht die Aenderungen erst, wenn 4.1.1 im App Store veroeffentlicht ist. Sein
+Geraetetest kann deshalb keine Vorbedingung fuer Push oder Release sein. Die frueheren Aussagen
+"Push erst nach dem Geraetetest beim Melder" sind damit ersetzt.
 
 Checkliste mit Sollwerten und Ergebnisfeldern: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md).
-Kern: Pixelmasse am Mac des UI-Melders (Tahoe 26.7.3, Panel 638 px: Waveform 47 bis 685 px,
-Cards 75 bis 657 px), Zustaende, Bedienungshilfen, Add-device-Menue, Hoerprobe CASE-004-B.
-Bug 1b gilt erst nach dieser Pruefung als bestaetigt.
+Pruefort vor Release: der Entwickler-Mac (macOS 26.7.3 laut `sw_vers` am 07.12.2026, also dieselbe
+Version wie beim Melder; Panel 638 px: Waveform 47 bis 685 px, Cards 75 bis 657 px), Zustaende,
+Bedienungshilfen, Add-device-Menue, Hoerprobe CASE-004-B.
+
+### 1a. Was bereits belegt ist
+
+Nur ein Screenshot vom 07.12.2026 auf dem Entwickler-Mac, aktiver Zustand (zwei Paare derselben
+Soundkarte, Accordion-Cards aufgeklappt): Cards 28/28 px symmetrisch, Waveform bis an beide Raender,
+Titel lesbar, Footer in einer Reihe. Build und Commit des Screenshots sind nicht festgehalten,
+der Screenshot liegt nicht im Repo. Alles andere in der Checkliste ist offen.
+
+### 1b. Restrisiko (ehrlich benannt)
+
+Die Verschiebung (Bug 1b) wurde auf dem Entwickler-Mac nie am echten Panel reproduziert. Belegt
+ist sie nur durch die Screenshots des Melders und durch die Nachbildung im Test
+(`01-bug1b-fix-log.md`, `03-implementation-log.md`). Ein korrektes Bild auf dem Entwickler-Mac
+zeigt deshalb nur, dass der Fix dort nichts kaputt macht, nicht, dass er den Fehler beim Melder
+behebt. Ursachen fuer den Unterschied koennen Einstellungen (Bildlaufleisten, Textgroesse,
+Skalierung, Maus) oder die Geraeteliste sein.
+
+Offener Schritt, nicht erledigt: **Store-Version 4.1 auf dem Entwickler-Mac zum Vergleich oeffnen**
+(gleiche Geraete, gleiche Einstellungen, Screenshot). Zeigt 4.1 dort die Verschiebung, ist der
+Fehler reproduziert und der Vergleich mit 4.1.1 aussagekraeftig. Zeigt 4.1 sie nicht, bleibt das
+Restrisiko bis zur Rueckmeldung des Melders bestehen; das ist vor dem Release festzuhalten.
+
+### 1c. Bestaetigung durch den Melder (nach Release)
+
+Folgepunkt nach Veroeffentlichung von 4.1.1: UI-Melder benachrichtigen und nachfragen, ob die
+Darstellung auf seinem Mac stimmt (am besten mit Screenshot des Panels). Erst dann gilt Bug 1b auf
+seinem Geraet als bestaetigt. Faellt die Rueckmeldung negativ aus, wird das ein Folge-Update.
 
 ---
 
@@ -94,8 +128,9 @@ Checkliste fuer den Tester:
 ## 3. Push-Entscheidung
 
 - Der Branch `fix/tahoe-ui-v4.1.1` ist lokal, `origin/main` steht auf `82999c3`.
-- Push erst, wenn die Fixes am Geraet bestaetigt sind (vor allem die UI-Fixes), und nur auf
-  Anweisung des Nutzers.
+- Push erst nach der Verifikation auf dem Entwickler-Mac (Abschnitt 1, UI und Hoerprobe) und nur
+  auf Anweisung des Nutzers. Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht
+  moeglich und daher keine Bedingung (Restrisiko siehe 1b).
 - Nur einzeln per Refspec, vorher als Probelauf:
   `git push --dry-run origin refs/heads/fix/tahoe-ui-v4.1.1:refs/heads/fix/tahoe-ui-v4.1.1`
 - Nie `--all`, `--mirror`, `--tags`, `--force`, `--follow-tags`. Die lokalen Tags v3.4.0 und
@@ -174,3 +209,22 @@ Force-Push und nur per Nutzerentscheid moeglich):
 - Der oeffentliche Forums-Handle des Forenkontakts (kein Klarname) in mehreren gepushten Diffs und Commit-Nachrichten.
 - Der Handle eines Kontakts auf X (X-Kontakt) in gepushter Doku.
 - Der Vorname eines Support-Kontakts in `docs/v4.1/13-doc-inventory.md` (Commit `189b6d8`, entfernt in `b237cf0`).
+
+---
+
+## 9. Nebenbefunde an den Device-Cards (vorgemerkt fuer 4.2)
+
+Bei der Sichtpruefung am 07.12.2026 fielen Punkte auf, die nicht zu 4.1.1 gehoeren. Sie sind mit
+Fundstelle, Loesungsrichtung, offener Entscheidung und Akzeptanzkriterium im lokalen `BACKLOG.md`
+(gitignoriert) festgehalten, Abschnitt "Nebenbefunde aus 4.1.1 an den Device-Cards". Alle Punkte
+bestehen auch auf `origin/main`, 4.1.1 hat sie nicht eingefuehrt.
+
+| Punkt | Fundstelle (Branch) | Kurz |
+|---|---|---|
+| a) Pegelbalken | `FanOutEngine.swift:1002-1026`, `EngineController.swift:772-779` | Quelle mal Systemlautstaerke mal Gain je Ausgabe (Solo inklusive); bei gleichen Gains auf allen Cards gleich. Kein Fehler, Produktentscheidung offen |
+| b) "Latenz" | `DeviceLatency.swift:22-29`, `DeviceCardView.swift:258` | ohne IO-Puffer, aber mit Safety-Offset; Kommentar `:25` "gerundet" stimmt nicht |
+| c) Kanalchips | `DeviceCardView.swift:184-209` | "C"/"LFE" bei Ch3-4, Pegelzeilen sagen L/R |
+| d) Sprache | `DeviceCardView.swift:258`, `:260` | **In 4.1.1 umgesetzt (07.12.2026):** jetzt "Latency" und "Buffer"; keine weiteren deutschen UI-Texte in `v4/` gefunden |
+| e) Debugzaehler | `MenuBarView.swift:207-211` | "CBs" fuer Nutzer sichtbar |
+| f) Kontrast | `MenuBarView.swift:210`, `DeviceCardView.swift:237`, `:269`, `:433` | `.tertiary` bei 9 bis 10 pt, geschaetzt ca. 2,4 bis 2,5:1 (nicht nachgemessen), WCAG AA 4,5:1 |
+| Randnotiz | `RoutingControls.swift:393` | Exclusive-Symbol `speaker.slash.circle.fill` liest sich wie "stumm" |

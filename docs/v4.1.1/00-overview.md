@@ -16,7 +16,7 @@ Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 | Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), lokal, nicht gepusht |
 | Tests am Commit-Stand | 81 swift-testing plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen |
 | Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
-| Push | erst nach Bestaetigung am Geraet, nur auf Anweisung des Nutzers |
+| Push | erst nach der Verifikation auf dem Entwickler-Mac (UI plus Hoerprobe CASE-004-B), nur auf Anweisung des Nutzers; der UI-Melder kann erst nach Veroeffentlichung pruefen |
 | Offene Punkte | [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
 
 v4.1.1 ist ein reines Bugfix-Update ohne neue Features.
@@ -99,18 +99,24 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 - Audit-Fixes A bis D: Plan `06`, Protokoll `07`, Selbst-Pruefung `08`, unabhaengiger Audit `09`
 - Historie der unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und
   unabhaengig geprueft (06./07.12.2026, Pruefprotokoll ausserhalb des Repos)
-- Am Geraet: NOCH NICHTS bestaetigt
+- Am Geraet: nur ein Screenshot vom 07.12.2026 auf dem Entwickler-Mac (aktiver Zustand: Cards
+  28/28 px, Waveform bis an beide Raender, Titel lesbar, Footer in einer Reihe). Sonst nichts
+  bestaetigt; Restrisiko in `10-offene-punkte.md`, Abschnitt 1b
 
 ---
 
 ## Ausstehend vor Release
 
-- [ ] Geraetetest UI am Mac des UI-Melders (Tahoe 26.7.3), Checkliste `11-geraetetest-checkliste.md`
-- [ ] Hoerprobe CASE-004-B: zwei Paare auf derselben Soundkarte, Systemlautstaerke ca. 30 %
-- [ ] Push des Branches (erst nach Bestaetigung, einzeln per Refspec)
+- [ ] Verifikation UI auf dem Entwickler-Mac (macOS 26.7.3), Checkliste `11-geraetetest-checkliste.md`.
+      Der UI-Melder ist kein Beta-Tester und kann erst nach Veroeffentlichung pruefen.
+- [ ] Store-Version 4.1 auf dem Entwickler-Mac zum Vergleich oeffnen (Checkliste, Teil 0)
+- [ ] Hoerprobe CASE-004-B auf dem Entwickler-Mac: zwei Paare auf derselben Soundkarte, Systemlautstaerke ca. 30 %
+- [ ] Push des Branches (erst nach der Verifikation auf dem Entwickler-Mac, nur auf Anweisung, einzeln per Refspec)
 - [ ] Merge beider Branches in `release/4.1.1`
 - [ ] Build-Nummer 11 auf 12, Version 4.1.1
 - [ ] CHANGELOG datieren (Entwurf liegt vor), RELEASE_NOTES-Abschnitt 4.1.1 anlegen
 - [ ] Archiv bauen, Preflight
 - [ ] Upload, TestFlight, Einreichung App Store Connect
 - [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B)
+- [ ] Nach Veroeffentlichung: beim UI-Melder nachfragen, ob die Darstellung auf seinem Mac stimmt
+      (erst dann ist Bug 1b auf seinem Geraet bestaetigt)
