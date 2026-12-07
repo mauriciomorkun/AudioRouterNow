@@ -44,7 +44,7 @@ final class VolumeScalingTests: XCTestCase {
         XCTAssertEqual(result, [true, true])
     }
 
-    /// CASE-004-B (Audio-Melder): dieselbe UID wie das Default-Gerät, aber
+    /// CASE-004-B: dieselbe UID wie das Default-Gerät, aber
     /// ein zweites Kanalpaar (`channelOffset == 2`). `kAudioDevicePropertyVolumeScalar`
     /// ist GERÄTEWEIT, die Hardware skaliert die gesamte Ausgabe des Geräts. Das
     /// zweite Paar erbt die Abschwächung also bereits aus der Hardware und darf
@@ -66,10 +66,10 @@ final class VolumeScalingTests: XCTestCase {
                        "Beide Paare desselben Geräts erben den geräteweiten HW-Pegel")
     }
 
-    /// CASE-004-B exakt in der Konstellation des Audio-Melders: analog 1&2 (`channelOffset 0`)
+    /// CASE-004-B exakt in der gemeldeten Konstellation: analog 1&2 (`channelOffset 0`)
     /// und SPDIF 5&6 (`channelOffset 4`) auf demselben Multi-Channel-Interface.
     /// Beide Paare liegen auf dem Default-Gerät, beide bekommen Faktor 1.0.
-    func testAudioReporterTwoPairsSameInterfaceBothSkipVolume() {
+    func testAnalogAndSpdifPairsOnSameInterfaceBothSkipVolume() {
         let interfaceUID = "AggregateMultiChannelInterface"
         let outputs = [
             OutputConfig(uid: interfaceUID, channelOffset: 0),   // analog 1&2

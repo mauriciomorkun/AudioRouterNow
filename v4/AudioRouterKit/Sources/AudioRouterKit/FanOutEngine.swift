@@ -589,7 +589,7 @@ public final class FanOutEngine {
         // Regel: Jeder Slot AUF DEM Default-Output-Gerät mit Hardware-Volume
         //        bekommt Faktor 1.0, seine geräteweite Hardware skaliert vol
         //        bereits selbst. Das gilt auch für ein zweites Kanalpaar desselben
-        //        Geräts (CASE-004-B, Audio-Melder, analog 1&2 plus SPDIF 5&6).
+        //        Geräts (CASE-004-B, analog 1&2 plus SPDIF 5&6).
         //        Alle fremden Slots bekommen vol, sonst spielen reglerlose Ziele
         //        auf Anschlag.
         let defaultHasHW = volumeTracker?.defaultDeviceHasHardwareVolume ?? true
@@ -1410,8 +1410,8 @@ public final class FanOutEngine {
     /// und NICHT über `channelOffset`: gewinnt ein anderes Gerät die Master-Rolle,
     /// stehen dessen Slots zuerst, die UID bleibt der verlässliche Bezug.
     ///
-    /// `channelOffset` wird bewusst ignoriert (CASE-004-B, gemeldet vom
-    /// Audio-Melder für ein Multi-Channel-Interface mit zwei Paaren, analog 1&2 und
+    /// `channelOffset` wird bewusst ignoriert (CASE-004-B, gemeldet für ein
+    /// Multi-Channel-Interface mit zwei Paaren, analog 1&2 und
     /// SPDIF 5&6). `kAudioDevicePropertyVolumeScalar` ist der GERÄTEWEITE
     /// Hardware-Pegel: die Hardware skaliert damit die gesamte Ausgabe des Geräts,
     /// jedes Kanalpaar eingeschlossen. Ein zweites Paar auf demselben Gerät erbt
