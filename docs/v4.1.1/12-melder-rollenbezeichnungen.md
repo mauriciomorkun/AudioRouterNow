@@ -56,3 +56,30 @@ weder Klarnamen noch Kuerzel.
 
 Backup vor der Umschreibung: Git-Bundle aller lokalen Refs ausserhalb des Repos (Pfad in den
 lokalen Notizen).
+
+## Zweite Ersetzung: Kuerzel weiterer Kontakte (07.12.2026)
+
+Anlass: In `10-offene-punkte.md`, Abschnitt 8, standen noch drei Kuerzel aus Initialen fuer
+weitere Kontakte (zwei Handles, ein Vorname). Auf Anweisung des Entwicklers durch
+Rollenbezeichnungen ersetzt ("Forenkontakt", "X-Kontakt", "Support-Kontakt"), im Stand und in
+der ungepushten Historie. Eine breite Suche (Rollenwort plus Grossbuchstabe, Zweier-Initialen,
+alleinstehende Grossbuchstaben in Commit-Nachrichten und hinzugefuegten Zeilen) fand keine
+weiteren Kuerzel.
+
+- Werkzeug: `git filter-repo --refs 82999c3..fix/tahoe-ui-v4.1.1 --replace-text` (drei
+  woertliche Ersetzungen, nur diese Datei). Je Commit ist der Unterschied zur alten Fassung auf
+  diese drei Zeilen beschraenkt; Autor, Datum, Committer und Nachricht sind gleich.
+- Unveraendert: alle Commits bis `4002a73`, damit auch `fix/case-004-multi-pair-offset`
+  (`a76cca8`), `main`, `origin/main`, Remote-Refs, alle Tags, uebrige Branches.
+- Backup vorher: Git-Bundle aller Refs (verifiziert) ausserhalb des Repos.
+
+| alt | neu | Betreff (gekuerzt) |
+|---|---|---|
+| `72092c9` | `22670bd` | docs(v4.1.1): Abschluss Bug 1b |
+| `cfa00e9` | `eb740ed` | fix(ui): Kartenstatistik auf Englisch |
+| `3894389` | `6be6e5b` | docs(v4.1.1): Verifikation am Entwickler-Mac |
+| `29768bd` | `eab2fc4` | docs(v4.1.1): Hash-Verweise nachgefuehrt |
+| `9f30fb0` | `8729249` | docs(v4.1.1): Vergleich Store 4.1 gegen 4.1.1 |
+
+Die Tabelle oben (erste Ersetzung) nennt fuer die ersten drei Zeilen noch die Zwischen-Hashes
+`72092c9`, `cfa00e9` und `3894389`; gueltig sind die Hashes dieser Tabelle.

@@ -41,7 +41,7 @@ Sonstige Unterschiede und Einordnung:
 - Waveform 4.1 schmale Balken (3 px breit mit Luecken), 4.1.1 geschlossene
   Flaeche: Code-Aenderung (lineWidth 1.5 auf step + 1.0 = 3 pt bei 2 pt
   Schritt, WaveHeaderView.swift, Bug 1a).
-- Kartenstatistik "Latenz"/"Puffer" gegen "Latency"/"Buffer": Code (cfa00e9).
+- Kartenstatistik "Latenz"/"Puffer" gegen "Latency"/"Buffer": Code (eb740ed).
 - Footer-Abstaende enger: Code (FooterRowStyle.regular spacing 6 statt 10).
 - Statuspunkt 4.1 16 px hell, 4.1.1 ca. 20 px gedimmt: Momentaufnahme der
   Puls-Animation (PulsingDot 8 pt, Skalierung bis 1,35, Deckkraft bis 0,55),

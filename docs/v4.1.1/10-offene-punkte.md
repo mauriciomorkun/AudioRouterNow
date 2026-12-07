@@ -30,8 +30,10 @@ Geraetetest kann deshalb keine Vorbedingung fuer Push oder Release sein. Die fru
 
 Checkliste mit Sollwerten und Ergebnisfeldern: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md).
 Pruefort vor Release: der Entwickler-Mac (macOS 26.7.3 laut `sw_vers` am 07.12.2026, also dieselbe
-Version wie beim Melder; Panel 638 px: Waveform 47 bis 685 px, Cards 75 bis 657 px), Zustaende,
-Bedienungshilfen, Add-device-Menue, Hoerprobe CASE-004-B.
+Version wie beim Melder). Sollwerte bei 638 px Panelbreite: Waveform 47 bis 685 px, Cards 75 bis
+657 px. Gemessen am 07.12.2026 (Test-Build 4.1.1, aktiver Zustand, Bildpixel mit Randlinie, siehe
+1a): Waveform 48 bis 683 px, Cards 74 bis 657 px. Weiter zu pruefen: Zustaende, Bedienungshilfen,
+Add-device-Menue; Hoerprobe CASE-004-B nur als Gesamtaussage belegt.
 
 ### 1a. Was belegt ist (07.12.2026)
 
@@ -166,7 +168,7 @@ Checkliste fuer den Tester:
 | N1 Tests der Support-Pille teils tautologisch, App-Code selbst nicht getestet | `09` | bewusst belassen (Begruendung `EngineController`) |
 | N2 "0 Warnungen" ungenau, Clean-Build zeigt vorbestehende Warnung `FanOutEngine.swift:514` | `09` | bekannt, nicht Teil von v4.1.1 |
 | N3 Veraltete Aussage "noch nicht gepusht" in `docs/v4.1/README.md` | `09`, `05` CR6 | erledigt (07.12.2026), durch `git ls-remote` und `git merge-base --is-ancestor` belegt |
-| N4 Pseudonym schwach (Vorname in Branchname, Kommentaren, Nachrichten) | `09` | erledigt: Branch umbenannt, Historie und Kommentare bereinigt (06./07.12.2026, `b85c87d`); Melder-Kuerzel aus Initialen am 07.12.2026 auch in der ungepushten Historie durch "UI-Melder" und "Audio-Melder" ersetzt (`12-melder-rollenbezeichnungen.md`) |
+| N4 Pseudonym schwach (Vorname in Branchname, Kommentaren, Nachrichten) | `09` | erledigt: Branch umbenannt, Historie und Kommentare bereinigt (06./07.12.2026, `b85c87d`); Melder-Kuerzel aus Initialen am 07.12.2026 auch in der ungepushten Historie durch "UI-Melder" und "Audio-Melder" ersetzt, Kuerzel weiterer Kontakte (Abschnitt 8) ebenso (`12-melder-rollenbezeichnungen.md`, zweite Ersetzung) |
 | N5 `.serena/` ungetrackt, nicht ignoriert | `09` | offen, Nutzerentscheid (Eintrag in `.gitignore`); bis dahin nur benannte Dateien adden |
 | N6 Kommentar `DeviceCardView.swift:399-401` laenger als noetig | `09` | kosmetisch, belassen |
 | N7 Neue Dateien beim Commit mitnehmen | `09` | erledigt, `PanelLayout.swift` und `PanelLayoutTests.swift` in `7ea5075` |

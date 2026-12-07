@@ -65,11 +65,12 @@ Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nich
 | `7ea5075` | fix(ui): Footer-Ueberbreite verschob das Panel auf Tahoe (Bug 1b) |
 | `b85c87d` | chore(engine): Melder-Verweise aus Kommentaren und Testnamen entfernt (CASE-004-B) |
 | `4002a73` | docs(v4.1.1): Plan, Umsetzung, Audits und Belege zu Bug 1b |
-| `72092c9` | docs(v4.1.1): Abschluss Bug 1b, Uebersicht, offene Punkte, Geraetetest-Checkliste |
-| `cfa00e9` | fix(ui): Kartenstatistik auf Englisch ("Latency", "Buffer") |
-| `3894389` | docs(v4.1.1): Verifikation am Entwickler-Mac, Restrisiko, Nebenbefunde |
-| `29768bd` | docs(v4.1.1): Hash-Verweise nach Ersetzung der Melder-Kuerzel nachgefuehrt |
-| (Folgecommit) | docs(v4.1.1): Vergleich Store 4.1 gegen 4.1.1 am Entwickler-Mac (Hash per `git log`) |
+| `22670bd` | docs(v4.1.1): Abschluss Bug 1b, Uebersicht, offene Punkte, Geraetetest-Checkliste |
+| `eb740ed` | fix(ui): Kartenstatistik auf Englisch ("Latency", "Buffer") |
+| `6be6e5b` | docs(v4.1.1): Verifikation am Entwickler-Mac, Restrisiko, Nebenbefunde |
+| `eab2fc4` | docs(v4.1.1): Hash-Verweise nach Ersetzung der Melder-Kuerzel nachgefuehrt |
+| `8729249` | docs(v4.1.1): Vergleich Store 4.1 gegen 4.1.1 am Entwickler-Mac |
+| (Folgecommits) | Kuerzel-Ersetzung, Release-Vorbereitung 4.1.1 auf `release/4.1.1` (Hashes per `git log`) |
 
 `fix/case-004-multi-pair-offset` zeigt auf `a76cca8`.
 
