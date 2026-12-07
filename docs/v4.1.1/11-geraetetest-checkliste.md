@@ -12,24 +12,28 @@ auf diese Pruefung auf dem Entwickler-Mac und erfolgt nur auf Anweisung. Jede Ze
 Ergebnis (ok, nicht ok, nicht geprueft) und bei Bedarf eine Notiz. Negative Ergebnisse mit
 Screenshot belegen.
 
-**Restrisiko:** Die Verschiebung (Bug 1b) wurde auf dem Entwickler-Mac nie am echten Panel
-reproduziert. Ein "ok" in Teil A und B belegt daher nur, dass auf dem Entwickler-Mac nichts
-verschoben ist, nicht die Behebung beim Melder. Vergleich mit der Store-Version siehe Teil 0.
+**Restrisiko:** Am 07.12.2026 auf dem Entwickler-Mac reproduziert (Store 4.1 verschoben) und
+behoben (4.1.1 symmetrisch), siehe Teil 0. Der Mac des UI-Melders bleibt ungeprueft; ein "ok"
+hier belegt die Behebung auf dem Entwickler-Mac, nicht auf seinem.
 
 ---
 
-## 0. Vergleich mit der Store-Version 4.1 (offen)
+## 0. Vergleich mit der Store-Version 4.1 (erledigt 07.12.2026)
 
 | Nr. | Pruefung | Erwartung | Ergebnis | Notiz |
 |---|---|---|---|---|
-| V1 | Store-Version 4.1 auf dem Entwickler-Mac oeffnen, gleiche Geraete und Einstellungen wie beim 4.1.1-Test, Screenshot des Panels | Feststellen, ob 4.1 dort die Verschiebung zeigt (Cards ungleich, Streifen rechts an der Waveform, Footer ueber den Rand) | nicht geprueft | Zeigt 4.1 die Verschiebung: Fehler reproduziert, Vergleich mit Teil A aussagekraeftig. Zeigt 4.1 sie nicht: Restrisiko bleibt bis zur Rueckmeldung des Melders |
+| V1 | Store-Version 4.1 auf dem Entwickler-Mac oeffnen, gleiche Geraete und Einstellungen wie beim 4.1.1-Test, Screenshot des Panels | Feststellen, ob 4.1 dort die Verschiebung zeigt (Cards ungleich, Streifen rechts an der Waveform, Footer ueber den Rand) | ok, Fehler reproduziert | 4.1: Cards 55 bis 638 px (Rand 9/47 px), Waveform und Trennlinien enden bei 666 px (dunkler Streifen bis 683), Footer 55 bis 676 px (ca. 311 pt). 4.1.1: Cards 74 bis 657 px (28/28 px), Waveform bis 683 px, Footer 74 bis 656 px. Bilder und Messung: `evidence/geraet-2026-12-07-*` |
 
-## Beleg vom 07.12.2026 (Screenshot, Entwickler-Mac)
+## Beleg vom 07.12.2026 (Screenshots, Entwickler-Mac)
 
-Aktiver Zustand, zwei Paare derselben Soundkarte, Cards aufgeklappt. Der Screenshot belegt:
-Cards 28/28 px symmetrisch, Waveform bis an beide Raender, Titel lesbar, Footer in einer Reihe.
-Build und Commit nicht festgehalten, Screenshot nicht im Repo abgelegt. Nur diese Punkte sind
-unten als "ok" eingetragen; alles andere ist offen.
+Aktiver Zustand, zwei Paare derselben Soundkarte (Ch1-2 und Ch3-4), Systemlautstaerke 31 %, Cards
+aufgeklappt, je ein Screenshot von Store 4.1 und Test-Build 4.1.1. Bilder und Messung: `evidence/geraet-2026-12-07-*`. Build-Nummer
+und Commit des Test-Builds nicht festgehalten. Als "ok" ist nur eingetragen, was die Bilder oder
+die Aussage des Entwicklers tragen; alles andere ist offen.
+
+Messbezug: In den Bildern ist der Panelrand eine 2 px breite Linie (46 bis 47 und 684 bis 685 px),
+das Panel ist damit 640 px breit. Raender unten sind ab der aeusseren Kante gemessen (46 und 685);
+die Sollwerte (Kante 47, Breite 638) weichen um diese Randlinie ab.
 
 ---
 
@@ -37,11 +41,11 @@ unten als "ok" eingetragen; alles andere ist offen.
 
 | Feld | Eintrag |
 |---|---|
-| Datum | |
+| Datum | 2026-12-07 |
 | Pruefer | (Entwickler) |
 | Mac, macOS-Version | (Entwickler-Mac; `sw_vers` am 07.12.2026: macOS 26.7.3, Build 25G342, gleiche Version wie beim Melder) |
-| Build (Version, Build-Nr., Commit) | |
-| Bildschirm, Skalierung | (Retina, Panel muss 638 px breit sein) |
+| Build (Version, Build-Nr., Commit) | Test-Build 4.1.1, Build-Nr. und Commit nicht festgehalten; Vergleich Store 4.1 (Build 11) |
+| Bildschirm, Skalierung | Retina 2x (Screenshot 144 dpi), Panel 640 px inkl. Randlinie |
 | Systemschrift / Textgroesse | |
 | Einstellung "Bildlaufleisten einblenden" | (Automatisch / Beim Scrollen / Immer) |
 
@@ -63,14 +67,14 @@ unten als "ok" eingetragen; alles andere ist offen.
 
 | Nr. | Element | Soll (Screenshot-Koordinaten) | Soll relativ zur Panelkante | Ist | Ergebnis |
 |---|---|---|---|---|---|
-| A1 | Panelbreite | 638 px | 638 px | | |
-| A2 | Waveform | 47 bis 685 px, kein dunkler Streifen rechts | 0 bis 638 px | bis an beide Raender | ok (Screenshot 07.12.2026, aktiv) |
-| A3 | Titel "AudioRouterNow" | beginnt bei 75 px | 28 px | | |
-| A4 | Device-Cards | 75 bis 657 px (je 28 px Rand) | 28 bis 610 px | 28/28 px | ok (Screenshot 07.12.2026, aktiv) |
-| A5 | Start/Stop-Knopf, Volume-Slider | 75 bis 657 px | 28 bis 610 px | | |
-| A6 | Footer: Launch-Checkbox | beginnt bei 75 px | 28 px | | |
-| A7 | Footer: Quit | endet bei 657 px | 610 px | | |
-| A8 | Rand links gleich Rand rechts (Cards) | Differenz 0 px (Messtoleranz 2 px, Vorschlag, nicht aus den Audits) | | 28/28 px | ok (Screenshot 07.12.2026, aktiv) |
+| A1 | Panelbreite | 638 px | 638 px | 46 bis 685 px (640 px inkl. 2 px Randlinie) | ok (07.12.2026) |
+| A2 | Waveform | 47 bis 685 px, kein dunkler Streifen rechts | 0 bis 638 px | 48 bis 683 px (4.1: endet bei 666) | ok (07.12.2026, aktiv) |
+| A3 | Titel "AudioRouterNow" | beginnt bei 75 px | 28 px | Icon-Glyphe ab 77 px, Schrift ab 122 px (4.1: 58 und 103) | ok (07.12.2026, Glyphe mit ca. 2 px Innenabstand) |
+| A4 | Device-Cards | 75 bis 657 px (je 28 px Rand) | 28 bis 610 px | 74 bis 657 px, 28/28 px (4.1: 9/47) | ok (07.12.2026, aktiv) |
+| A5 | Start/Stop-Knopf, Volume-Slider | 75 bis 657 px | 28 bis 610 px | Knopf-Rahmen 73 bis 658 px (27/27), Volume-Zeile 81 bis 655 px | ok (07.12.2026, aktiv) |
+| A6 | Footer: Launch-Checkbox | beginnt bei 75 px | 28 px | 74 px (4.1: 55) | ok (07.12.2026) |
+| A7 | Footer: Quit | endet bei 657 px | 610 px | 656 px (4.1: 676) | ok (07.12.2026) |
+| A8 | Rand links gleich Rand rechts (Cards) | Differenz 0 px (Messtoleranz 2 px, Vorschlag, nicht aus den Audits) | | 28/28 px | ok (07.12.2026, aktiv) |
 
 ---
 
@@ -79,7 +83,7 @@ unten als "ok" eingetragen; alles andere ist offen.
 | Nr. | Fall | Erwartung | Ergebnis | Notiz |
 |---|---|---|---|---|
 | B1 | Idle mit 2 bis 5 Geraeten | Masse wie A, Titel und Icon hell lesbar | | |
-| B2 | Aktiv (Routing laeuft), Accordion-Card aufgeklappt | Masse wie A, Volume-Slider symmetrisch | teilweise | Screenshot 07.12.2026: Cards 28/28 px, Waveform bis an beide Raender, Titel lesbar, Footer in einer Reihe; Volume-Slider nicht vermessen |
+| B2 | Aktiv (Routing laeuft), Accordion-Card aufgeklappt | Masse wie A, Volume-Slider symmetrisch | ok | Screenshot 07.12.2026: Masse wie A, Volume-Zeile symmetrisch (81 bis 655 px), Titel und Icon lesbar, Footer in einer Reihe |
 | B3 | 45+ Zeilen (z.B. BlackHole 64ch plus Interface) | Liste scrollt, Panelhoehe gedeckelt, Start/Stop oben erreichbar | | |
 | B4 | "Bildlaufleisten: Immer" (oder Maus angeschlossen) | klassischer Scroller sichtbar, Inhalt nicht verschoben, Cards nicht abgeschnitten | | |
 | B5 | Tip Jar auf und zu (Support-Pille) | Pille gleich breit, Footer springt nicht | | |
@@ -102,7 +106,7 @@ unten als "ok" eingetragen; alles andere ist offen.
 
 | Nr. | Pruefung | Erwartung | Ergebnis | Notiz |
 |---|---|---|---|---|
-| D1 | Zeile "Add device" (aktiv, mindestens ein Geraet) | Pfeil sichtbar, Text linksbuendig, gestrichelter Rahmen volle Breite | | |
+| D1 | Zeile "Add device" (aktiv, mindestens ein Geraet) | Pfeil sichtbar, Text linksbuendig, gestrichelter Rahmen volle Breite | nicht ok gegen Soll, keine Regression | Screenshot 07.12.2026: Pfeil sichtbar, Text mittig, kein Rahmen; in Store 4.1 identisch (nur 19 px versetzt). Ziel von Audit-Fix A (Stand wie 4.1) erreicht, das Soll beschreibt keine der beiden Versionen. Nebenbefund g in `10`, Abschnitt 9 |
 | D2 | Menue mit hinzugefuegten Paaren | hinzugefuegte Paare mit Haken und ausgegraut | | |
 | D3 | Alle Paare hinzugefuegt | nur Hinweis "All outputs are added." (deaktiviert) | | |
 
@@ -110,11 +114,15 @@ unten als "ok" eingetragen; alles andere ist offen.
 
 ## E. Hoerprobe CASE-004-B (Audio)
 
+07.12.2026, Entwickler-Mac, Paare Ch1-2 und Ch3-4 derselben Soundkarte, Systemlautstaerke 31 %
+(laut Screenshot). Aussage des Entwicklers woertlich: "mir ist bei der hörprobe nichts
+aufgefallen." Die Einzelschritte E1 bis E3 wurden nicht gemessen oder protokolliert.
+
 | Nr. | Pruefung | Erwartung | Ergebnis | Notiz |
 |---|---|---|---|---|
-| E1 | Zwei Paare auf derselben Soundkarte (z.B. 1&2 und 5&6), Soundkarte ist Systemausgabe, Systemlautstaerke ca. 30 % | beide Paare gleich laut, keine Abschwaechung des zweiten Paares | | |
-| E2 | Paar hinzufuegen und entfernen waehrend Wiedergabe | kein kurzer lauter Spike | | |
-| E3 | Lautstaerketasten | alle Paare werden gleichmaessig leiser und lauter | | |
+| E1 | Zwei Paare auf derselben Soundkarte (z.B. 1&2 und 5&6), Soundkarte ist Systemausgabe, Systemlautstaerke ca. 30 % | beide Paare gleich laut, keine Abschwaechung des zweiten Paares | laut Entwickler keine Auffaelligkeiten | nicht gemessen oder einzeln protokolliert; Paare Ch1-2 und Ch3-4 statt 1&2 und 5&6 |
+| E2 | Paar hinzufuegen und entfernen waehrend Wiedergabe | kein kurzer lauter Spike | nicht protokolliert | in der Gesamtaussage "nichts aufgefallen" nicht als Einzelschritt genannt |
+| E3 | Lautstaerketasten | alle Paare werden gleichmaessig leiser und lauter | nicht protokolliert | wie E2 |
 | E4 | Geraet ohne Hauptregler (nur Kanalregler), falls vorhanden | siehe W2 in `10-offene-punkte.md`, Ergebnis dort eintragen | | |
 
 ---
@@ -123,8 +131,8 @@ unten als "ok" eingetragen; alles andere ist offen.
 
 | Feld | Eintrag |
 |---|---|
-| Gesamturteil (alle Zeilen ok?) | |
-| Abweichungen (Nr., Beschreibung, Screenshot) | |
-| Vergleich Store-Version 4.1 (V1) durchgefuehrt? | |
+| Gesamturteil (alle Zeilen ok?) | nein, nicht alle geprueft: Teil 0, A, B2 ok; D1 Abweichung ohne Regression; B1, B3 bis B6, C, D2, D3 offen; E nur Gesamtaussage |
+| Abweichungen (Nr., Beschreibung, Screenshot) | D1 (siehe dort) |
+| Vergleich Store-Version 4.1 (V1) durchgefuehrt? | ja, 07.12.2026, Verschiebung in 4.1 reproduziert, in 4.1.1 behoben |
 | Freigabe Push (Nutzerentscheid) | |
 | Nach Release: Rueckmeldung des UI-Melders (Datum, Ergebnis) | |

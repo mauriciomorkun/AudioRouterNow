@@ -13,13 +13,13 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 
 | Punkt | Stand |
 |---|---|
-| CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | behoben und committet, Hoerprobe auf dem Entwickler-Mac offen |
-| Bug 1a (Waveform-Rand), Bug 2 (Titel), Icon | behoben und committet; Screenshot vom 07.12.2026 auf dem Entwickler-Mac (aktiver Zustand) zeigt Waveform bis an beide Raender und lesbaren Titel; uebrige Sichtpruefung offen |
-| Bug 1b (Inhalt nach links verschoben) | Ursache gemessen (Footer-Ueberbreite) und behoben in `7ea5075`; Screenshot vom 07.12.2026 zeigt Cards symmetrisch (28/28 px) und Footer in einer Reihe. Die Verschiebung wurde auf dem Entwickler-Mac nie am echten Panel reproduziert, der Screenshot belegt den Fix daher nicht (siehe Restrisiko in `10-offene-punkte.md`) |
+| CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | behoben und committet; Hoerprobe auf dem Entwickler-Mac am 07.12.2026: laut Entwickler keine Auffaelligkeiten ("mir ist bei der hörprobe nichts aufgefallen."), Einzelschritte nicht gemessen oder protokolliert (Screenshot: Paare Ch1-2 und Ch3-4, Systemlautstaerke 31 %) |
+| Bug 1a (Waveform-Rand), Bug 2 (Titel), Icon | behoben und committet; Vergleich vom 07.12.2026 auf dem Entwickler-Mac: 4.1.1 zeigt Waveform 48 bis 683 px (bis an beide Raender) und lesbaren Titel; uebrige Sichtpruefung offen |
+| Bug 1b (Inhalt nach links verschoben) | Ursache gemessen (Footer-Ueberbreite) und behoben in `7ea5075`. Auf dem Entwickler-Mac am 07.12.2026 reproduziert und behoben: Store-Version 4.1 zeigt Cards-Rand 9/47 px und einen dunklen Streifen rechts an Waveform und Trennlinien, Test-Build 4.1.1 zeigt 28/28 px (gleicher Mac, gleiches Geraet; Messung `evidence/geraet-2026-12-07-messung.txt`). Der Mac des UI-Melders bleibt ungeprueft |
 | Tests am Stand `b85c87d` | 81 swift-testing (13 Suites) plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen (07.12.2026, sauberer Export per `git archive`) |
 | Audits | Selbst-Audit plus je ein unabhaengiger Audit fuer L1 bis L3 und fuer die Audit-Fixes A bis D |
 | Historie | unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und unabhaengig geprueft; Melder-Kuerzel am 07.12.2026 durch Rollenbezeichnungen ersetzt (`12-melder-rollenbezeichnungen.md`) |
-| Push, Merge, Versionsbump | offen; Voraussetzung ist die Verifikation auf dem Entwickler-Mac (UI plus Hoerprobe), Push nur auf Anweisung des Nutzers |
+| Push, Merge, Versionsbump | offen; Verifikation auf dem Entwickler-Mac erfolgt (Vergleich V1, Teil A, Hoerprobe ohne Auffaelligkeiten), Reste der Checkliste siehe `11`; Push nur auf Anweisung des Nutzers |
 | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung von 4.1.1 im App Store moeglich (er ist kein Beta-Tester), daher keine Vorbedingung fuer Push oder Release |
 
 ---
@@ -41,7 +41,7 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 | [`10-offene-punkte.md`](10-offene-punkte.md) | Alle offenen Punkte geordnet: Geraetetest, W2, Push, Nits, Marketing-Grenzfaelle, Aufraeumliste, Altlasten |
 | [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) | Checkliste fuer den Test am Geraet mit Sollwerten und Ergebnisfeldern |
 | [`12-melder-rollenbezeichnungen.md`](12-melder-rollenbezeichnungen.md) | Ersetzung der Melder-Kuerzel durch Rollenbezeichnungen in der ungepushten Historie, Zuordnung alter zu neuen Hashes |
-| [`evidence/`](evidence/) | Pixelmessung (6 PNGs), Messwerte, Nachbildung des Footers, Render-Skript |
+| [`evidence/`](evidence/) | Pixelmessung (6 PNGs), Messwerte, Nachbildung des Footers, Render-Skript; Vergleich am Entwickler-Mac vom 07.12.2026 (zwei Screenshots ohne Metadaten, `geraet-2026-12-07-messung.txt`) |
 
 Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nicht versioniert).
 
@@ -68,7 +68,8 @@ Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nich
 | `72092c9` | docs(v4.1.1): Abschluss Bug 1b, Uebersicht, offene Punkte, Geraetetest-Checkliste |
 | `cfa00e9` | fix(ui): Kartenstatistik auf Englisch ("Latency", "Buffer") |
 | `3894389` | docs(v4.1.1): Verifikation am Entwickler-Mac, Restrisiko, Nebenbefunde |
-| (Folgecommit) | docs(v4.1.1): Hash-Verweise nach Ersetzung der Melder-Kuerzel nachgefuehrt (Hash per `git log`) |
+| `29768bd` | docs(v4.1.1): Hash-Verweise nach Ersetzung der Melder-Kuerzel nachgefuehrt |
+| (Folgecommit) | docs(v4.1.1): Vergleich Store 4.1 gegen 4.1.1 am Entwickler-Mac (Hash per `git log`) |
 
 `fix/case-004-multi-pair-offset` zeigt auf `a76cca8`.
 
@@ -76,11 +77,13 @@ Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nich
 
 ## Offene Punkte (Kurzfassung)
 
-1. Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B,
-   [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md). Dazu (offen) die Store-Version
-   4.1 auf dem Entwickler-Mac zum Vergleich oeffnen.
+1. Verifikation auf dem Entwickler-Mac erfolgt (07.12.2026): Vergleich Store 4.1 gegen 4.1.1
+   (Bug 1b dort reproduziert und behoben), Pixelmasse Teil A ok, Hoerprobe laut Entwickler ohne
+   Auffaelligkeiten (Einzelschritte nicht protokolliert). Nicht geprueft: Idle, 45+ Zeilen,
+   Bildlaufleisten "Immer", Tip Jar, groessere Schrift, Bedienungshilfen, Add-device-Menue,
+   siehe [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md).
 2. W2 (Geraete ohne Hauptregler): wartet auf den TestFlight-Befund des Audio-Melders.
-3. Push erst nach der Verifikation auf dem Entwickler-Mac und nur auf Anweisung, einzeln per Refspec.
+3. Push nur auf Anweisung, einzeln per Refspec.
 4. Marketing-Grenzfaelle in `docs/v4.1/README.md`: Nutzerentscheid.
 5. Release-Schritte: Merge in `release/4.1.1`, Build 12, Version 4.1.1, CHANGELOG datieren,
    RELEASE_NOTES, Archiv, Preflight, Upload, TestFlight, Einreichung, Benachrichtigungen.

@@ -1,6 +1,6 @@
 # v4.1.1: Offene Punkte
 
-Stand: 2026-12-07 (vorher 2026-12-06)
+Stand: 2026-12-07, Nachtrag Vergleich am Entwickler-Mac (vorher 2026-12-06)
 Quellen: `04`, `05`, `08`, `09` (Audits), Pruefprotokoll der Historien-Bereinigung (ausserhalb des
 Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
@@ -8,10 +8,10 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
 | Nr. | Punkt | Status | Wer |
 |---|---|---|---|
-| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | offen (Teilbeleg Screenshot 07.12.2026, siehe 1a) | Nutzer |
+| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | erfolgt 07.12.2026 (Vergleich V1, Teil A, Hoerprobe ohne Auffaelligkeiten); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
 | 1c | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung im App Store, keine Vorbedingung | Nutzer, danach UI-Melder |
 | 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | offen, wartet auf TestFlight | Audio-Melder, danach Entwicklung |
-| 3 | Push des Branches | offen, erst nach Punkt 1 und nur auf Anweisung | Nutzer |
+| 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
 | 6 | CHANGELOG und RELEASE_NOTES | Entwurf CHANGELOG liegt vor, RELEASE_NOTES bei Release | Release |
@@ -33,26 +33,46 @@ Pruefort vor Release: der Entwickler-Mac (macOS 26.7.3 laut `sw_vers` am 07.12.2
 Version wie beim Melder; Panel 638 px: Waveform 47 bis 685 px, Cards 75 bis 657 px), Zustaende,
 Bedienungshilfen, Add-device-Menue, Hoerprobe CASE-004-B.
 
-### 1a. Was bereits belegt ist
+### 1a. Was belegt ist (07.12.2026)
 
-Nur ein Screenshot vom 07.12.2026 auf dem Entwickler-Mac, aktiver Zustand (zwei Paare derselben
-Soundkarte, Accordion-Cards aufgeklappt): Cards 28/28 px symmetrisch, Waveform bis an beide Raender,
-Titel lesbar, Footer in einer Reihe. Build und Commit des Screenshots sind nicht festgehalten,
-der Screenshot liegt nicht im Repo. Alles andere in der Checkliste ist offen.
+Vergleich auf dem Entwickler-Mac, gleicher Mac und gleiches Geraet, aktiver Zustand (zwei Paare
+derselben Soundkarte, Ch1-2 und Ch3-4, Systemlautstaerke 31 %, Cards aufgeklappt). Bilder ohne
+Metadaten und Messung: `evidence/geraet-2026-12-07-store-4.1.png`,
+`evidence/geraet-2026-12-07-test-4.1.1.png`, `evidence/geraet-2026-12-07-messung.txt`.
+
+| Element (Bildpixel, Panelrand aussen 46 und 685) | Store 4.1 | Test 4.1.1 |
+|---|---|---|
+| Device-Cards | 55 bis 638 px, Rand 9/47 px | 74 bis 657 px, Rand 28/28 px |
+| Start/Stop-Knopf, Volume-Zeile, Titel | 19 px nach links versetzt | symmetrisch |
+| Waveform und Trennlinien | enden bei 666 px, dunkler Streifen bis 683 | 48 bis 683 px |
+| Footer (Checkbox bis Quit) | 55 bis 676 px, ca. 311 pt | 74 bis 656 px, ca. 291,5 pt |
+
+Das passt zur gemessenen Ursache (Footer meldet ueber 292 pt, Root-Container ca. 339 pt,
+zentriert in 320 pt, Versatz 9,5 pt = 19 px). Weitere sichtbare Unterschiede sind durch Code
+erklaert (Waveform als geschlossene Flaeche durch `lineWidth: step + 1.0`, englische
+Kartenstatistik, engere Footer-Abstaende) oder Momentzustand (Puls des Statuspunkts, CBs-Zaehler,
+Pegel). Launch at Login ist in 4.1 aus und im Test-Build an: Zustand, nicht Code
+(`EngineController` ist im Diff nicht geaendert).
+
+Hoerprobe CASE-004-B: laut Entwickler keine Auffaelligkeiten (woertlich: "mir ist bei der
+hörprobe nichts aufgefallen."). Gleichlautheit der Paare, Folgen der Systemlautstaerke, Spike beim
+Hinzufuegen und Entfernen und Lautstaerketasten wurden nicht einzeln gemessen oder protokolliert.
+
+Nicht geprueft: Idle, 45+ Zeilen, Bildlaufleisten "Immer", Tip Jar, groessere Schrift,
+Hover-Bubbles, VoiceOver, Tab-Fokus, Inhalt des Add-device-Menues (Checkliste B1, B3 bis B6, C, D2,
+D3). Build-Nummer und Commit des Test-Builds sind nicht festgehalten.
 
 ### 1b. Restrisiko (ehrlich benannt)
 
-Die Verschiebung (Bug 1b) wurde auf dem Entwickler-Mac nie am echten Panel reproduziert. Belegt
-ist sie nur durch die Screenshots des Melders und durch die Nachbildung im Test
-(`01-bug1b-fix-log.md`, `03-implementation-log.md`). Ein korrektes Bild auf dem Entwickler-Mac
-zeigt deshalb nur, dass der Fix dort nichts kaputt macht, nicht, dass er den Fehler beim Melder
-behebt. Ursachen fuer den Unterschied koennen Einstellungen (Bildlaufleisten, Textgroesse,
-Skalierung, Maus) oder die Geraeteliste sein.
+Ueberholt (07.12.2026): Die fruehere Aussage, die Verschiebung sei auf dem Entwickler-Mac nie am
+echten Panel reproduziert worden, gilt nicht mehr. Die Store-Version 4.1 zeigt sie dort (Cards-Rand
+9/47 px), der Test-Build 4.1.1 auf demselben Mac mit demselben Geraet nicht (28/28 px). Bug 1b ist
+damit auf dem Entwickler-Mac reproduziert und behoben.
 
-Offener Schritt, nicht erledigt: **Store-Version 4.1 auf dem Entwickler-Mac zum Vergleich oeffnen**
-(gleiche Geraete, gleiche Einstellungen, Screenshot). Zeigt 4.1 dort die Verschiebung, ist der
-Fehler reproduziert und der Vergleich mit 4.1.1 aussagekraeftig. Zeigt 4.1 sie nicht, bleibt das
-Restrisiko bis zur Rueckmeldung des Melders bestehen; das ist vor dem Release festzuhalten.
+Verbleibendes Restrisiko: Der Mac des UI-Melders ist weiter ungeprueft. Seine Geraeteliste und
+Einstellungen (Bildlaufleisten, Textgroesse, Skalierung, Maus) koennen abweichen; dafuer sprechen
+die Varianten der Nachbildung (`evidence/measurements.txt`), am echten Panel ist nur der aktive
+Zustand mit Standardschrift belegt. Bestaetigung beim Melder siehe 1c.
 
 ### 1c. Bestaetigung durch den Melder (nach Release)
 
@@ -128,9 +148,9 @@ Checkliste fuer den Tester:
 ## 3. Push-Entscheidung
 
 - Der Branch `fix/tahoe-ui-v4.1.1` ist lokal, `origin/main` steht auf `82999c3`.
-- Push erst nach der Verifikation auf dem Entwickler-Mac (Abschnitt 1, UI und Hoerprobe) und nur
-  auf Anweisung des Nutzers. Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht
-  moeglich und daher keine Bedingung (Restrisiko siehe 1b).
+- Die Verifikation auf dem Entwickler-Mac (Abschnitt 1) ist erfolgt. Push nur auf Anweisung des
+  Nutzers. Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht moeglich und daher keine
+  Bedingung (Restrisiko siehe 1b).
 - Nur einzeln per Refspec, vorher als Probelauf:
   `git push --dry-run origin refs/heads/fix/tahoe-ui-v4.1.1:refs/heads/fix/tahoe-ui-v4.1.1`
 - Nie `--all`, `--mirror`, `--tags`, `--force`, `--follow-tags`. Die lokalen Tags v3.4.0 und
@@ -174,7 +194,8 @@ bereits entfernt (Audit-Fix B, `07-audit-fixes-log.md`).
 
 - `CHANGELOG.md`: Abschnitt `[4.1.1], unreleased` als Entwurf angelegt (07.12.2026), Konvention
   wie beim vorbereiteten Eintrag 3.4.5. Bei Release datieren und gegen das Ergebnis des
-  Geraetetests pruefen (Aussagen zu Bug 1a, 1b und CASE-004-B sind noch nicht am Geraet belegt).
+  Geraetetests pruefen (Bug 1a und 1b am Entwickler-Mac im aktiven Zustand belegt, CASE-004-B nur
+  als Aussage "keine Auffaelligkeiten" ohne Einzelmessung, siehe 1a).
 - `RELEASE_NOTES.md`: kein Entwurf; nach bisheriger Praxis entsteht der Abschnitt mit dem Release.
   Gehoert zur Release-Vorbereitung.
 - Kein Versionsbump bisher (Build 11 auf 12 und Version 4.1.1 erst in `release/4.1.1`).
@@ -228,3 +249,8 @@ bestehen auch auf `origin/main`, 4.1.1 hat sie nicht eingefuehrt.
 | e) Debugzaehler | `MenuBarView.swift:207-211` | "CBs" fuer Nutzer sichtbar |
 | f) Kontrast | `MenuBarView.swift:210`, `DeviceCardView.swift:237`, `:269`, `:433` | `.tertiary` bei 9 bis 10 pt, geschaetzt ca. 2,4 bis 2,5:1 (nicht nachgemessen), WCAG AA 4,5:1 |
 | Randnotiz | `RoutingControls.swift:393` | Exclusive-Symbol `speaker.slash.circle.fill` liest sich wie "stumm" |
+| g) Add-device-Zeile | `DeviceCardView.swift:388-402` | Vergleich 07.12.2026: in 4.1 und 4.1.1 mittig, ohne gestrichelten Rahmen; das eigene Label (Spacer, Rahmen) wird mit `.menuStyle(.borderlessButton)` auf Tahoe offenbar nicht gezeichnet (Annahme). Identisch mit 4.1, keine Regression; Checklisten-Soll D1 trifft auf keine Version zu |
+
+Hinweis zum Test-Build (07.12.2026): Launch at Login war im Test-Build eingeschaltet. Vor dem
+Release in Systemeinstellungen, Anmeldeobjekte, pruefen, dass kein Test-Build als Anmeldeobjekt
+eingetragen bleibt (ungeprueft, ob das der Fall ist).

@@ -1,0 +1,55 @@
+Vergleich Store-Version 4.1 gegen Test-Build 4.1.1, Entwickler-Mac, 07.12.2026
+=============================================================================
+
+Bilder: geraet-2026-12-07-store-4.1.png, geraet-2026-12-07-test-4.1.1.png
+(732 x 1426 px, Retina 2x, gleicher Mac, gleiches Geraet, macOS 26.7.3 Build 25G342
+laut sw_vers; Metadaten entfernt, Pixel unveraendert). Aktiver Zustand, zwei Paare
+derselben Soundkarte (Ch1-2 und Ch3-4), Systemlautstaerke 31 %, Cards aufgeklappt.
+
+Methode: Luminanz-Kanten je Bildzeile (Python/PIL), Kante = Sprung >= 12.
+Koordinaten = Bildpixel. Panelrand (2 px Linie) liegt in beiden Bildern bei
+46-47 und 684-685 px, Innenflaeche 48 bis 683 px (636 px). "Rand" unten =
+Abstand zur aeusseren Panelkante (links 46, rechts 685).
+
+Element                         4.1 (Store)           4.1.1 (Test)          Delta
+------------------------------  --------------------  --------------------  -----
+Panel aussen                    46 bis 685            46 bis 685            0
+Device-Cards (Randlinie)        55 bis 638            74 bis 657            +19
+  Rand links / rechts           9 / 47 px             28 / 28 px
+  Cardbreite                    584 px                584 px                0
+Start/Stop-Knopf (Rahmen)       54 bis 639            73 bis 658            +19
+Volume-Zeile (Icon bis %)       62 bis 636            81 bis 655            +19
+Titel: Icon-Glyphe ab           58                    77                    +19
+Titel: Schrift ab               103                   122                   +19
+Status-Zeile (hell) bis         311 ("CBs" bis 638)   330 ("CBs" bis 657)   +19
+Waveform-Flaeche                48 bis 666, dunkler   48 bis 683, bis an
+                                Streifen 667 bis 683  beide Raender
+Trennlinien (y 468, 1270)       48 bis 666            48 bis 683
+Footer gesamt                   55 bis 676 (622 px,   74 bis 656 (583 px,
+                                ca. 311 pt)           ca. 291,5 pt)
+  Launch-Checkbox ab            55                    74                    +19
+  Quit endet bei                676 (Rand 9 px)       656 (Rand 29 px)      -20
+  Abstand Lock zu Exclusive     26 px                 18 px                 -8
+"Add device" (Text, Pfeil)      252 bis 434           271 bis 453           +19
+
+Deutung 4.1: Der Footer meldet ca. 311 pt statt hoechstens 292 pt. Root-VStack
+damit ca. 339 pt breit, `.frame(width: 320)` zentriert ihn, alles beginnt
+9,5 pt (19 px) weiter links. Header und Trennlinien (320 pt) enden deshalb
+bei 666 statt 683 px. Das deckt sich mit der Ursache in 02-plan-footer-layout.md.
+
+Sonstige Unterschiede und Einordnung:
+- Waveform 4.1 schmale Balken (3 px breit mit Luecken), 4.1.1 geschlossene
+  Flaeche: Code-Aenderung (lineWidth 1.5 auf step + 1.0 = 3 pt bei 2 pt
+  Schritt, WaveHeaderView.swift, Bug 1a).
+- Kartenstatistik "Latenz"/"Puffer" gegen "Latency"/"Buffer": Code (cfa00e9).
+- Footer-Abstaende enger: Code (FooterRowStyle.regular spacing 6 statt 10).
+- Statuspunkt 4.1 16 px hell, 4.1.1 ca. 20 px gedimmt: Momentaufnahme der
+  Puls-Animation (PulsingDot 8 pt, Skalierung bis 1,35, Deckkraft bis 0,55),
+  Code unveraendert. Card-Punkte in beiden Bildern 16 px.
+- Launch at Login 4.1 aus, 4.1.1 an: Zustand, nicht Code (EngineController
+  nicht im Diff origin/main..HEAD; Status kommt von SMAppService je App).
+- CBs 883 gegen 9.424, Pegel -19/-20 dB: Laufzeit und Moment.
+- "Add device": in beiden Bildern mittig, ohne gestrichelten Rahmen,
+  zeilengleich identisch (nur +19 px versetzt). Stand wie 4.1, keine
+  Regression; die Checklisten-Erwartung D1 (linksbuendig, Rahmen) trifft
+  aber auf keine der beiden Versionen zu.

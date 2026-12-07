@@ -10,13 +10,13 @@ Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 
 | Punkt | Stand |
 |---|---|
-| Fix CASE-004-B (Audio) | umgesetzt, committet, Hoerprobe am Geraet offen |
-| Fix Tahoe-UI (UI-Melder), Bug 1a, 2, Icon | umgesetzt, committet, Sichtpruefung am Geraet offen |
-| Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet, am Geraet NICHT bestaetigt |
+| Fix CASE-004-B (Audio) | umgesetzt, committet; Hoerprobe am Entwickler-Mac (07.12.2026): laut Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert |
+| Fix Tahoe-UI (UI-Melder), Bug 1a, 2, Icon | umgesetzt, committet; am Entwickler-Mac sichtbar behoben (Waveform bis an beide Raender, Titel lesbar), weitere Zustaende offen |
+| Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet; am 07.12.2026 auf dem Entwickler-Mac reproduziert (Store 4.1: Cards-Rand 9/47 px) und behoben (4.1.1: 28/28 px); Mac des UI-Melders ungeprueft |
 | Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), lokal, nicht gepusht |
 | Tests am Commit-Stand | 81 swift-testing plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen |
 | Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
-| Push | erst nach der Verifikation auf dem Entwickler-Mac (UI plus Hoerprobe CASE-004-B), nur auf Anweisung des Nutzers; der UI-Melder kann erst nach Veroeffentlichung pruefen |
+| Push | nur auf Anweisung des Nutzers (Verifikation auf dem Entwickler-Mac erfolgt); der UI-Melder kann erst nach Veroeffentlichung pruefen |
 | Offene Punkte | [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
 
 v4.1.1 ist ein reines Bugfix-Update ohne neue Features.
@@ -99,19 +99,24 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 - Audit-Fixes A bis D: Plan `06`, Protokoll `07`, Selbst-Pruefung `08`, unabhaengiger Audit `09`
 - Historie der unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und
   unabhaengig geprueft (06./07.12.2026, Pruefprotokoll ausserhalb des Repos)
-- Am Geraet: nur ein Screenshot vom 07.12.2026 auf dem Entwickler-Mac (aktiver Zustand: Cards
-  28/28 px, Waveform bis an beide Raender, Titel lesbar, Footer in einer Reihe). Sonst nichts
-  bestaetigt; Restrisiko in `10-offene-punkte.md`, Abschnitt 1b
+- Am Geraet (07.12.2026, Entwickler-Mac, macOS 26.7.3): Vergleich Store-Version 4.1 gegen
+  Test-Build 4.1.1, gleicher Mac, gleiches Geraet, aktiver Zustand. 4.1 zeigt die Verschiebung
+  (Cards 55 bis 638 px, Rand 9/47 px, Waveform und Trennlinien enden bei 666 px, Footer ca.
+  311 pt breit), 4.1.1 nicht (Cards 74 bis 657 px, Rand 28/28 px, Waveform bis 683 px, Footer
+  ca. 291,5 pt). Messung und Bilder: `evidence/geraet-2026-12-07-*`. Hoerprobe CASE-004-B laut
+  Entwickler ohne Auffaelligkeiten. Restrisiko in `10-offene-punkte.md`, Abschnitt 1b
 
 ---
 
 ## Ausstehend vor Release
 
-- [ ] Verifikation UI auf dem Entwickler-Mac (macOS 26.7.3), Checkliste `11-geraetetest-checkliste.md`.
+- [x] Verifikation UI auf dem Entwickler-Mac (macOS 26.7.3), aktiver Zustand, Teil A der Checkliste
+      (07.12.2026). Weitere Zustaende (B, C, D) nicht geprueft, siehe `11-geraetetest-checkliste.md`.
       Der UI-Melder ist kein Beta-Tester und kann erst nach Veroeffentlichung pruefen.
-- [ ] Store-Version 4.1 auf dem Entwickler-Mac zum Vergleich oeffnen (Checkliste, Teil 0)
-- [ ] Hoerprobe CASE-004-B auf dem Entwickler-Mac: zwei Paare auf derselben Soundkarte, Systemlautstaerke ca. 30 %
-- [ ] Push des Branches (erst nach der Verifikation auf dem Entwickler-Mac, nur auf Anweisung, einzeln per Refspec)
+- [x] Store-Version 4.1 auf dem Entwickler-Mac zum Vergleich geoeffnet (Teil 0, V1, 07.12.2026)
+- [x] Hoerprobe CASE-004-B auf dem Entwickler-Mac (Ch1-2 und Ch3-4, Systemlautstaerke 31 %): laut
+      Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert
+- [ ] Push des Branches (nur auf Anweisung, einzeln per Refspec)
 - [ ] Merge beider Branches in `release/4.1.1`
 - [ ] Build-Nummer 11 auf 12, Version 4.1.1
 - [ ] CHANGELOG datieren (Entwurf liegt vor), RELEASE_NOTES-Abschnitt 4.1.1 anlegen

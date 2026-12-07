@@ -265,6 +265,11 @@ Grenzen: Die Testumgebung rendert mit dem Tahoe dieser Maschine (Darwin 25.6), n
 mit 26.7.3 des UI-Melders. Die Nachbildung der Slots kann von der App abweichen, wenn
 `FooterRow` spaeter geaendert wird (Hinweis im Testkopf).
 
+Nachtrag 07.12.2026 (Korrektur): Die Annahme einer anderen macOS-Version stimmt nicht. Darwin 25.6
+ist die Kernel-Version; `sw_vers` auf dem Entwickler-Mac meldet macOS 26.7.3 (Build 25G342), also
+dieselbe Version wie beim UI-Melder. Am echten Panel wurde Bug 1b dort am 07.12.2026 mit der
+Store-Version 4.1 reproduziert und mit 4.1.1 behoben (`10-offene-punkte.md`, Abschnitt 1a).
+
 ---
 
 ## (e) Risiken und Rollback
@@ -307,7 +312,8 @@ Faelle:
 ## (g) Nicht verifizierbar durch mich
 
 - Darstellung auf macOS 26.7.3 (UI-Melder) und am Geraet des Nutzers; ich messe auf
-  Darwin 25.6 in Tests ohne laufende App.
+  Darwin 25.6 in Tests ohne laufende App. (Nachtrag 07.12.2026: Darwin 25.6 ist macOS 26.7.3,
+  dieselbe Version wie beim UI-Melder; siehe Nachtrag in Abschnitt (d).)
 - Das echte `MenuBarExtra(.window)`-Panel (Fensterhoehe, Vibrancy, Schatten): die App
   wird nicht gestartet (Autostart des Routings wuerde das Audio des Nutzers aendern).
 - Echte Metrik der App-Slots (Nachbildung im Test kann um wenige pt abweichen).
