@@ -1,0 +1,8 @@
+footer fittingSize: (316.0, 22.0)
+toggle fittingSize: (105.0, 16.0)
+old ideal: (316.0, 22.0) at292: (316.0, 22.0) at240: (316.0, 22.0) at200: (316.0, 22.0)
+L1 ideal: (288.0, 22.0) at292: (292.0, 22.0) at240: (240.0, 22.0) at200: (204.0, 22.0)
+spacing10-L1 ideal: (312.0, 22.0) at292: (292.0, 22.0) at240: (240.0, 22.0) at200: (228.0, 22.0)
+panel fittingSize: (320.0, 60.0)
+footer(+padding) frame in window: (-12.0, -60.0, 344.0, 50.0)
+wave frame in window: (-12.0, -70.0, 320.0, 10.0)

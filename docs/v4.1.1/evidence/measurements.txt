@@ -1,0 +1,18 @@
+before-font11: Panel 320.0 x 136.0 pt, Bild 640 x 272 px
+  Header (gruen, 320 pt fest): 0 bis 615 px (Rand links 0, rechts 24)
+  Card (blau, 14 pt Innenabstand): 4 bis 587 px (Rand links 4, rechts 52)
+after-font11: Panel 320.0 x 136.0 pt, Bild 640 x 272 px
+  Header (gruen, 320 pt fest): 0 bis 639 px (Rand links 0, rechts 0)
+  Card (blau, 14 pt Innenabstand): 28 bis 611 px (Rand links 28, rechts 28)
+before-font15: Panel 320.0 x 136.0 pt, Bild 640 x 272 px
+  Header (gruen, 320 pt fest): 0 bis 549 px (Rand links 0, rechts 90)
+  Card (blau, 14 pt Innenabstand): 0 bis 521 px (Rand links 0, rechts 118)
+after-font15: Panel 320.0 x 163.0 pt, Bild 640 x 326 px
+  Header (gruen, 320 pt fest): 0 bis 639 px (Rand links 0, rechts 0)
+  Card (blau, 14 pt Innenabstand): 28 bis 611 px (Rand links 28, rechts 28)
+before-font18: Panel 320.0 x 139.0 pt, Bild 640 x 280 px
+  Header (gruen, 320 pt fest): 0 bis 500 px (Rand links 0, rechts 139)
+  Card (blau, 14 pt Innenabstand): 0 bis 472 px (Rand links 0, rechts 167)
+after-font18: Panel 320.0 x 167.0 pt, Bild 640 x 336 px
+  Header (gruen, 320 pt fest): 0 bis 639 px (Rand links 0, rechts 0)
+  Card (blau, 14 pt Innenabstand): 28 bis 611 px (Rand links 28, rechts 28)

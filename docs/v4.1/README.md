@@ -210,6 +210,51 @@ Buffer-Kampagne: 11 Posts eingereiht (P01-P10 geplant, P11 als Draft), P01 um 15
 
 Tor D abgeschlossen: FF-Merge nach `main`, Tag `v4.1`, Push, GitHub Release erstellt.
 
+### Landing Page E1-E8 Redesign (26.11.2026)
+
+Vollstaendige Umsetzung aller beschlossenen Redesign-Massnahmen (Entscheidungen vom 18.11.2026).
+Commit `ba62895`: alle sieben Punkte in einem einzigen vollstaendigen Rewrite von `landing-page/index.html`.
+
+Umgesetzt:
+- **E1:** Hero-Subtag neu "One source · every output · volume keys still work"
+- **E3/E8:** Erklaervideo als Click-to-Play (preload="none"), IntersectionObserver gesteuert
+- **E4:** Krypto-Adressen hinter eingeklapptem `<details>` (sichtbar: "or donate crypto")
+- **E5:** Zweite App-Store-CTA direkt nach den Feature-Karten, Umami-Ereignis "cta-secondary"
+- **E7:** Poster auf dem Video (thumbnail_fanout.jpg)
+- **FAQ:** 5 Fragen als `<details>` mit JSON-LD FAQPage Schema
+- **Tracking:** cta-hero, cta-secondary, github-link, scroll-25/50/75%, legacy-gate-open, video-play, faq-open-N
+- **Meta-Beschreibung:** "Volume keys still work. Setup stays after reboot." (155 Zeichen)
+- **Accessibility:** aria-hidden="true" auf allen 8 Feature-Icons
+
+Protokoll: `docs/homepage-redesign/00-verlauf.md` Eintraege 18 bis 21.
+
+### Erklaervideo auf Full HD 1080p (26.11.2026)
+
+Commits `73747c0` und `ed8e337`.
+Quelle: `docs/marketing/video-v2/output/ARN_final_sarah_16x9.mp4` (55.9 MB, 1920x1080, mit Audio).
+ffmpeg: H.264 CRF 24, preset slow, profile high L4.1, AAC 160k, faststart.
+Ergebnis: `ARN_landingpage_hd1080.mp4` (11.3 MB, 43 s, 1920x1080), auf Server deployt.
+Altes 720p-Video (`ARN_landingpage_final.mp4`, 4.8 MB) auf Server und lokal erhalten.
+
+### Demo-Video temporaer ersetzt (26.11.2026)
+
+Commit `82999c3`.
+Das alte `demo.mp4` (Autoplay-Loop, blauer Hintergrund) zeigt die 4.0.1-Oberflaeche.
+Bis zur Neuaufnahme des demo.mp4 (C3 mit V2): Demo-Section zeigt `ARN_landingpage_hd1080.mp4`
+als Click-to-Play. Die long-demo-section (zweites Video weiter unten) wurde entfernt.
+Todo: Neues demo.mp4 aufnehmen (Screencast C3 mit V2, Autoplay-Loop ohne Ton),
+dann demo-section zurueck auf Autoplay und long-demo-section wiederherstellen.
+Altes demo.mp4 ist auf dem Server erhalten (nicht im Git, nicht geloescht).
+
+### Push-Status der Landing-Page-Commits
+
+Vier Commits auf `main` lokal, noch nicht gepusht:
+- `ba62895` feat(landing): E1-E8 redesign deployed
+- `73747c0` feat(landing): upgrade demo video to Full HD 1080p
+- `ed8e337` docs(landing): update stale comment to reference HD 1080p video file
+- `82999c3` fix(landing): replace autoplay loop with HD explainer video (temporary)
+Push auf ausdrueckliche Anweisung des Nutzers.
+
 ## Hinweis zur Quellenlage
 
 Jedes Dokument in diesem Ordner trennt strikt zwischen:
