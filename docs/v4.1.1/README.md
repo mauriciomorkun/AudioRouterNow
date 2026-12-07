@@ -2,7 +2,7 @@
 
 Stand: 2026-12-07
 Branch: `fix/tahoe-ui-v4.1.1` (lokal, nicht gepusht; enthaelt `fix/case-004-multi-pair-offset`), darauf
-`release/4.1.1` mit Version 4.1.1 (12) und Archiv (lokal, nicht gepusht, kein Tag)
+`release/4.1.1` mit Version 4.1.1 (13) und Archiv (lokal, nicht gepusht, kein Tag)
 Basis: `origin/main` = `82999c3` (v4.1, Build 11, released 2026-11-26)
 
 v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
@@ -14,13 +14,14 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 
 | Punkt | Stand |
 |---|---|
-| CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | behoben und committet; Hoerprobe auf dem Entwickler-Mac am 07.12.2026: laut Entwickler keine Auffaelligkeiten ("mir ist bei der hörprobe nichts aufgefallen."), Einzelschritte nicht gemessen oder protokolliert (Screenshot: Paare Ch1-2 und Ch3-4, Systemlautstaerke 31 %) |
+| CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | behoben und committet; die Hoerprobe hat den Zweig wahrscheinlich nicht beruehrt (Komplete Audio 6 ohne Hardware-Regler bzw. Soundkarte nicht Systemausgabe, `15`, Abschnitt 4); neue Hoerprobe `11`, E5 bis E11. Hoerprobe auf dem Entwickler-Mac am 07.12.2026: laut Entwickler keine Auffaelligkeiten ("mir ist bei der hörprobe nichts aufgefallen."), Einzelschritte nicht gemessen oder protokolliert (Screenshot: Paare Ch1-2 und Ch3-4, Systemlautstaerke 31 %) |
 | Bug 1a (Waveform-Rand), Bug 2 (Titel), Icon | behoben und committet; Vergleich vom 07.12.2026 auf dem Entwickler-Mac: 4.1.1 zeigt Waveform 48 bis 683 px (bis an beide Raender) und lesbaren Titel; uebrige Sichtpruefung offen |
 | Bug 1b (Inhalt nach links verschoben) | Ursache gemessen (Footer-Ueberbreite) und behoben in `7ea5075`. Auf dem Entwickler-Mac am 07.12.2026 reproduziert und behoben: Store-Version 4.1 zeigt Cards-Rand 9/47 px und einen dunklen Streifen rechts an Waveform und Trennlinien, Test-Build 4.1.1 zeigt 28/28 px (gleicher Mac, gleiches Geraet; Messung `evidence/geraet-2026-12-07-messung.txt`). Der Mac des UI-Melders bleibt ungeprueft |
 | Tests am Stand `b85c87d` | 81 swift-testing (13 Suites) plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen (07.12.2026, sauberer Export per `git archive`) |
 | Audits | Selbst-Audit plus je ein unabhaengiger Audit fuer L1 bis L3 und fuer die Audit-Fixes A bis D |
 | Historie | unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und unabhaengig geprueft; Melder-Kuerzel am 07.12.2026 durch Rollenbezeichnungen ersetzt (`12-melder-rollenbezeichnungen.md`) |
-| Versionsbump, Archiv | erledigt 07.12.2026 auf `release/4.1.1`: 4.1.1 (12), Tests 81 plus 133 gruen, signiertes Archiv "AudioRouterNow4 07-12-2026, 10.53" im Organizer, Preflight ohne Abbruch (`14-release-vorbereitung.md`) |
+| W2 (Geraete nur mit Kanalreglern) | im Code abgesichert in Build 13 (`4b8d7e2`), Plan `15-plan-w2-kanalregler.md`, durch Unit-Tests belegt, am Geraet nicht geprueft |
+| Versionsbump, Archiv | erledigt 07.12.2026 auf `release/4.1.1`: 4.1.1 (13), Tests 81 plus 155 gruen, signiertes Archiv "AudioRouterNow4 07-12-2026, 11.44" im Organizer, Preflight ohne Abbruch (`14-release-vorbereitung.md`); das Archiv mit Build 12 (10.53) ist ueberholt |
 | Upload, Einreichung, Push, Merge, Tag | offen, nur auf Anweisung des Nutzers; Reste der Checkliste siehe `11` |
 | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung von 4.1.1 im App Store moeglich (er ist kein Beta-Tester), daher keine Vorbedingung fuer Push oder Release |
 
@@ -87,10 +88,10 @@ Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nich
    Auffaelligkeiten (Einzelschritte nicht protokolliert). Nicht geprueft: Idle, 45+ Zeilen,
    Bildlaufleisten "Immer", Tip Jar, groessere Schrift, Bedienungshilfen, Add-device-Menue,
    siehe [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md).
-2. W2 (Geraete ohne Hauptregler): wartet auf den TestFlight-Befund des Audio-Melders.
+2. W2 (Geraete ohne Hauptregler): in Build 13 abgesichert, Plan `15-plan-w2-kanalregler.md`; der TestFlight-Befund des Audio-Melders zeigt, welcher Zweig auf seinem Geraet greift.
 3. Push nur auf Anweisung, einzeln per Refspec.
 4. Marketing-Grenzfaelle in `docs/v4.1/README.md`: Nutzerentscheid.
-5. Release-Schritte: `release/4.1.1`, Build 12, Version 4.1.1, CHANGELOG- und RELEASE_NOTES-Abschnitt,
+5. Release-Schritte: `release/4.1.1`, Build 13, Version 4.1.1, CHANGELOG- und RELEASE_NOTES-Abschnitt,
    Archiv und Preflight erledigt (07.12.2026). Offen: Upload, TestFlight, Einreichung, CHANGELOG
    datieren, Tag, Merge, Push, Benachrichtigungen (Schritte in `14-release-vorbereitung.md`).
 6. Nach Veroeffentlichung: UI-Melder benachrichtigen und nachfragen, ob die Darstellung auf

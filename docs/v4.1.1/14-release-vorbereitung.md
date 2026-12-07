@@ -1,6 +1,6 @@
 # v4.1.1: Release-Vorbereitung bis zum Archiv
 
-Stand: 2026-12-07
+Stand: 2026-12-07, Nachtrag Build 13 in Abschnitt 9 (die Abschnitte 1 bis 8 beschreiben Build 12)
 Branch: `release/4.1.1` (lokal, nicht gepusht, kein Tag), abgezweigt vom bereinigten Stand von
 `fix/tahoe-ui-v4.1.1` (`614424e`). Nicht erfolgt und nur auf Anweisung des Entwicklers: Upload,
 Eintragen der Texte, Einreichung, Tag, Merge nach `main`, Push.
@@ -111,6 +111,49 @@ Ergebnis: keine Abbruchgruende, 2 Warnungen.
 
 - Checkliste `11-geraetetest-checkliste.md`: B1, B3 bis B6, C1 bis C4, D2, D3 nicht geprueft;
   E nur als Gesamtaussage.
-- W2 (Geraete ohne Hauptregler) nicht behoben, wartet auf TestFlight-Befund des Audio-Melders.
+- W2 (Geraete ohne Hauptregler): in Build 13 abgesichert, siehe Abschnitt 9.
 - Mac des UI-Melders ungeprueft; Rueckmeldung erst nach Veroeffentlichung moeglich.
 - Das Archiv selbst wurde nicht gestartet (kein Lauf des Archiv-Binarys am Geraet).
+
+## 9. Nachtrag: Build 13 mit W2-Absicherung (07.12.2026)
+
+Build 12 wurde nie hochgeladen. Nach dem W2-Fix (`4b8d7e2`, Plan `15-plan-w2-kanalregler.md`)
+ist das Archiv mit Build 12 (10.53 Uhr) ueberholt und darf nicht verteilt werden. Massgeblich ist
+das Archiv mit Build 13.
+
+| Schritt | Ergebnis |
+|---|---|
+| Build-Nummer | `CURRENT_PROJECT_VERSION = 13`, Version bleibt 4.1.1 (`a8dff91`) |
+| Xcode-Projekt | `xcodegen generate` fuer die neue Testdatei, Diff nur 4 Zeilen (Dateiverweis) |
+| `swift test` (Xcode-Toolchain, Scratch-Pfad ausserhalb des Repos) | 81 swift-testing in 13 Suites gruen, 155 XCTest gruen (133 plus 22 neue) |
+| `xcodebuild test`, Debug, ohne Signierung | TEST SUCCEEDED, 236 Tests (81 plus 155) |
+| Mutationsprobe | alte Regel (Faktor 1.0 fuer alle Paare bei Kanalreglern) eingebaut: `VolumeControlChannelsTests` faellt um; danach zurueckgesetzt |
+| Archiv | gebaut am 07.12.2026, 11.44 Uhr, aus HEAD `29130cb` bei sauberem Arbeitsbaum (nur `.serena/` ungetrackt); `~/Library/Developer/Xcode/Archives/2026-12-07/AudioRouterNow4 07-12-2026, 11.44.xcarchive`; `ARCHIVE SUCCEEDED`, nur die bekannte Warnung `FanOutEngine.swift:514` |
+
+Am Archiv geprueft:
+
+| Pruefung | Ergebnis |
+|---|---|
+| Version, Build (App und Archiv-Info) | 4.1.1 (13) |
+| Bundle-ID | `com.mauriciomorkun.audiorouternow` |
+| `LSMinimumSystemVersion`, Kategorie, `LSUIElement`, `ITSAppUsesNonExemptEncryption` | 14.4, `public.app-category.utilities`, true, false |
+| Architekturen | `x86_64 arm64` |
+| Signatur | `codesign --verify --deep --strict` gueltig, Hardened Runtime, "Apple Development" |
+| Entitlements | nur `com.apple.security.app-sandbox` und `com.apple.security.device.audio-input`, kein `get-task-allow` |
+| Icon | `CFBundleIconFile`/`CFBundleIconName` = AppIcon, `AppIcon.icns` vorhanden, `AppIcon` und `ARNMenuBarIcon` in `Assets.car` |
+| Ressourcen, dSYM | gleiche Liste wie bei Build 12, dSYM vorhanden |
+
+Preflight (`v4/scripts/preflight.sh`): keine Abbruchgruende, 2 Warnungen (ungetracktes `.serena/`,
+Commits nicht gepusht). Archiv 4.1.1 (13) passt zur xcconfig, stammt aus `v4/`.
+
+Test-App: `~/Desktop/AudioRouterNow 4.1.1 TEST.app` neu gebaut wie bisher (Release,
+Bundle-ID `com.mauriciomorkun.audiorouternow.test`, Name "AudioRouterNow 4.1.1 TEST", signiert mit
+"Apple Development", Hardened Runtime, Entitlements aus `AudioRouterNow4.entitlements`), Stand
+4.1.1 (13). Die vorherige Test-App liegt im Scratchpad der Sitzung und lief beim Austausch noch
+(nicht beendet). Fuer die Hoerprobe die laufende Test-App beenden und die neue starten.
+
+Fuer den Upload gilt Abschnitt 7 unveraendert, aber mit dem Archiv "AudioRouterNow4 07-12-2026,
+11.44" und Build 13. Vorher die Hoerprobe `11`, E5 bis E11.
+
+Offen (ehrlich): Der W2-Zweig ist am Geraet nicht geprueft (kein Geraet nur mit Kanalreglern
+vorhanden). Das Archiv-Binary selbst wurde nicht gestartet.

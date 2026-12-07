@@ -123,7 +123,32 @@ aufgefallen." Die Einzelschritte E1 bis E3 wurden nicht gemessen oder protokolli
 | E1 | Zwei Paare auf derselben Soundkarte (z.B. 1&2 und 5&6), Soundkarte ist Systemausgabe, Systemlautstaerke ca. 30 % | beide Paare gleich laut, keine Abschwaechung des zweiten Paares | laut Entwickler keine Auffaelligkeiten | nicht gemessen oder einzeln protokolliert; Paare Ch1-2 und Ch3-4 statt 1&2 und 5&6 |
 | E2 | Paar hinzufuegen und entfernen waehrend Wiedergabe | kein kurzer lauter Spike | nicht protokolliert | in der Gesamtaussage "nichts aufgefallen" nicht als Einzelschritt genannt |
 | E3 | Lautstaerketasten | alle Paare werden gleichmaessig leiser und lauter | nicht protokolliert | wie E2 |
-| E4 | Geraet ohne Hauptregler (nur Kanalregler), falls vorhanden | siehe W2 in `10-offene-punkte.md`, Ergebnis dort eintragen | | |
+| E4 | Geraet ohne Hauptregler (nur Kanalregler), falls vorhanden | siehe W2 in `10-offene-punkte.md`, Ergebnis dort eintragen | kein solches Geraet am Entwickler-Mac (lesende Abfrage 07.12.2026) | |
+
+### E-neu. Hoerprobe Build 13 (W2-Absicherung, Stand 07.12.2026)
+
+Einordnung der Probe vom 07.12.2026 (lesende Geraeteabfrage, `15-plan-w2-kanalregler.md`,
+Abschnitt 4): Die Komplete Audio 6 MK2 hat keinen Hardware-Regler. Ist sie die Soundkarte der
+Probe gewesen, lief die App im Software-Modus, und der CASE-004-B-Zweig (Faktor 1.0 fuer weitere
+Paare) wurde nicht beruehrt. Die Systemlautstaerke 31 % passt zum Wert der MacBook-Pro-Lautsprecher
+(0,3125); waren diese Systemausgabe, liefen beide Paare der Soundkarte als Fremdgeraet mit `vol`,
+in 4.1 und 4.1.1 gleich. Welche Konstellation es war, ist nicht festgehalten. Der einzige Weg, den
+Zweig am Entwickler-Mac zu hoeren, ist ein Geraet mit Hauptregler und mehreren Paaren, hier die
+NI Audio 4 DJ (Kanaele 1/2 und 3/4).
+
+Vorbereitung: laufende Test-App beenden (sie laeuft noch aus dem alten Build), dann
+"AudioRouterNow 4.1.1 TEST" vom Schreibtisch starten. Im Finder per "Informationen" pruefen:
+Version 4.1.1 (13). Leise beginnen.
+
+| Nr. | Pruefung | Erwartung | Ergebnis | Notiz |
+|---|---|---|---|---|
+| E5 | Komplete Audio 6 als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, App-Regler ca. 30 % | beide Paare gleich laut wie mit Build 12 (Software-Modus, durch den Fix unveraendert) | | |
+| E6 | NI Audio 4 DJ als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, Systemlautstaerke ca. 30 % | beide Paare gleich laut, Ch3-4 nicht deutlich leiser (prueft CASE-004-B und die Annahme "Element 0 wirkt auf alle Kanaele") | | |
+| E7 | wie E6, Lautstaerketasten mehrmals auf und ab | beide Paare folgen gleichmaessig | | |
+| E8 | wie E6, Stummtaste | beide Paare still | | |
+| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton | | |
+| E10 | waehrend des Routings Systemausgabe von der NI Audio 4 DJ auf die Komplete Audio 6 wechseln | kein Sprung nach oben auf irgendeinem Paar | | |
+| E11 | Log-Gegenprobe: `/usr/bin/log show --last 10m --predicate 'subsystem == "com.mauriciomorkun.audiorouternow"' --info --debug \| grep -E "volumeControl\|W2:"` | NI Audio 4 DJ: `main`; Komplete Audio 6: `software` | | Debug-Meldungen erscheinen nur, wenn das System sie aufzeichnet; `volumeControl=` ist eine normale Meldung |
 
 ---
 

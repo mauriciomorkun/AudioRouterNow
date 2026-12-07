@@ -1,6 +1,6 @@
 # v4.1.1: Offene Punkte
 
-Stand: 2026-12-07, Nachtrag Vergleich am Entwickler-Mac (vorher 2026-12-06)
+Stand: 2026-12-07, Nachtrag W2-Absicherung in Build 13 (vorher: Vergleich am Entwickler-Mac, 2026-12-06)
 Quellen: `04`, `05`, `08`, `09` (Audits), Pruefprotokoll der Historien-Bereinigung (ausserhalb des
 Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
@@ -10,12 +10,12 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 |---|---|---|---|
 | 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | erfolgt 07.12.2026 (Vergleich V1, Teil A, Hoerprobe ohne Auffaelligkeiten); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
 | 1c | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung im App Store, keine Vorbedingung | Nutzer, danach UI-Melder |
-| 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | offen, wartet auf TestFlight | Audio-Melder, danach Entwicklung |
+| 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | im Code abgesichert (Build 13, `4b8d7e2`), durch Unit-Tests belegt, am Geraet nicht geprueft (kein passendes Geraet vorhanden) | Entwickler (Hoerprobe E5 bis E11), Audio-Melder (TestFlight) |
 | 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
-| 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (12) angelegt, ohne Datum; Datum bei Veroeffentlichung | Release |
-| 10 | Upload, Einreichung (Archiv 4.1.1 (12) liegt vor) | offen, nur auf Anweisung | Nutzer |
+| 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (13) angelegt, ohne Datum; Datum bei Veroeffentlichung | Release |
+| 10 | Upload, Einreichung (Archiv 4.1.1 (13) liegt vor, das Archiv mit Build 12 ist ueberholt) | offen, nur auf Anweisung | Nutzer |
 | 7 | Aufraeumliste lokaler Altdaten | offen, erst nach Push | Nutzer |
 | 8 | Gepushte Altlasten | bekannt, nicht angefasst | Nutzer |
 | 9 | Nebenbefunde an den Device-Cards, vorgemerkt fuer 4.2 | festgehalten fuer 4.2, ausser Punkt d (englische Labels, in 4.1.1 umgesetzt) | Entwicklung (4.2) |
@@ -100,7 +100,7 @@ App ersatzweise den Regler von Kanal 1 und stellt Kanal 1 und 2 ein. Die Kanaele
 5/6 usw. werden von der Hardware dann vermutlich nicht leiser. Trotzdem bekommen diese
 Paare in Software den Faktor 1.0, also gar keine Abschwaechung.
 
-### Belegstellen im Code
+### Belegstellen im Code (Stand Build 12, vor der Absicherung)
 
 | Stelle | Inhalt |
 |---|---|
@@ -119,21 +119,43 @@ Paare in Software den Faktor 1.0, also gar keine Abschwaechung.
 Das ist die laute Fehlerrichtung (zu laut statt zu leise). Am Geraet ungeprueft, daher eine
 Annahme.
 
-### Geplanter Fix (noch nicht umgesetzt)
+### Umsetzung (Build 13, 07.12.2026)
 
-- Faktor 1.0 fuer Slots mit `channelOffset != 0` nur dann, wenn das gefundene
-  Lautstaerke-Element das Haupt-Element `kAudioObjectPropertyElementMain` ist. Beim
-  Kanal-Fallback bekommen weitere Paare wieder `vol` in Software.
-- Dazu muss `VolumeTracker` das gefundene Element nach aussen geben (heute `private`).
-- Kommentar `FanOutEngine.swift:1415` als Annahme kennzeichnen ("geraeteweit, sofern das
-  Geraet Element 0 exponiert; fuer den Kanal-Fallback nicht belegt").
-- Unit-Test fuer beide Faelle (Element 0 und Element 1).
+Freigabe des Entwicklers: "vorher absichern". Plan und Fallliste: `15-plan-w2-kanalregler.md`.
+Commit `4b8d7e2`.
+
+Neue Regel: Ein Paar des Standardgeraets bekommt den Software-Faktor 1.0 nur, wenn die Hardware
+die Lautstaerke fuer genau seine Kanaele nachweislich regelt. Im Zweifel daempft die App.
+
+| Geraet | Paar 1/2 | Paar 3/4 und hoeher |
+|---|---|---|
+| Hauptregler (Element 0) | Hardware (1.0) | Hardware (1.0), unveraendert |
+| nur Kanalregler, Kanal 2 einstellbar | Hardware (1.0) | Software (`vol`) |
+| nur Kanalregler, Kanal 2 nicht einstellbar | Software (`vol`), Kanal 1 dadurch leiser | Software (`vol`) |
+| kein Regler | Software (`vol`), unveraendert | Software (`vol`), unveraendert |
+| Tracker-Geraet passt nicht zum Standardgeraet | Software (`vol`) | Software (`vol`) |
+
+Dazu: Mute wird ohne Element-0-Mute auf Kanal 1 gelesen und verfolgt; ein Kanal-Mute stummt damit
+alle Paare. Slots mit ungeradem Offset oder Mono werden ueber die tatsaechlich beschriebenen
+Kanaele geprueft. Keine Aenderung im IOProc. Tests: `VolumeControlChannelsTests` (22 Faelle),
+Mutationsprobe (alte Regel eingebaut, Tests fallen um).
+
+Was nicht absicherbar ist:
+- Die Lautstaerketasten wirken bei Kanalreglern auf das bevorzugte Kanal-Layout des Geraets
+  (`AudioToolbox/AudioHardwareService.h`, `kAudioHardwareServiceDeviceProperty_VirtualMainVolume`).
+  Regelt das Layout auch Kanal 3/4, bekommt dieses Paar Hardware und Software, ist also leiser
+  als Paar 1/2. Bewusst akzeptiert (zu leise statt zu laut).
+- Liegt das bevorzugte Stereopaar nicht auf 1/2, bewegen die Tasten Kanal 1 eventuell nicht.
+  Das war schon vorher so und ist kein Fall von "zu laut".
+- Dass Element 0 wirklich alle Kanaele regelt, bleibt die Annahme aus CASE-004-B.
+- Der Zweig fuer Kanalregler ist nur durch Unit-Tests belegt. Am Entwickler-Mac hat kein Geraet
+  nur Kanalregler (lesende Abfrage, `15`, Abschnitt 4).
 
 ### Testplan
 
-Der Fix wird erst nach dem Beta-Test ueber TestFlight entschieden und umgesetzt. Nur der
-Beta-Tester (Audio-Melder, CASE-004-B) hat das passende Geraet. Erst wenn sein Befund
-vorliegt, ist klar, ob sein Interface Element 0 hat und ob W2 ihn betrifft.
+Die Absicherung ist umgesetzt, ohne den TestFlight-Befund abzuwarten (Entscheidung des
+Entwicklers). Der Beta-Tester (Audio-Melder, CASE-004-B) bleibt der einzige mit dem gemeldeten
+Geraet; sein Befund zeigt, welcher Zweig dort greift. Hoerprobe am Entwickler-Mac: `11`, E5 bis E11.
 
 Checkliste fuer den Tester:
 
@@ -196,12 +218,13 @@ bereits entfernt (Audit-Fix B, `07-audit-fixes-log.md`).
 
 ## 6. CHANGELOG und RELEASE_NOTES
 
-- `CHANGELOG.md`: Abschnitt `[4.1.1 (12)], unreleased` (07.12.2026, `8316a52`), Aussagen nach
-  Beleglage (gemessen am Entwickler-Mac im aktiven Zustand, durch Unit-Tests abgedeckt, oder nicht
-  am Geraet geprueft), Launch-at-Login-Reset als "Changed", W2 als "Known open point". Bei
-  Veroeffentlichung datieren.
-- `RELEASE_NOTES.md`: Abschnitt "4.1.1 (Build 12), not yet released" angelegt.
-- Versionsbump erledigt auf `release/4.1.1` (`76003b7`), Archiv und Preflight siehe
+- `CHANGELOG.md`: Abschnitt `[4.1.1 (13)], unreleased` (zuerst 12 in `8316a52`, auf 13 in
+  `29130cb`), Aussagen nach Beleglage, Launch-at-Login-Reset als "Changed". Der fruehere Satz
+  "Not changed in this update" zu W2 war nach dem Fix falsch und ist ersetzt (Fixed-Eintrag plus
+  "Known limits"). Die Aussage zum kurzen lauten Ton ist auf die beseitigte Ursache abgeschwaecht.
+  Bei Veroeffentlichung datieren.
+- `RELEASE_NOTES.md`: Abschnitt "4.1.1 (Build 13), not yet released".
+- Versionsbump erledigt auf `release/4.1.1` (`76003b7` auf 12, `a8dff91` auf 13), Archiv und Preflight siehe
   `14-release-vorbereitung.md`.
 
 ---

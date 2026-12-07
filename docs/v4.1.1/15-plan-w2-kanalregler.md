@@ -119,3 +119,10 @@ Folgen:
   Mit ihr als Standardgeraet laesst sich der CASE-004-B-Zweig am Entwickler-Mac pruefen.
 - Ein Geraet nur mit Kanalreglern ist nicht angeschlossen. Der neue W2-Zweig ist nur durch
   Unit-Tests belegt.
+
+## 5. Ergebnis
+
+Umgesetzt nach diesem Plan in `4b8d7e2` (Code und Tests), Build 13 in `a8dff91`, Texte in
+`29130cb`. Pruefung, Archiv und Test-App: `14-release-vorbereitung.md`, Abschnitt 9. Abweichung
+vom Plan: keine. Ergaenzt wurde nur `xcodegen generate`, damit die neue Testdatei auch im
+Xcode-Testlauf enthalten ist.
