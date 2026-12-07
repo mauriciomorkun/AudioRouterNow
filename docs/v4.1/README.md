@@ -248,12 +248,13 @@ Altes demo.mp4 ist auf dem Server erhalten (nicht im Git, nicht geloescht).
 
 ### Push-Status der Landing-Page-Commits
 
-Vier Commits auf `main` lokal, noch nicht gepusht:
+Die vier Landing-Page-Commits sind gepusht und auf `origin/main` enthalten
+(geprueft am 07.12.2026: `git ls-remote origin refs/heads/main` liefert `82999c3`,
+`git merge-base --is-ancestor` fuer alle vier Commits erfolgreich):
 - `ba62895` feat(landing): E1-E8 redesign deployed
 - `73747c0` feat(landing): upgrade demo video to Full HD 1080p
 - `ed8e337` docs(landing): update stale comment to reference HD 1080p video file
 - `82999c3` fix(landing): replace autoplay loop with HD explainer video (temporary)
-Push auf ausdrueckliche Anweisung des Nutzers.
 
 ## Hinweis zur Quellenlage
 

@@ -67,6 +67,33 @@
 
 ---
 
+## [4.1.1], unreleased · _Mac App Store (macOS 14.4+)_
+
+> **Status: prepared, not yet released.** Bug fix update. Version and build number
+> are set at release. Work record in [`docs/v4.1.1/`](docs/v4.1.1/).
+
+### Fixed
+
+- **A second channel pair on the same audio interface was much quieter.** When
+  routing to two pairs of the same multi-channel interface (for example analog 1&2
+  plus SPDIF 5&6) and that interface was the system output, the second pair got the
+  system volume applied twice, up to about 20 dB quieter at low system volume. Every
+  pair of the system output device now follows the device's own volume control once.
+  Adding or removing a pair no longer causes a short burst of loud audio either.
+
+- **On macOS Tahoe the panel content was shifted to the left.** The cards, buttons
+  and sliders sat closer to the left edge than to the right, and the waveform header
+  left a dark strip on the right. The cause was the footer row asking for more width
+  than the panel offers. The panel now keeps a fixed width, and the footer uses a
+  tighter row or wraps into two rows when space runs out (for example with larger
+  text).
+
+- **The waveform reaches the right edge of the header again.**
+
+- **The app title and the waveform icon in the header stay readable on macOS Tahoe.**
+  Under the Tahoe glass material both could turn dark on the dark header. They are
+  now drawn in a fixed light color.
+
 ## [4.1 (11)], 2026-11-26 · _Mac App Store (macOS 14.4+)_
 
 > **Status: released. Live since 26.11.2026 (submitted 24.11.2026).** Work record in [`docs/v4.1/`](docs/v4.1/).

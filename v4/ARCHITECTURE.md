@@ -132,7 +132,13 @@ Zwei Punkte, die beim Ändern dieser Stelle zu kennen sind:
   Gerät mehrere Kanalpaare (z. B. analog 1&2 plus SPDIF 5&6), erbt jedes Paar die
   Hardware-Abschwächung. Deshalb bekommen **alle** Slots dieses Geräts Faktor
   1.0, nicht nur das primäre Paar. Die frühere Annahme, nur Kanal 1&2 sei
-  betroffen, war nie am Gerät belegt und wurde durch eine Nutzermeldung widerlegt.
+  betroffen, war nie am Gerät belegt. Grundlage der Änderung ist die Nutzermeldung
+  zu CASE-004-B (zweites Paar ca. 20 dB leiser, passend zu `vol²`); gemessen ist
+  das noch nicht, die Hörprobe am Gerät steht aus. Geräteweit wirkt der Pegel
+  nur, wenn das Gerät den Hauptregler (Element 0,
+  `kAudioObjectPropertyElementMain`) hat. Beim Kanal-Fallback in
+  `VolumeTracker.findVolumeElement` (Element 1) ist das nicht belegt; offener
+  Punkt W2 in [`docs/v4.1.1/10-offene-punkte.md`](../docs/v4.1.1/10-offene-punkte.md).
 - **Stummschaltung ist hier als `volumeScale == 0` codiert**, es gibt keinen
   eigenen Mute-Zustand. Deshalb enthält `effectiveVolume` einen ausdrücklichen
   Zweig dafür. Ohne ihn hinge die Stille auf dem Default-Gerät allein am
@@ -202,6 +208,32 @@ Public Methoden (UI-Consumer):
 | `MenuBarView.swift` | Container: Header · Status-Bar · TCC/Error · Volume · ScrollView-Geräteliste · Button · Footer |
 
 Details siehe `UI/README.md`.
+
+### Panel-Layout (seit 4.1.1)
+
+Die Layout-Bausteine des Panels liegen im Paket
+(`AudioRouterKit/Sources/AudioRouterKit/PanelLayout.swift`), damit sie ohne
+App-Bootstrap testbar sind (Tests: `PanelLayoutTests.swift`). Sie kennen weder
+`EngineController` noch Texte der App.
+
+| Baustein | Aufgabe |
+|---|---|
+| `PanelMetrics` | Eine Quelle für die Maße: `width` 320 pt, `contentInset` 14 pt, `contentWidth` 292 pt (abgeleitet) |
+| `PanelColumn` | Eigenes `Layout`, ersetzt `VStack(alignment: .leading, spacing: 0)` plus `.frame(width: 320)` in `MenuBarView`. Die Spalte ist immer genau `PanelMetrics.width` breit, jedes Kind bekommt `width x nil` vorgeschlagen, die Höhe ist die Summe der Kinder. Ein zu breites Kind ragt nach rechts hinaus, die Geschwister bleiben an ihrer Stelle |
+| `FooterArrangement` | Ordnet die Footer-Slots aus `FooterRow` per `ViewThatFits(in: .horizontal)` in drei Varianten: A eine Reihe (`FooterRowStyle.regular`, Abstand 6), B engere Reihe (`.compact`, Abstand 4), C zwei Reihen. Reihenfolge für VoiceOver in allen Varianten gleich |
+| `WidthReservingStack` | Reserviert die Breite der breitesten Variante (Support-Pille "Support" gegen "Close"), damit ein Zustandswechsel die Footer-Variante nicht unter dem Zeiger umschaltet |
+
+**Regel:** Kinder des Panels dürfen nie eine größere Idealbreite melden als die
+angebotene Breite (292 pt für Inhalte mit Innenabstand). Hintergrund (Bug 1b,
+gemessen per Nachbildung und Pixelmessung, siehe
+[`docs/v4.1.1/02-plan-footer-layout.md`](../docs/v4.1.1/02-plan-footer-layout.md)
+und [`03-implementation-log.md`](../docs/v4.1.1/03-implementation-log.md)): Der
+Footer von 4.1 meldete ca. 316 pt. Der Root-`VStack` wurde dadurch breiter als
+320 pt, `.frame(width: 320)` zentrierte ihn, und alle Inhalte rutschten nach
+links (Waveform-Streifen rechts, ungleiche Card-Ränder). `PanelColumn` verhindert,
+dass sich ein solcher Fehler auf die Geschwister auswirkt, `FooterArrangement`
+verhindert die Überbreite selbst. Am Gerät (Tahoe 26.7.3) ist der Fix noch nicht
+bestätigt.
 
 ## UI-State-Machine (ARNUIState)
 

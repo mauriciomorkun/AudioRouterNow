@@ -1,14 +1,15 @@
 # Bug 1b Fix-Log: Tahoe Content-Alignment (fix/tahoe-ui-v4.1.1)
 
-Stand: 2026-12-02
-Status: OFFEN (8 Commits, kein visuell bestatigter Fix)
-Naechste Session: Debugging mit farbigen Rahmen
+Stand: 2026-12-07
+Status: BEHOBEN AN DER URSACHE (Versuch 9, Commit `f34ecd2`), VORBEHALT: am Geraet
+(Tahoe 26.7.3) noch nicht bestaetigt. Geraetetest: `11-geraetetest-checkliste.md`.
+Aeltere Angaben unten (Stand 2026-12-02) bleiben als Verlauf stehen.
 
 ---
 
 ## Das Problem
 
-**Reporter:** UI-Melder
+**Reporter:** UI-Melder (keine Case-ID vergeben; Kontaktdaten nur in der lokalen Support-Ablage)
 **macOS:** Tahoe 26.7.3
 **App-Version:** v4.1 (Build 11)
 
@@ -36,7 +37,7 @@ Visuelle Verifikation am Geraet noch ausstehend.
 
 ---
 
-## Bug 1b Status: NICHT GEFIXT (8 Versuche)
+## Bug 1b Status: 8 Versuche ohne Wirkung, Ursache in Versuch 9 gefunden
 
 ### Versuch 1: .scrollIndicators(.hidden) - Commit f97dcce
 
@@ -119,7 +120,73 @@ ScrollView(.vertical) {
 
 ---
 
-## Aktuelle Hypothese: Falsche Root Cause
+### Versuch 9: wahre Ursache = Footer-Ueberbreite (2026-12-04, committet 2026-12-07 als `f34ecd2`) - ERFOLGREICH (Vorbehalt Geraet)
+
+**Befund:** Nicht der ScrollView, sondern der Footer (`FooterRow`) meldete eine
+Idealbreite ueber den 292 pt, die ihm zustehen (Nachbildung: 316 pt). Ursache:
+`HStack(spacing: 10)` mit 7 Elementen, dazu `fixedSize` an Launch-Toggle, Support-
+Wort und Quit (der `minimumScaleFactor` des Toggles war dadurch wirkungslos). Der
+Root-VStack wurde breiter als 320 pt, `.frame(width: 320)` zentrierte ihn, alle Kinder
+rutschten nach links. Das erklaert alle Pixel aus Screenshot #7 (Waveform-Streifen
+rechts, Cards 8/47 px, Quit bis 678 px).
+
+**Warum Versuche 1 bis 8 nicht wirkten:** Sie aenderten nur den ScrollView, der nie
+zu breit war, sondern nur mitverschoben wurde.
+
+**Fix (drei Stufen):** L1 Footer schrumpffaehig plus Rueckbau von ScrollViewFixer und
+`.scrollIndicators(.never)`; L2 `ViewThatFits` (eine Reihe, engere Reihe, zwei Reihen);
+L3 `PanelColumn` (feste Breite 320 pt, zu breite Kinder verschieben keine Geschwister).
+
+**Beleg:** Pixelmessung vorher/nachher (Card-Rand vorher 4/52 px, nachher 28/28 px),
+10 neue Tests, Gegenprobe reproduziert den alten Fehler. Siehe
+`02-plan-footer-layout.md`, `03-implementation-log.md`, `04-self-audit.md`,
+`evidence/` (die Patchdateien liegen außerhalb des Repos).
+
+**Ergebnis:** Erfolgreich in der Messung (Nachbildung, `ImageRenderer` mit echter Breite
+320 pt, Retina 2x) und in den Tests (81 swift-testing plus 133 XCTest gruen,
+`xcodebuild build` gruen). Am Geraet noch nicht verifiziert.
+
+---
+
+## Zusammenfassung: Warum 8 Versuche scheiterten
+
+Gezaehlt sind die 8 Commits auf dem Branch vor Versuch 9 (`f97dcce` bis `b4081dc`). Vier davon
+zielten direkt auf Bug 1b (Versuche 1 bis 4 oben), die uebrigen betrafen Waveform, Icon und
+`AddDeviceRow`, liefen aber unter derselben Annahme.
+
+1. **Ursache ausserhalb des vermuteten Bereichs.** Alle Versuche nahmen an, der ScrollView
+   reserviere rechts Platz fuer den Scroller. Tatsaechlich war der ScrollView nie zu breit; er
+   wurde mit allen anderen Kindern verschoben, weil der Footer (am unteren Ende, ausserhalb des
+   ScrollViews) zu breit war.
+2. **Fix vor Messung.** Jeder Versuch aenderte Code auf Basis einer Hypothese. Erst in Versuch 9
+   wurde die Idealbreite jedes Kindes gemessen (Nachbildung des Footers: 316 pt statt hoechstens
+   292 pt, Panel-Kind bei x = -12 pt). Die Messung zeigte die Ursache in einem Schritt.
+3. **Mechanismus unbekannt.** `.frame(width: 320)` begrenzt nicht, sondern zentriert ein
+   breiteres Kind. Ein zu breiter `VStack` verschiebt dadurch ALLE Kinder nach links, auch die,
+   die selbst korrekt sind.
+4. **Rueckmeldung nur per Screenshot.** Jeder Versuch kostete eine Runde ueber den Melder. Ein
+   lokaler Test, der den Fehler reproduziert, fehlte bis Versuch 9.
+
+## Lessons Learned
+
+- **Messung vor Fix.** Bei Layout-Fehlern zuerst die gemeldeten Groessen jedes Kindes messen
+  (Idealbreite, Position), dann aendern. Pixelmasse aus dem Screenshot des Melders gegen die
+  Messung halten.
+- **Ursache ausserhalb des vermuteten Bereichs suchen.** Bleibt ein Fix wirkungslos, die Annahme
+  verwerfen, nicht die naechste Variante derselben Annahme probieren. Nach zwei wirkungslosen
+  Versuchen am selben Ort ist die Annahme verdaechtig.
+- **ImageRenderer-Test nur mit echten Breiten.** Ein Render-Test belegt nur etwas, wenn er die
+  echte Panelbreite (320 pt), echte Steuerelemente und die echte Skalierung (Retina 2x) nutzt und
+  die Gegenprobe den alten Fehler reproduziert (`evidence/render-before-after.swift`).
+- **Schutz im Layout, nicht nur am Ausloeser.** `PanelColumn` haelt die Breite fest, damit ein
+  kuenftiges zu breites Kind keine Geschwister mehr verschiebt. Regel: Kinder duerfen nie eine
+  groessere Idealbreite melden als angeboten (`v4/ARCHITECTURE.md`, Abschnitt Panel-Layout).
+- **Fehlversuche zurueckbauen.** `ScrollViewFixer`, `.scrollIndicators(.never)` und der
+  `pairRow`-Rahmen wurden entfernt, damit kein Code mit falscher Begruendung zurueckbleibt.
+
+---
+
+## Aktuelle Hypothese: Falsche Root Cause (ueberholt durch Versuch 9)
 
 Alle bisherigen Versuche gehen davon aus, dass der Scroller-Platz die Ursache
 ist. Aber nach 4 Versuchen ohne Erfolg ist diese Annahme zu hinterfragen.
@@ -147,7 +214,7 @@ D. Kombiniertes Problem: ScrollView ist nicht greedy in Breitenrichtung auf
 
 ---
 
-## Naechste Session: Debug-Ansatz
+## Naechste Session: Debug-Ansatz (Stand 2026-12-02, ueberholt durch Versuch 9)
 
 **Schritt 1: Farbige Rahmen (Debug-Build)**
 
@@ -221,7 +288,18 @@ bb5b4a6  fix(ui): force left-alignment on AddDeviceRow (.frame on Menu, not labe
 
 b4081dc  fix(ui): NSScrollView-Introspection entfernt Scroller-Einschub (Bug 1b)
          (ScrollViewFixer: hasVerticalScroller=false, scrollerInsets=.zero)
+
+694db4b  docs(v4.1.1): Fix-Log Bug 1b (Content-Alignment) mit 8 Versuchen und Debug-Plan
+
+f34ecd2  fix(ui): Footer-Ueberbreite verschob das Panel auf Tahoe (Bug 1b)
+         (Versuch 9: L1, L2, L3, Rueckbau, Audit-Fixes A und D)
+
+99003c1  chore(engine): Melder-Verweise aus Kommentaren und Testnamen entfernt (CASE-004-B)
+
+c7cbe23  docs(v4.1.1): Plan, Umsetzung, Audits und Belege zu Bug 1b
 ```
+
+Vollstaendige Liste mit Doku-Commit: [`README.md`](README.md).
 
 ---
 
@@ -233,7 +311,7 @@ b4081dc  fix(ui): NSScrollView-Introspection entfernt Scroller-Einschub (Bug 1b)
 
 ---
 
-## Geaenderte Dateien auf fix/tahoe-ui-v4.1.1
+## Geaenderte Dateien auf fix/tahoe-ui-v4.1.1 (Stand 2026-12-02, Verlauf)
 
 Produktiv-Code:
 - v4/AudioRouterNow4/UI/WaveHeaderView.swift (Waveform-Fixes 1a)
@@ -243,3 +321,8 @@ Produktiv-Code:
 - v4/AudioRouterNow4/UI/DeviceCardView.swift (AddDeviceRow Ausrichtung)
 - v4/AudioRouterNow4/UI/ScrollViewFixer.swift (NEU, b4081dc)
 - v4/AudioRouterNow4.xcodeproj/project.pbxproj (XcodeGen-Regeneration fuer ScrollViewFixer)
+
+Seit Versuch 9 (`f34ecd2`): `ScrollViewFixer.swift` geloescht; neu
+`v4/AudioRouterKit/Sources/AudioRouterKit/PanelLayout.swift` und
+`v4/AudioRouterKit/Tests/AudioRouterKitTests/PanelLayoutTests.swift`; geaendert
+`MenuBarView.swift`, `RoutingControls.swift`, `DeviceCardView.swift`, `project.pbxproj`.

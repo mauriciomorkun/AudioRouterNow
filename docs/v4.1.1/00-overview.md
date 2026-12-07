@@ -1,0 +1,116 @@
+# AudioRouterNow v4.1.1 - Uebersicht
+
+Stand: 2026-12-07
+Vorgaenger: v4.1 (Build 11), released 2026-11-26
+Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
+
+---
+
+## Status auf einen Blick
+
+| Punkt | Stand |
+|---|---|
+| Fix CASE-004-B (Audio) | umgesetzt, committet, Hoerprobe am Geraet offen |
+| Fix Tahoe-UI (UI-Melder), Bug 1a, 2, Icon | umgesetzt, committet, Sichtpruefung am Geraet offen |
+| Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet, am Geraet NICHT bestaetigt |
+| Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), lokal, nicht gepusht |
+| Tests am Commit-Stand | 81 swift-testing plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen |
+| Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
+| Push | erst nach Bestaetigung am Geraet, nur auf Anweisung des Nutzers |
+| Offene Punkte | [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
+
+v4.1.1 ist ein reines Bugfix-Update ohne neue Features.
+
+---
+
+## Enthaltene Fixes
+
+### Fix 1: CASE-004-B (Audio-Abschwaechung bei Multi-Output)
+
+**Reporter:** CASE-004-B, im Folgenden Audio-Melder (Kontaktdaten nur in der lokalen Feedback-Akte)
+**Gemeldet:** 2026-11-30
+**Branch:** `fix/case-004-multi-pair-offset` (Vorfahre von `fix/tahoe-ui-v4.1.1`)
+**Commits:** `09fdce4` (Kern-Fix), `54edc64` (Audit-Cleanup), `99003c1` (Kommentare und
+Testname ohne Melder-Verweis, keine Logik)
+
+**Symptome:**
+- Ca. 20 dB Abschwaechung bei Routing auf ein zweites Output-Paar (z.B. SPDIF 5+6) auf
+  demselben Multi-Channel-Interface
+- 1-Sekunden-Lautstaerke-Spike beim Hinzufuegen oder Entfernen eines Output-Paares
+
+**Root Cause:**
+`computeSlotAppliesVol` in `FanOutEngine.swift` schuetzte mit der Bedingung
+`channelOffset == 0` nur das primaere Stereo-Paar vor doppelter Lautstaerke-Anwendung.
+Ein zweites Paar auf demselben Geraet (channelOffset != 0) bekam `vol^2`, weil der
+Hardware-VolumeScalar geraeteweit wirkt (sofern das Geraet einen Hauptregler hat, siehe W2).
+
+**Fix:**
+Bedingung von `uid == defaultOutputUID && channelOffset == 0` auf `uid == defaultOutputUID`
+reduziert. Alle Paare desselben Default-Geraets bekommen Faktor 1.0. Laut Commit-Nachricht
+von `09fdce4` entfaellt damit auch der Spike (Faktor bleibt ueber Aggregate-Neuaufbauten
+konstant, per Test belegt, am Geraet ungeprueft).
+
+**Tests:** 60 swift-testing + 133 XCTest zum Zeitpunkt des Fixes (+6 neue Tests in
+`VolumeScalingTests.swift`).
+**Feedback-Akte:** `feedback/CASE-004-B_*.md` (lokal, gitignoriert)
+**Offen:** W2 (Geraete nur mit Kanalreglern), siehe `10-offene-punkte.md`.
+
+---
+
+### Fix 2: Tahoe UI-Bugs (Waveform, Inhalt, Titel, Icon)
+
+**Reporter:** UI-Melder (keine Case-ID vergeben; Kontaktdaten nur in der lokalen Support-Ablage)
+**Gemeldet:** 2026-11-30, macOS Tahoe 26.7.3
+**Branch:** `fix/tahoe-ui-v4.1.1`
+
+**Symptome:**
+1. Bug 1a: Waveform-Graph zeigt rechts einen Leerstreifen (soll rand-zu-rand gehen)
+2. Bug 1b: Inhalt (Cards, Buttons, Slider) rechts weiter vom Panelrand als links
+3. Bug 2: Titel "AudioRouterNow" unsichtbar auf dunklem Header-Hintergrund (Tahoe Vibrancy)
+4. Waveform-Icon neben dem Titel ebenfalls potenziell unsichtbar
+
+**Ursachen und Fixes:**
+
+| Bug | Ursache | Fix | Commit |
+|---|---|---|---|
+| 1a | Spaltenbreite der Waveform, Rand-Interaktion | `columnStep`, Clip auf Canvas, `lineWidth: step + 1.0` | `f97dcce` bis `7890f92` |
+| 1b | Footer meldete Idealbreite ueber 292 pt (Nachbildung 316 pt), Root-VStack breiter als 320 pt, `.frame(width: 320)` zentrierte, alles rutschte nach links | L1 Footer schrumpft, L2 `ViewThatFits` (drei Varianten), L3 `PanelColumn` (feste Breite 320 pt), Rueckbau der Versuche am ScrollView | `f34ecd2` |
+| 2 | Vibrancy-Farbe `.primary` loest unter Liquid Glass dunkel auf | `.foregroundStyle(.white)` | `f97dcce` |
+| Icon | `Color.secondary` ebenso | `.white.opacity(0.6)` | `9425f2d` |
+
+Bug 1b: Die acht frueheren Commits auf dem Branch setzten fuer 1b am ScrollView an
+(`.scrollIndicators`, `.contentMargins`, `ScrollViewFixer`) und blieben ohne Wirkung.
+Die Ursache lag ausserhalb des vermuteten Bereichs. Details und Lehren:
+[`01-bug1b-fix-log.md`](01-bug1b-fix-log.md).
+
+**Audit-Fixes A bis D** (ebenfalls in `f34ecd2` bzw. in der Doku): A Add-device-Menue auf den
+Stand von 4.1 zurueck, B Marketing-Block aus `docs/v4.1/README.md` entfernt, C Personendaten aus
+dem Repo entfernt, D Support-Pille mit stabiler Breite (`WidthReservingStack`). Siehe `06` bis `09`.
+
+**Belege:** Pixelmessung per `ImageRenderer` mit echter Panelbreite (Card-Rand vorher 4/52 px,
+nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 81 swift-testing).
+
+---
+
+## Pruefstand
+
+- Selbst-Audit L1 bis L3: `04-self-audit.md`
+- Unabhaengiger Audit (alle Review-Skills): `05-audit-all-skills.md`
+- Audit-Fixes A bis D: Plan `06`, Protokoll `07`, Selbst-Pruefung `08`, unabhaengiger Audit `09`
+- Historie der unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und
+  unabhaengig geprueft (06./07.12.2026, Pruefprotokoll ausserhalb des Repos)
+- Am Geraet: NOCH NICHTS bestaetigt
+
+---
+
+## Ausstehend vor Release
+
+- [ ] Geraetetest UI am Mac des UI-Melders (Tahoe 26.7.3), Checkliste `11-geraetetest-checkliste.md`
+- [ ] Hoerprobe CASE-004-B: zwei Paare auf derselben Soundkarte, Systemlautstaerke ca. 30 %
+- [ ] Push des Branches (erst nach Bestaetigung, einzeln per Refspec)
+- [ ] Merge beider Branches in `release/4.1.1`
+- [ ] Build-Nummer 11 auf 12, Version 4.1.1
+- [ ] CHANGELOG datieren (Entwurf liegt vor), RELEASE_NOTES-Abschnitt 4.1.1 anlegen
+- [ ] Archiv bauen, Preflight
+- [ ] Upload, TestFlight, Einreichung App Store Connect
+- [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B)
