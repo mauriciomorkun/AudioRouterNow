@@ -5,7 +5,7 @@ Testergebnisse des Entwicklers)
 Branch: `release/4.1.1` (lokal, nicht gepusht, kein Tag), Code-Stand unveraendert seit `29130cb`
 (Archiv Build 13), danach nur Doku-Commits.
 Zweck: Diese Datei ist das **erste To-do der naechsten Session**. Sie in der angegebenen
-Reihenfolge abarbeiten. Ergebnisse in `11-geraetetest-checkliste.md` eintragen.
+Reihenfolge abarbeiten. Vorab pruefen: `git branch --show-current` zeigt `release/4.1.1`. Ergebnisse in `11-geraetetest-checkliste.md` eintragen.
 
 ---
 

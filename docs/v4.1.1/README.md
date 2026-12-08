@@ -5,13 +5,13 @@
 > **Erstes To-do der naechsten Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md)**
 > 0. Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12. 16:23 und 08.12. 06:00), wieder erreichbar machen.
 > 1. Hoerprobe Build 13 mit der NI Audio 4 DJ als Systemausgabe (`11`, E5 bis E11): **nicht durchgefuehrt.**
-> 2. Layout-Reste (Bildlaufleisten "Immer", groessere Schrift, lange Liste), Support-Knopf in TestFlight.
+> 2. Layout-Reste (Bildlaufleisten "Immer", groessere Schrift, lange Liste), Support-Knopf (Trinkgelder erst in Schritt 5 per TestFlight).
 > 3. Anmeldeobjekte pruefen.
 > 4. Erst wenn 1 bestanden: Archiv "07-12-2026, 11.44" (Build 13) hochladen; Archiv 10.53 (Build 12)
 >    nicht verwenden. Ob Build 12 hochgeladen wurde: unbekannt.
 > 5. TestFlight (Trinkgelder, Audio-Melder), Einreichung. 6. Nach Freigabe: Datum, Push, Tag, Merge, Release, Melder.
 
-Stand: 2026-12-07
+Stand: 2026-12-08
 Branch: `fix/tahoe-ui-v4.1.1` (lokal, nicht gepusht; enthaelt `fix/case-004-multi-pair-offset`), darauf
 `release/4.1.1` mit Version 4.1.1 (13) und Archiv (lokal, nicht gepusht, kein Tag)
 Basis: `origin/main` = `82999c3` (v4.1, Build 11, released 2026-11-26)
