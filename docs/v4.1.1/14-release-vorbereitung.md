@@ -92,6 +92,10 @@ Ergebnis: keine Abbruchgruende, 2 Warnungen.
 
 ## 7. Schritte fuer den Entwickler (Upload und danach)
 
+> **Ueberholt (07.12.2026):** Diese Schritte nennen das Archiv 10.53 und Build 12. Massgeblich sind
+> das Archiv "AudioRouterNow4 07-12-2026, 11.44" mit Build 13 (Abschnitt 9) und die Reihenfolge in
+> `16-uebergabe-naechste-session.md` (Hoerprobe vor dem Upload).
+
 1. Vorab: In Systemeinstellungen, Allgemein, Anmeldeobjekte pruefen, dass kein Test-Build als
    Anmeldeobjekt eingetragen ist (Hinweis aus `10-offene-punkte.md`, Abschnitt 9, ungeprueft).
 2. Xcode, Window, Organizer, Archives: Archiv "AudioRouterNow4 07-12-2026, 10.53" waehlen.
@@ -110,14 +114,16 @@ Ergebnis: keine Abbruchgruende, 2 Warnungen.
 ## 8. Offen (ehrlich)
 
 - Checkliste `11-geraetetest-checkliste.md`: B1, B3 bis B6, C1 bis C4, D2, D3 nicht geprueft;
-  E nur als Gesamtaussage.
+  E nur als Gesamtaussage mit altem Build, E5 bis E11 (Build 13) offen.
 - W2 (Geraete ohne Hauptregler): in Build 13 abgesichert, siehe Abschnitt 9.
 - Mac des UI-Melders ungeprueft; Rueckmeldung erst nach Veroeffentlichung moeglich.
 - Das Archiv selbst wurde nicht gestartet (kein Lauf des Archiv-Binarys am Geraet).
 
 ## 9. Nachtrag: Build 13 mit W2-Absicherung (07.12.2026)
 
-Build 12 wurde nie hochgeladen. Nach dem W2-Fix (`4b8d7e2`, Plan `15-plan-w2-kanalregler.md`)
+Ob Build 12 hochgeladen wurde, ist unbekannt (korrigiert am 07.12.2026, abends; die fruehere
+Aussage "nie hochgeladen" war nicht belegt). Der Entwickler wurde gebeten, ihn nicht hochzuladen.
+Beim Upload von Build 13 in App Store Connect nachsehen (`16`, Schritt 4). Nach dem W2-Fix (`4b8d7e2`, Plan `15-plan-w2-kanalregler.md`)
 ist das Archiv mit Build 12 (10.53 Uhr) ueberholt und darf nicht verteilt werden. Massgeblich ist
 das Archiv mit Build 13.
 
@@ -156,4 +162,6 @@ Fuer den Upload gilt Abschnitt 7 unveraendert, aber mit dem Archiv "AudioRouterN
 11.44" und Build 13. Vorher die Hoerprobe `11`, E5 bis E11.
 
 Offen (ehrlich): Der W2-Zweig ist am Geraet nicht geprueft (kein Geraet nur mit Kanalreglern
-vorhanden). Das Archiv-Binary selbst wurde nicht gestartet.
+vorhanden). Das Archiv-Binary selbst wurde nicht gestartet. Die Hoerprobe E5 bis E11 mit Build 13
+ist nicht durchgefuehrt (Stand 07.12.2026, abends); am Abend war zudem keine NI-Soundkarte am
+USB-Bus (`16`, Schritt 0). Restrisiken des Audits: `16`, Abschnitt "Restrisiken Build 13".

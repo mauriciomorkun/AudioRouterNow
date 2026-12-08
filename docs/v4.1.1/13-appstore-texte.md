@@ -7,6 +7,13 @@ kurzen lauten Ton ist abgeschwaecht: belegt ist die beseitigte Ursache (Unit-Tes
 Wirkung am Geraet. Quellen: `CHANGELOG.md` und `RELEASE_NOTES.md` (Abschnitt 4.1.1),
 `10-offene-punkte.md`, Abschnitte 1a und 2.
 
+Nachtrag 07.12.2026 (abends): Texte geprueft, keine Aenderung noetig. "What's New" sagt nur
+"turns a pair down rather than up" und nennt kein Ausmass; die verharmlosende Angabe "a little
+quieter" stand nur in `RELEASE_NOTES.md` und ist dort korrigiert. Eintragen erst nach bestandener
+Hoerprobe Build 13 (`16`, Schritt 1). Die Aussage "Two channel pairs on one interface play at the
+same level again" beruht fuer Geraete mit Hauptregler auf der Annahme R-A (`16`); faellt E6
+negativ aus, ist sie zu streichen.
+
 ## 1. "What's New" (Versionshinweise, max. 4000 Zeichen)
 
 ---

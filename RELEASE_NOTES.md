@@ -173,8 +173,9 @@ a pair is removed as well; this has not yet been confirmed on a device.
 
 Some interfaces only have a volume control per channel. On those, pairs above
 1&2 now follow the system volume in software, and muting silences every pair.
-When in doubt the app turns a pair down rather than up, so such a pair may be a
-little quieter than pair 1&2, never louder.
+When in doubt the app turns a pair down rather than up. If the interface also
+lowers such a pair in hardware, it can be clearly quieter than pair 1&2: about
+10 dB at 30 % system volume and about 20 dB at 10 %. It is never louder.
 
 #### The panel is centred again on macOS Tahoe
 
@@ -225,7 +226,13 @@ or on channel 1 if the device only has per-channel mute. No change in the IOProc
 Covered by `VolumeControlChannelsTests`. No such device was available, so the
 branch is verified by unit tests only. Known limit: the system volume keys act on
 the device's preferred channel layout (`AudioHardwareService.h`), so pairs above
-1&2 may be attenuated in hardware too and end up quieter, never louder.
+1&2 may be attenuated in hardware too and then play at volume squared, which is
+20·log10(vol) below pair 1&2 (about 10 dB at 30 %, about 20 dB at 10 %), never
+louder. Further known limits: the volume control type is determined only when the
+default device changes; if the tracker's device ID does not match during a rebuild,
+pairs of a device with a main volume control also play at volume squared until the
+next rebuild; the call site and reading mute on channel 1 have no tests of their
+own.
 
 #### Panel layout on Tahoe (Bug 1b)
 

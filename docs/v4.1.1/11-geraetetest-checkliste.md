@@ -1,7 +1,11 @@
 # v4.1.1: Geraetetest-Checkliste
 
-Stand: 2026-12-07
-Gegenstand: Branch `fix/tahoe-ui-v4.1.1` ab Commit `7ea5075` (Footer-Fix) inkl. CASE-004-B.
+Stand: 2026-12-07 (abends)
+Gegenstand: Branch `fix/tahoe-ui-v4.1.1` ab Commit `7ea5075` (Footer-Fix) inkl. CASE-004-B; fuer
+Teil E-neu der Test-Build 4.1.1 (13) von `release/4.1.1`.
+Ablauf und Reihenfolge der naechsten Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
+Voraussetzung fuer E5 bis E10: Komplete Audio 6 MK2 und NI Audio 4 DJ am USB-Bus. Am 07.12.2026
+abends war kein Geraet mit VID 6092 angeschlossen (`16`, Schritt 0).
 Quellen der Sollwerte: `02-plan-footer-layout.md`, Abschnitt (f); `05-audit-all-skills.md`,
 Abschnitt 9; `06-plan-audit-fixes.md`, Verifikation; `09-audit-fixes-independent.md`, Abschnitt 7.
 
@@ -84,10 +88,10 @@ die Sollwerte (Kante 47, Breite 638) weichen um diese Randlinie ab.
 |---|---|---|---|---|
 | B1 | Idle mit 2 bis 5 Geraeten | Masse wie A, Titel und Icon hell lesbar | | |
 | B2 | Aktiv (Routing laeuft), Accordion-Card aufgeklappt | Masse wie A, Volume-Slider symmetrisch | ok | Screenshot 07.12.2026: Masse wie A, Volume-Zeile symmetrisch (81 bis 655 px), Titel und Icon lesbar, Footer in einer Reihe |
-| B3 | 45+ Zeilen (z.B. BlackHole 64ch plus Interface) | Liste scrollt, Panelhoehe gedeckelt, Start/Stop oben erreichbar | | |
-| B4 | "Bildlaufleisten: Immer" (oder Maus angeschlossen) | klassischer Scroller sichtbar, Inhalt nicht verschoben, Cards nicht abgeschnitten | | |
-| B5 | Tip Jar auf und zu (Support-Pille) | Pille gleich breit, Footer springt nicht | | |
-| B6 | Groessere Systemschrift bzw. Bedienungshilfen Textgroesse | Footer zeigt eine Reihe, engere Reihe oder zwei Reihen, nie ueber den Rand | | |
+| B3 | 45+ Zeilen (z.B. BlackHole 64ch plus Interface) | Liste scrollt, Panelhoehe gedeckelt, Start/Stop oben erreichbar | nicht geprueft | am Entwickler-Mac nur begrenzt moeglich (zu wenige Geraete); Zeilenzahl beim Test notieren |
+| B4 | "Bildlaufleisten: Immer" (oder Maus angeschlossen) | klassischer Scroller sichtbar, Inhalt nicht verschoben, Cards nicht abgeschnitten | nicht geprueft | 07.12.2026: Anleitung gegeben, kein Ergebnis gemeldet |
+| B5 | Tip Jar auf und zu (Support-Pille) | Pille gleich breit, Footer springt nicht | nicht geprueft | 07.12.2026: Support-Knopf oeffnet; Trinkgeld-Produkte erscheinen im Test-Build nicht (Bundle-ID `...audiorouternow.test`, Trinkgeld-Code seit 4.1 unveraendert). In TestFlight pruefen |
+| B6 | Groessere Systemschrift bzw. Bedienungshilfen Textgroesse | Footer zeigt eine Reihe, engere Reihe oder zwei Reihen, nie ueber den Rand | nicht geprueft | |
 
 ---
 
@@ -114,6 +118,10 @@ die Sollwerte (Kante 47, Breite 638) weichen um diese Randlinie ab.
 
 ## E. Hoerprobe CASE-004-B (Audio)
 
+Einordnung (Nachtrag 07.12.2026, abends): Diese Probe lief am Vormittag mit einem Build vor der
+W2-Absicherung und hat den CASE-004-B-Zweig wahrscheinlich nicht beruehrt (siehe E-neu). Sie ist
+kein Beleg fuer Build 13. Massgeblich ist Teil E-neu.
+
 07.12.2026, Entwickler-Mac, Paare Ch1-2 und Ch3-4 derselben Soundkarte, Systemlautstaerke 31 %
 (laut Screenshot). Aussage des Entwicklers woertlich: "mir ist bei der hörprobe nichts
 aufgefallen." Die Einzelschritte E1 bis E3 wurden nicht gemessen oder protokolliert.
@@ -136,9 +144,13 @@ in 4.1 und 4.1.1 gleich. Welche Konstellation es war, ist nicht festgehalten. De
 Zweig am Entwickler-Mac zu hoeren, ist ein Geraet mit Hauptregler und mehreren Paaren, hier die
 NI Audio 4 DJ (Kanaele 1/2 und 3/4).
 
+Stand 07.12.2026, abends: **nicht durchgefuehrt.** Detaillierte Schritte und Bestehenskriterium
+(E6, E7, E8 ok) in `16-uebergabe-naechste-session.md`, Schritt 1.
+
 Vorbereitung: laufende Test-App beenden (sie laeuft noch aus dem alten Build), dann
 "AudioRouterNow 4.1.1 TEST" vom Schreibtisch starten. Im Finder per "Informationen" pruefen:
-Version 4.1.1 (13). Leise beginnen.
+Version 4.1.1 (13). Leise beginnen. Vorher pruefen, dass beide NI-Geraete am USB-Bus sind
+(`16`, Schritt 0).
 
 | Nr. | Pruefung | Erwartung | Ergebnis | Notiz |
 |---|---|---|---|---|
@@ -156,7 +168,7 @@ Version 4.1.1 (13). Leise beginnen.
 
 | Feld | Eintrag |
 |---|---|
-| Gesamturteil (alle Zeilen ok?) | nein, nicht alle geprueft: Teil 0, A, B2 ok; D1 Abweichung ohne Regression; B1, B3 bis B6, C, D2, D3 offen; E nur Gesamtaussage |
+| Gesamturteil (alle Zeilen ok?) | nein, nicht alle geprueft: Teil 0, A, B2 ok; D1 Abweichung ohne Regression; B1, B3 bis B6, C, D2, D3 offen; E nur Gesamtaussage mit altem Build; E5 bis E11 (Build 13) offen |
 | Abweichungen (Nr., Beschreibung, Screenshot) | D1 (siehe dort) |
 | Vergleich Store-Version 4.1 (V1) durchgefuehrt? | ja, 07.12.2026, Verschiebung in 4.1 reproduziert, in 4.1.1 behoben |
 | Freigabe Push (Nutzerentscheid) | |

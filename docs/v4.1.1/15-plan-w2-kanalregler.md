@@ -126,3 +126,9 @@ Umgesetzt nach diesem Plan in `4b8d7e2` (Code und Tests), Build 13 in `a8dff91`,
 `29130cb`. Pruefung, Archiv und Test-App: `14-release-vorbereitung.md`, Abschnitt 9. Abweichung
 vom Plan: keine. Ergaenzt wurde nur `xcodegen generate`, damit die neue Testdatei auch im
 Xcode-Testlauf enthalten ist.
+
+Stand 07.12.2026, abends: Hoerprobe mit Build 13 (`11`, E5 bis E11) nicht durchgefuehrt. Risiko R1
+(vol²) ist nicht nur "etwas leiser": die App daempft linear mit `vol`, ein zusaetzlich in
+Hardware gedaempftes Paar liegt um 20·log10(vol) tiefer, ca. 10 dB bei 30 % und ca. 20 dB bei
+10 %. Weitere Restrisiken aus dem Audit (R-A bis R-F): `16-uebergabe-naechste-session.md` und
+`10-offene-punkte.md`, Abschnitt 2.

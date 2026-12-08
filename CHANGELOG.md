@@ -70,7 +70,7 @@
 ## [4.1.1 (13)], unreleased · _Mac App Store (macOS 14.4+)_
 
 > **Status: prepared, not yet uploaded or submitted.** Bug fix update. Version 4.1.1,
-> build 13 (build 12 was archived but never uploaded). The date is set when the
+> build 13 (build 12 was archived and is not used for this release). The date is set when the
 > update is live. Work record in [`docs/v4.1.1/`](docs/v4.1.1/).
 
 ### Fixed
@@ -91,7 +91,8 @@
   The app reads and sets channels 1 and 2 there. Pairs above 1&2 now get the system
   volume applied in software instead of none, and a mute on channel 1 silences every
   pair. When unsure, the app now attenuates: such a pair can end up quieter than
-  pair 1&2 (if the hardware also lowers it), but not louder. Covered by unit tests;
+  pair 1&2 (if the hardware also lowers it: about 10 dB at 30 % system volume,
+  about 20 dB at 10 %), but not louder. Covered by unit tests;
   no device of this kind was available for testing.
 
 - **On macOS Tahoe the panel content was shifted to the left.** The cards, buttons
@@ -127,8 +128,13 @@
 
 - On an interface with volume controls only per channel, the keyboard volume keys
   may move channels other than 1 and 2, depending on the device's preferred channel
-  layout. Pairs above 1&2 can then be quieter than pair 1&2. Details:
-  `docs/v4.1.1/10-offene-punkte.md`, section 2.
+  layout. Pairs above 1&2 can then be quieter than pair 1&2, by up to about 20 dB
+  at low system volume. Details: `docs/v4.1.1/10-offene-punkte.md`, section 2.
+- The volume control type of the default device is determined only when the
+  default device changes. If the device ID does not match during a rebuild, all
+  pairs of the default device get the software factor, which on a device with a
+  main volume control plays them at volume squared until the next rebuild
+  (quieter, never louder). Details: `docs/v4.1.1/16-uebergabe-naechste-session.md`.
 
 ## [4.1 (11)], 2026-11-26 · _Mac App Store (macOS 14.4+)_
 

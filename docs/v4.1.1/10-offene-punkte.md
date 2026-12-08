@@ -1,6 +1,7 @@
 # v4.1.1: Offene Punkte
 
-Stand: 2026-12-07, Nachtrag W2-Absicherung in Build 13 (vorher: Vergleich am Entwickler-Mac, 2026-12-06)
+Stand: 2026-12-07 (abends), Nachtrag W2-Absicherung in Build 13 und Restrisiken (vorher: Vergleich am Entwickler-Mac, 2026-12-06)
+Reihenfolge fuer die naechste Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
 Quellen: `04`, `05`, `08`, `09` (Audits), Pruefprotokoll der Historien-Bereinigung (ausserhalb des
 Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
@@ -8,14 +9,15 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
 | Nr. | Punkt | Status | Wer |
 |---|---|---|---|
-| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | erfolgt 07.12.2026 (Vergleich V1, Teil A, Hoerprobe ohne Auffaelligkeiten); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
+| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | UI teilweise erfolgt 07.12.2026 (Vergleich V1, Teil A); Hoerprobe vom Vormittag mit einem Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt; **Hoerprobe Build 13 offen** (`16`, Schritt 1); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
+| 1d | Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12.2026, 16:23, und 08.12.2026, 06:00) | offen, Vorgehen `16`, Schritt 0; Zusammenhang mit der App nicht belegt | Nutzer |
 | 1c | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung im App Store, keine Vorbedingung | Nutzer, danach UI-Melder |
 | 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | im Code abgesichert (Build 13, `4b8d7e2`), durch Unit-Tests belegt, am Geraet nicht geprueft (kein passendes Geraet vorhanden) | Entwickler (Hoerprobe E5 bis E11), Audio-Melder (TestFlight) |
 | 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
 | 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (13) angelegt, ohne Datum; Datum bei Veroeffentlichung | Release |
-| 10 | Upload, Einreichung (Archiv 4.1.1 (13) liegt vor, das Archiv mit Build 12 ist ueberholt) | offen, nur auf Anweisung | Nutzer |
+| 10 | Upload, Einreichung (Archiv 4.1.1 (13) "11.44" liegt vor, das Archiv mit Build 12 "10.53" ist ueberholt) | offen, nur auf Anweisung, erst nach bestandener Hoerprobe Build 13; ob Build 12 hochgeladen wurde, ist unbekannt (Entwickler wurde gebeten, es nicht zu tun) | Nutzer |
 | 7 | Aufraeumliste lokaler Altdaten | offen, erst nach Push | Nutzer |
 | 8 | Gepushte Altlasten | bekannt, nicht angefasst | Nutzer |
 | 9 | Nebenbefunde an den Device-Cards, vorgemerkt fuer 4.2 | festgehalten fuer 4.2, ausser Punkt d (englische Labels, in 4.1.1 umgesetzt) | Entwicklung (4.2) |
@@ -151,6 +153,25 @@ Was nicht absicherbar ist:
 - Der Zweig fuer Kanalregler ist nur durch Unit-Tests belegt. Am Entwickler-Mac hat kein Geraet
   nur Kanalregler (lesende Abfrage, `15`, Abschnitt 4).
 
+Groesse der doppelten Daempfung (am Code nachvollzogen): Die App multipliziert die Samples linear
+mit `vol`. Daempft die Hardware ein hoeheres Paar zusaetzlich, ist es um 20·log10(vol) leiser als
+Paar 1/2: ca. 10 dB bei 30 %, ca. 20 dB bei 10 % Systemlautstaerke, darunter mehr. Das ist
+dieselbe Groessenordnung wie der Fehler aus CASE-004-B selbst, nur auf Geraeten mit Kanalreglern
+und in der leisen Richtung.
+
+### Restrisiken Build 13 (Audit vom 07.12.2026, am Code nachvollzogen)
+
+| Nr. | Restrisiko | Fehlerrichtung |
+|---|---|---|
+| R-A | Dass Element 0 alle Kanaele regelt, ist ungemessen (Annahme aus CASE-004-B) | waere sie falsch: hoehere Paare ungedaempft (laut); Hoerprobe E6 prueft das |
+| R-B | Als Hauptregler zaehlt Element 0, sobald es vorhanden ist (`AudioObjectHasProperty` in `findVolumeElement`), Einstellbarkeit ungeprueft | wie R-A |
+| R-C | Die Reglerart wird nur beim Wechsel des Standardgeraets bestimmt (`VolumeTracker.updateDevice`), nicht bei jedem Neuaufbau | alter Zustand bleibt, falls ein Geraet seine Regler aendert |
+| R-D | Abweichende Geraete-ID beim Neuaufbau: alle Default-Paare bekommen `vol`, bei Hardware-Regler also `vol²` bis zum naechsten Neuaufbau | leise, Umfang wie CASE-004-B |
+| R-E | Aufrufstelle in `FanOutEngine` (Snapshot, ID-Vergleich, Kanalzahl) und das Lesen des Mute auf Kanal 1 sind ungetestet | ungeprueft |
+| R-F | Mute-Test schwach: `testMuteSilencesAllPairsInEveryMode` prueft nur `vol = 0` in `slotTargetSV` | ungeprueft |
+
+Fuer 4.2 im lokalen `BACKLOG.md` vorgemerkt (Abschnitt "Restrisiken W2 aus 4.1.1").
+
 ### Testplan
 
 Die Absicherung ist umgesetzt, ohne den TestFlight-Befund abzuwarten (Entscheidung des
@@ -174,8 +195,9 @@ Checkliste fuer den Tester:
 
 - Die Branches `fix/tahoe-ui-v4.1.1` und `release/4.1.1` sind lokal, `origin/main` steht auf `82999c3`.
   `release/4.1.1` enthaelt `fix/tahoe-ui-v4.1.1` vollstaendig.
-- Die Verifikation auf dem Entwickler-Mac (Abschnitt 1) ist erfolgt. Push nur auf Anweisung des
-  Nutzers. Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht moeglich und daher keine
+- Die UI-Verifikation auf dem Entwickler-Mac (Abschnitt 1) ist teilweise erfolgt, die Hoerprobe
+  Build 13 steht aus. Push nur auf Anweisung des Nutzers, nach der Freigabe durch Apple (`16`,
+  Schritt 6). Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht moeglich und daher keine
   Bedingung (Restrisiko siehe 1b).
 - Nur einzeln per Refspec, vorher als Probelauf:
   `git push --dry-run origin refs/heads/fix/tahoe-ui-v4.1.1:refs/heads/fix/tahoe-ui-v4.1.1`

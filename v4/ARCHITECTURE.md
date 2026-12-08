@@ -147,6 +147,16 @@ Zwei Punkte, die beim Ändern dieser Stelle zu kennen sind:
   [`docs/v4.1.1/15-plan-w2-kanalregler.md`](../docs/v4.1.1/15-plan-w2-kanalregler.md).
 - Mute wird auf Element 0 gelesen, ohne Element-0-Mute auf Kanal 1
   (`VolumeTracker.resolveMuteElement`).
+- Bekannte Restrisiken (Audit 4.1.1 Build 13, am Code nachvollzogen): Element 0
+  zählt als Hauptregler, sobald `AudioObjectHasProperty` es meldet
+  (`findVolumeElement`), Einstellbarkeit und Wirkung auf alle Kanäle sind ungeprüft;
+  die Reglerart wird nur beim Wechsel des Standardgeräts bestimmt
+  (`updateDevice`), nicht bei jedem Neuaufbau; weicht beim Neuaufbau die
+  Geräte-ID des Trackers ab, bekommen alle Default-Slots `vol`, auf einem Gerät
+  mit Hardware-Regler also `vol²` bis zum nächsten Neuaufbau (leise Richtung,
+  linear gerechnet 20·log10(vol), ca. 10 dB bei 30 %); Aufrufstelle und
+  Mute-Lesen auf Kanal 1 sind ohne eigene Tests. Liste:
+  [`docs/v4.1.1/16-uebergabe-naechste-session.md`](../docs/v4.1.1/16-uebergabe-naechste-session.md).
 - **Stummschaltung ist hier als `volumeScale == 0` codiert**, es gibt keinen
   eigenen Mute-Zustand. Deshalb enthält `effectiveVolume` einen ausdrücklichen
   Zweig dafür. Ohne ihn hinge die Stille auf dem Default-Gerät allein am

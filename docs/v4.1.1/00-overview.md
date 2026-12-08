@@ -10,14 +10,16 @@ Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 
 | Punkt | Stand |
 |---|---|
-| Fix CASE-004-B (Audio) | umgesetzt, committet; Hoerprobe am Entwickler-Mac (07.12.2026): laut Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert |
+| Fix CASE-004-B (Audio) | umgesetzt, committet; Hoerprobe am Vormittag des 07.12.2026: laut Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert, Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt (`15`, Abschnitt 4). **Hoerprobe Build 13 mit der NI Audio 4 DJ offen** (`16`, Schritt 1) |
+| W2 (Geraete nur mit Kanalreglern) | im Code abgesichert in Build 13 (`4b8d7e2`), Unit-Tests, am Geraet nicht geprueft; Restrisiken in `16` |
 | Fix Tahoe-UI (UI-Melder), Bug 1a, 2, Icon | umgesetzt, committet; am Entwickler-Mac sichtbar behoben (Waveform bis an beide Raender, Titel lesbar), weitere Zustaende offen |
 | Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet; am 07.12.2026 auf dem Entwickler-Mac reproduziert (Store 4.1: Cards-Rand 9/47 px) und behoben (4.1.1: 28/28 px); Mac des UI-Melders ungeprueft |
 | Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), darauf `release/4.1.1` mit 4.1.1 (13); lokal, nicht gepusht |
-| Tests am Commit-Stand | 81 swift-testing plus 133 XCTest gruen, `xcodebuild build` ohne Signierung gruen |
+| Tests am Commit-Stand | Build 13 (`29130cb`): 81 swift-testing plus 155 XCTest gruen, `xcodebuild test` 236 Tests; vorher (`b85c87d`) 81 plus 133 |
+| Archiv | "AudioRouterNow4 07-12-2026, 11.44", 4.1.1 (13), massgeblich; "10.53" (Build 12) ueberholt. Nicht hochgeladen; ob Build 12 hochgeladen wurde, ist unbekannt |
 | Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
 | Push | nur auf Anweisung des Nutzers (Verifikation auf dem Entwickler-Mac erfolgt); der UI-Melder kann erst nach Veroeffentlichung pruefen |
-| Offene Punkte | [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
+| Offene Punkte | Erstes To-do: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md); alle Punkte: [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
 
 v4.1.1 ist ein reines Bugfix-Update ohne neue Features.
 
@@ -53,7 +55,8 @@ konstant, per Test belegt, am Geraet ungeprueft).
 **Tests:** 60 swift-testing + 133 XCTest zum Zeitpunkt des Fixes (+6 neue Tests in
 `VolumeScalingTests.swift`).
 **Feedback-Akte:** `feedback/CASE-004-B_*.md` (lokal, gitignoriert)
-**Offen:** W2 (Geraete nur mit Kanalreglern), siehe `10-offene-punkte.md`.
+**Nachtrag:** W2 (Geraete nur mit Kanalreglern) in Build 13 abgesichert (`4b8d7e2`, Plan `15`),
+siehe `10-offene-punkte.md`, Abschnitt 2. Hoerprobe Build 13 offen.
 
 ---
 
@@ -114,17 +117,20 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
       (07.12.2026). Weitere Zustaende (B, C, D) nicht geprueft, siehe `11-geraetetest-checkliste.md`.
       Der UI-Melder ist kein Beta-Tester und kann erst nach Veroeffentlichung pruefen.
 - [x] Store-Version 4.1 auf dem Entwickler-Mac zum Vergleich geoeffnet (Teil 0, V1, 07.12.2026)
-- [x] Hoerprobe CASE-004-B auf dem Entwickler-Mac (Ch1-2 und Ch3-4, Systemlautstaerke 31 %): laut
-      Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert
+- [x] Hoerprobe am Vormittag (Ch1-2 und Ch3-4, Systemlautstaerke 31 %): laut Entwickler keine
+      Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert. Ueberholt als Beleg fuer
+      CASE-004-B: Build vor der W2-Absicherung, Zweig wahrscheinlich nicht beruehrt
 - [ ] Push des Branches (nur auf Anweisung, einzeln per Refspec)
 - [x] `release/4.1.1` vom bereinigten Stand angelegt (07.12.2026, enthaelt beide Fix-Branches)
-- [x] Build-Nummer 11 auf 12, Version 4.1.1 (`76003b7`)
-- [x] CHANGELOG-Abschnitt 4.1.1 (12) ohne Datum, RELEASE_NOTES-Abschnitt 4.1.1 angelegt (`8316a52`)
-- [x] Archiv gebaut, Preflight ohne Abbruch (07.12.2026, `14-release-vorbereitung.md`)
+- [x] Build-Nummer 11 auf 12, Version 4.1.1 (`76003b7`) (ueberholt durch Build 13)
+- [x] CHANGELOG-Abschnitt 4.1.1 (12) ohne Datum, RELEASE_NOTES-Abschnitt 4.1.1 angelegt (`8316a52`, seit `29130cb` auf Build 13)
+- [x] Archiv Build 12 gebaut, Preflight ohne Abbruch (07.12.2026, `14-release-vorbereitung.md`) (ueberholt)
 - [x] W2 im Code abgesichert, Build 12 auf 13, neues Archiv 4.1.1 (13) (07.12.2026, `15-plan-w2-kanalregler.md`)
-- [ ] Hoerprobe Build 13 (`11`, E5 bis E11)
+- [ ] Komplete Audio 6 MK2 wieder am USB-Bus (`16`, Schritt 0)
+- [ ] Hoerprobe Build 13 (`11`, E5 bis E11; `16`, Schritt 1)
+- [ ] Anmeldeobjekte pruefen (`16`, Schritt 3)
 - [ ] CHANGELOG datieren (erst bei Veroeffentlichung)
-- [ ] Upload, TestFlight, Einreichung App Store Connect
+- [ ] Upload Archiv 11.44 (Build 13), TestFlight (Trinkgelder, Audio-Melder), Einreichung App Store Connect
 - [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B)
 - [ ] Nach Veroeffentlichung: beim UI-Melder nachfragen, ob die Darstellung auf seinem Mac stimmt
       (erst dann ist Bug 1b auf seinem Geraet bestaetigt)
