@@ -1,6 +1,6 @@
 # v4.1.1: Geraetetest-Checkliste
 
-Stand: 2026-12-07 (abends)
+Stand: 2026-12-08 (abends)
 Gegenstand: Branch `fix/tahoe-ui-v4.1.1` ab Commit `7ea5075` (Footer-Fix) inkl. CASE-004-B; fuer
 Teil E-neu der Test-Build 4.1.1 (13) von `release/4.1.1`.
 Ablauf und Reihenfolge der naechsten Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
@@ -144,7 +144,12 @@ in 4.1 und 4.1.1 gleich. Welche Konstellation es war, ist nicht festgehalten. De
 Zweig am Entwickler-Mac zu hoeren, ist ein Geraet mit Hauptregler und mehreren Paaren, hier die
 NI Audio 4 DJ (Kanaele 1/2 und 3/4).
 
-Stand 07.12.2026, abends: **nicht durchgefuehrt.** Detaillierte Schritte und Bestehenskriterium
+Stand 08.12.2026: **Bestehenskriterium erfuellt (E6, E7, E8).** Zwei Runden mit 4.1.1 (13).
+Runde 1 (ab 18:03) zaehlt nicht als Beleg fuer den Zweig: Systemausgabe wahrscheinlich die
+MacBook-Lautsprecher. Runde 2: Routing neu gestartet 18:07:32, um 18:08 NI Audio 4 DJ als
+Systemausgabe abgefragt, kein Wechsel im Log; gespeicherte Ausgaben: Komplete Audio 6 und
+Audio 4 DJ, je Ch1-2 und Ch3-4. Aussage des Entwicklers woertlich: "getestet scheint zu
+funktionieren". Detaillierte Schritte und Bestehenskriterium
 (E6, E7, E8 ok) in `16-uebergabe-naechste-session.md`, Schritt 1.
 
 Vorbereitung: laufende Test-App beenden (sie laeuft noch aus dem alten Build), dann
@@ -154,13 +159,13 @@ Version 4.1.1 (13). Leise beginnen. Vorher pruefen, dass beide NI-Geraete am USB
 
 | Nr. | Pruefung | Erwartung | Ergebnis | Notiz |
 |---|---|---|---|---|
-| E5 | Komplete Audio 6 als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, App-Regler ca. 30 % | beide Paare gleich laut wie mit Build 12 (Software-Modus, durch den Fix unveraendert) | | |
-| E6 | NI Audio 4 DJ als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, Systemlautstaerke ca. 30 % | beide Paare gleich laut, Ch3-4 nicht deutlich leiser (prueft CASE-004-B und die Annahme "Element 0 wirkt auf alle Kanaele") | | |
-| E7 | wie E6, Lautstaerketasten mehrmals auf und ab | beide Paare folgen gleichmaessig | | |
-| E8 | wie E6, Stummtaste | beide Paare still | | |
-| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton | | |
-| E10 | waehrend des Routings Systemausgabe von der NI Audio 4 DJ auf die Komplete Audio 6 wechseln | kein Sprung nach oben auf irgendeinem Paar | | |
-| E11 | Log-Gegenprobe: `/usr/bin/log show --last 10m --predicate 'subsystem == "com.mauriciomorkun.audiorouternow"' --info --debug \| grep -E "volumeControl\|W2:"` | NI Audio 4 DJ: `main`; Komplete Audio 6: `software` | | Debug-Meldungen erscheinen nur, wenn das System sie aufzeichnet; `volumeControl=` ist eine normale Meldung |
+| E5 | Komplete Audio 6 als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, App-Regler ca. 30 % | beide Paare gleich laut wie mit Build 12 (Software-Modus, durch den Fix unveraendert) | nicht belegt | Runde 1: Gesamtaussage "funktioniert"; Log ohne `software`-Eintrag, Komplete 6 als Systemausgabe nicht nachweisbar |
+| E6 | NI Audio 4 DJ als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, Systemlautstaerke ca. 30 % | beide Paare gleich laut, Ch3-4 nicht deutlich leiser (prueft CASE-004-B und die Annahme "Element 0 wirkt auf alle Kanaele") | ok (08.12.2026) | Runde 2, Aussage des Entwicklers, nicht gemessen; Systemlautstaerke nicht festgehalten |
+| E7 | wie E6, Lautstaerketasten mehrmals auf und ab | beide Paare folgen gleichmaessig | ok (08.12.2026) | wie E6 |
+| E8 | wie E6, Stummtaste | beide Paare still | ok (08.12.2026) | wie E6 |
+| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton | nicht belegt | nur Runde 1, Systemausgabe dabei wahrscheinlich nicht die Audio 4 DJ |
+| E10 | waehrend des Routings Systemausgabe von der NI Audio 4 DJ auf die Komplete Audio 6 wechseln | kein Sprung nach oben auf irgendeinem Paar | nicht belegt | kein Geraetewechsel im Log; "Lock" war an und haette ihn abgefangen, dafuer Lock vorher ausschalten |
+| E11 | Log-Gegenprobe: `/usr/bin/log show --last 10m --predicate 'subsystem == "com.mauriciomorkun.audiorouternow"' --info --debug \| grep -E "volumeControl\|W2:"` | NI Audio 4 DJ: `main`; Komplete Audio 6: `software` | teilweise (08.12.2026) | `volumeControl=main muteElement=0` um 18:07:32; kein `software`-Eintrag. Der Eintrag nennt kein Geraet (MacBook-Lautsprecher melden ebenfalls `main`) |
 
 ---
 
@@ -168,7 +173,7 @@ Version 4.1.1 (13). Leise beginnen. Vorher pruefen, dass beide NI-Geraete am USB
 
 | Feld | Eintrag |
 |---|---|
-| Gesamturteil (alle Zeilen ok?) | nein, nicht alle geprueft: Teil 0, A, B2 ok; D1 Abweichung ohne Regression; B1, B3 bis B6, C, D2, D3 offen; E nur Gesamtaussage mit altem Build; E5 bis E11 (Build 13) offen |
+| Gesamturteil (alle Zeilen ok?) | nein, nicht alle geprueft: Teil 0, A, B2 ok; D1 Abweichung ohne Regression; B1, B3 bis B6, C, D2, D3 offen; E nur Gesamtaussage mit altem Build; Build 13 (08.12.2026): E6 bis E8 ok, E11 teilweise, E5, E9, E10 nicht belegt |
 | Abweichungen (Nr., Beschreibung, Screenshot) | D1 (siehe dort) |
 | Vergleich Store-Version 4.1 (V1) durchgefuehrt? | ja, 07.12.2026, Verschiebung in 4.1 reproduziert, in 4.1.1 behoben |
 | Freigabe Push (Nutzerentscheid) | |
