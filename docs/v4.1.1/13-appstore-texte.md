@@ -1,18 +1,40 @@
-# v4.1.1: Texte fuer App Store Connect (Vorschlag)
+# v4.1.1: Texte fuer App Store Connect (endgueltige Fassung)
 
-Stand: 2026-12-07, ueberarbeitet fuer Build 13 (vorher Build 12). Vorschlag, vom Entwickler vor
-dem Eintragen zu pruefen. Nur belegte Aussagen, keine Namen, keine Superlative. W2 ist in Build 13
-im Code abgesichert (`15-plan-w2-kanalregler.md`) und wird vorsichtig erwaehnt. Die Aussage zum
-kurzen lauten Ton ist abgeschwaecht: belegt ist die beseitigte Ursache (Unit-Tests), nicht die
-Wirkung am Geraet. Quellen: `CHANGELOG.md` und `RELEASE_NOTES.md` (Abschnitt 4.1.1),
-`10-offene-punkte.md`, Abschnitte 1a und 2.
+Stand: 2026-12-09. Endgueltige Fassung fuer Version 4.1.1 (Build 13), vom Entwickler vor dem
+Eintragen zu lesen. Nur belegte Aussagen, keine Namen, keine Superlative.
 
-Nachtrag 07.12.2026 (abends): Texte geprueft, keine Aenderung noetig. "What's New" sagt nur
-"turns a pair down rather than up" und nennt kein Ausmass; die verharmlosende Angabe "a little
-quieter" stand nur in `RELEASE_NOTES.md` und ist dort korrigiert. Eintragen erst nach bestandener
-Hoerprobe Build 13 (`16`, Schritt 1). Die Aussage "Two channel pairs on one interface play at the
-same level again" beruht fuer Geraete mit Hauptregler auf der Annahme R-A (`16`); faellt E6
-negativ aus, ist sie zu streichen.
+Lage am 09.12.2026:
+
+- Hoerprobe Build 13 erledigt (08.12.2026): E6, E7, E8 ok, Aussage des Entwicklers, nicht
+  gemessen, nur am NI Audio 4 DJ (Geraet mit Hauptregler). E5, E9, E10 nicht belegt
+  (`11-geraetetest-checkliste.md`, Teil E).
+- Build 13 ist zu App Store Connect hochgeladen (08.12.2026) und steht in einer externen
+  TestFlight-Gruppe auf "Waiting for Review" (Beta-Pruefung).
+- Die Version 4.1.1 fuer die App-Store-Pruefung (App Review) ist **noch nicht angelegt und nicht
+  eingereicht**. Beta-Pruefung und App Review sind getrennte Vorgaenge. Ob sofort oder erst nach
+  der Rueckmeldung des Audio-Melders eingereicht wird, entscheidet der Entwickler (bisherige
+  Empfehlung: nach der Rueckmeldung, Release manuell).
+
+Quellen: `CHANGELOG.md` und `RELEASE_NOTES.md` (Abschnitt 4.1.1), `10-offene-punkte.md`
+(Abschnitte 1a und 2), `11` (Teil E), `15`, `16` (Restrisiken R-A bis R-F), Code
+`v4/AudioRouterKit/Sources/AudioRouterKit/FanOutEngine.swift` (`computeSlotAppliesVol`,
+`effectiveVolume`, Aufrufstelle von `defaultVolumeControlSnapshot`) und `VolumeTracker.swift`
+(`resolveVolumeControl`, `resolveMuteElement`, `readEffectiveVolume`), verglichen mit Tag `v4.1`.
+
+## 0. Aenderungen gegenueber der Fassung vom 07.12.2026 (Audit)
+
+| Stelle | Vorher | Jetzt | Beleg |
+|---|---|---|---|
+| What's New, Absatz 2, erster Satz | "Two channel pairs on one interface play at the same level again." | gestrichen | Gleicher Pegel ist nicht gemessen, nur an einem Geraet gehoert (E6). Bei Geraeten mit Kanalreglern kann ein hoeheres Paar laut CHANGELOG ("Known limits") bis ca. 20 dB leiser sein |
+| What's New, Absatz 2 | "with its own volume control" | "with a main volume control", Mechanismus statt Wirkung | Der CASE-004-B-Fix greift nur im Fall `.main` (`computeSlotAppliesVol`) |
+| What's New, Spike-Satz | "The cause ... has been addressed as well." | "This also removes a cause we found for ..." | CHANGELOG: "removes the cause found ... (covered by unit tests; not confirmed on a device)"; E9 nicht belegt |
+| What's New, Absatz 3 | "pairs above 1&2 now follow the system volume" | ersetzt durch Mute- und Vorsichts-Satz | Irrefuehrend gegen die Store-Version 4.1: dort bekamen hoehere Paare schon `vol` in Software (Tag `v4.1`: Faktor 1.0 nur fuer `uid == default && channelOffset == 0`). Neu gegenueber 4.1 ist das Lesen des Mute auf Kanal 1 (`resolveMuteElement`) und die Daempfung in unklaren Faellen |
+| What's New, Absatz 3 | Vorsichts-Satz ohne Geltungsbereich | auf Geraete mit Kanalreglern begrenzt | Beim Hauptregler beruht Faktor 1.0 auf der Annahme R-A und wird nicht vorsichtig entschieden (R-B), dort waere "in doubt ... down" nicht belegt |
+| What's New, Tahoe-Absatz | "centred again" | "centred" | Auf Tahoe war das Panel in 4.1 verschoben, ein frueherer zentrierter Zustand auf Tahoe ist nicht belegt |
+| Review-Notiz, Punkt 1 | ohne Mute | Mute auf Kanal 1 ergaenzt | `readEffectiveVolume`, `effectiveVolume` |
+
+Gegenueber 4.1 (`docs/v4.1/06-appstore-texts.md`) aendert sich nur "What's New", die Review-Notiz
+und "What to Test". Promotional Text, Description, Keywords und Screenshots bleiben (Abschnitt 5).
 
 ## 1. "What's New" (Versionshinweise, max. 4000 Zeichen)
 
@@ -21,19 +43,18 @@ negativ aus, ist sie zu streichen.
 This update fixes a volume problem with multi-channel interfaces and a layout
 problem on macOS Tahoe.
 
-Two channel pairs on one interface play at the same level again. When you route
-to two pairs of the same interface (for example outputs 1&2 and 5&6) and that
-interface is your sound output with its own volume control, the second pair is no
-longer turned down twice. The cause of a short burst of louder sound when adding
-or removing a pair has been addressed as well.
+When you route to two pairs of the same interface (for example outputs 1&2 and
+5&6) and that interface is your sound output with a main volume control, the
+second pair was turned down twice and could sound much quieter. It now follows
+the interface's volume control once, like the first pair. This also removes a
+cause we found for a short burst of louder sound when adding or removing such a
+pair.
 
-On interfaces that only have a volume control per channel, pairs above 1&2 now
-follow the system volume, and muting silences every pair. When in doubt the app
-turns a pair down rather than up.
+On interfaces that only have a volume control per channel, muting now silences
+every pair. In unclear cases the app turns a pair down rather than up.
 
-The panel is centred again on macOS Tahoe. The content no longer sits closer to
-the left edge, the waveform reaches both edges, and the header title stays
-readable.
+The panel content is centred on macOS Tahoe. It no longer sits closer to the
+left edge, the waveform reaches both edges, and the header title stays readable.
 
 The device cards now show "Latency" and "Buffer" in English.
 
@@ -44,6 +65,20 @@ open the app and check "Launch at Login" in the footer to re-enable it.
 ---
 
 Laenge: rund 1100 Zeichen, weit unter 4000.
+
+Belege je Satz:
+
+| Satz | Beleg | Einordnung |
+|---|---|---|
+| "fixes a volume problem ... and a layout problem on macOS Tahoe" | CHANGELOG, Fixed | belegt |
+| "second pair was turned down twice and could sound much quieter" | CHANGELOG ("up to about 20 dB quieter at low system volume"), Tag `v4.1`: hoeheres Paar des Standardgeraets bekam `vol` zusaetzlich zum Hauptregler | belegt (Code, Rechnung) |
+| "It now follows the interface's volume control once, like the first pair." | `computeSlotAppliesVol`, Fall `.main`: alle Paare des Standardgeraets Faktor 1.0; Unit-Tests; E6 bis E8 am NI Audio 4 DJ gehoert | Code belegt; Wirkung auf alle Kanaele beruht auf R-A, an einem Geraet gehoert, nicht gemessen |
+| "removes a cause we found for a short burst of louder sound" | CHANGELOG ("removes the cause found ... not confirmed on a device") | abgeschwaecht: "a cause we found", keine Zusage zur Wirkung |
+| "muting now silences every pair" (Kanalregler) | `resolveMuteElement` liest Mute auf Kanal 1, wenn Element 0 fehlt; Kanal-Mute wird als `vol = 0` codiert, `effectiveVolume` gibt dann fuer jedes Paar 0. In 4.1 wurde Mute nur auf Element 0 gelesen | Code belegt; Testabdeckung schwach (R-E, R-F); kein solches Geraet getestet |
+| "In unclear cases the app turns a pair down rather than up" (Kanalregler) | `computeSlotAppliesVol`, Fall `.channels`: unbekannte oder ungeregelte Kanaele ergeben `vol`; Geraete-ID passt nicht: `.channels([])`, also `vol` fuer alle Paare | Code belegt, Unit-Tests |
+| Tahoe-Absatz | CHANGELOG: 28/28 px gemessen auf macOS 26.7.3 (4.1: 9/47 px), Wellenform volle Breite gemessen, Titel in fester heller Farbe | belegt fuer Standard-Textgroesse; engere und zweireihige Fussleiste nur Unit-Tests |
+| "Latency" und "Buffer" | CHANGELOG | belegt |
+| Launch-at-Login-Hinweis | `EngineController.hasValidLaunchAtLoginConsent` (Zustimmung je Build-Nummer) | belegt |
 
 ## 2. Review-Notiz (nicht oeffentlich, fuer den Reviewer)
 
@@ -57,8 +92,9 @@ entitlements.
    volume twice. With a main volume control, every pair of the system output
    device now follows the device's hardware volume once. On devices with volume
    controls per channel only, pairs that the hardware does not provably control
-   get the system volume in software. Test coverage in VolumeScalingTests.swift
-   and VolumeControlChannelsTests.swift.
+   get the system volume in software, and a mute on channel 1 now silences every
+   pair. Test coverage in VolumeScalingTests.swift and
+   VolumeControlChannelsTests.swift.
 
 2. Layout on macOS Tahoe: the footer requested more width than the 320 pt panel,
    which shifted the panel content to the left. The panel width is fixed and the
@@ -86,14 +122,75 @@ Contact: dev@mauriciomorkun.com
 
 ---
 
-## 3. Weitere Felder
+Belege: Punkt 1 wie Abschnitt 1; Testdateien vorhanden unter `v4/AudioRouterKit/Tests/`. Punkt 2:
+CHANGELOG (Tahoe-Absatz), `PanelLayoutTests.swift`. Launch at Login: Mechanismus seit Build 7
+(Commit `b0d42fc`), in 4.0.1 (Build 10) und 4.1 (Build 11) freigegeben.
 
-- Promotional Text, Description, Screenshots, Keywords: fuer 4.1.1 keine Aenderung noetig. Die
+## 3. "What to Test" (TestFlight, Build 13)
+
+In App Store Connect unter TestFlight, Build 13, Feld "What to Test" (Test-Informationen). Gilt
+nur fuer Tester, nicht fuer den Store.
+
+---
+
+This build fixes the volume of a second channel pair on the same multi-channel
+interface. Please set the interface as your sound output, route two of its pairs
+(for example 1&2 and 3&4) and compare them at about 20 %, 50 % and 100 % system
+volume, with the volume keys and with the mute key. On macOS Tahoe, please also
+check that the panel content is centred. If something is off, use the bug report
+button in the app and mention your interface model.
+
+---
+
+Belege: Pruefschritte aus `10-offene-punkte.md`, Abschnitt 2, "Testplan"; Bug-Report-Knopf seit
+4.0.1. Laeuft die Beta-Pruefung schon mit einem anderen Text, reicht es, diesen Text vor dem
+Einladen des Testers einzutragen.
+
+## 4. Klickfolge in App Store Connect (Version 4.1.1 anlegen und einreichen)
+
+Vom Entwickler auszufuehren. Beschriftungen nach dem Stand der 4.1-Einreichung, koennen leicht
+abweichen.
+
+1. App Store Connect, "Apps", AudioRouterNow.
+2. Reiter "Distribution". Links unter "macOS App" das Plus-Zeichen neben der Plattform (bzw.
+   "Version oder Plattform hinzufuegen"), Versionsnummer **4.1.1** eingeben, anlegen.
+3. Seite der Version 4.1.1 oeffnen:
+   - "What's New in This Version": Text aus Abschnitt 1.
+   - Promotional Text, Description, Keywords, Screenshots, Support- und Marketing-URL: nicht
+     aendern (werden aus 4.1 uebernommen, kurz pruefen, dass sie dastehen).
+4. Abschnitt "Build": "Add Build" bzw. Plus, **Build 13** waehlen. Steht dort auch ein Build 12:
+   nicht waehlen. Die laufende TestFlight-Beta-Pruefung hindert die Auswahl nicht.
+5. "App Review Information": Notes mit dem Text aus Abschnitt 2 ersetzen, Kontaktdaten pruefen,
+   "Sign-in required" aus (die App hat kein Konto).
+6. "Version Release": **"Manually release this version"**.
+7. Oben rechts "Save". Damit ist nichts eingereicht.
+8. Erst nach den Pruefpunkten unten: "Add for Review", dann in der Review-Uebersicht
+   "Submit to App Review" bzw. "Submit for Review".
+
+Vor dem Einreichen (Schritt 8) pruefen:
+
+- [ ] Entscheidung getroffen: jetzt einreichen oder erst nach der Rueckmeldung des Audio-Melders.
+      Wird nach einer Einreichung ein Fehler gefunden, braucht es Build 14 und eine neue Pruefung;
+      das manuelle Release verhindert nur, dass ein freigegebener Build ungewollt live geht.
+- [ ] Ausgewaehlt ist Build **13**, Versionsnummer **4.1.1**.
+- [ ] Release-Modus "Manually release this version".
+- [ ] Texte eingetragen ohne langen Gedankenstrich und ohne Doppelbindestrich als Ersatz.
+- [ ] Altersfreigabe-Bereich **nicht oeffnen** (Pflicht erst ab 15.01.2027, `.claude/CLAUDE.md`).
+      Verlangt App Store Connect die Altersfreigabe als Bedingung fuer die Einreichung, dort
+      anhalten und neu entscheiden.
+- [ ] Export-Compliance: sollte entfallen (`ITSAppUsesNonExemptEncryption` in
+      `v4/AudioRouterNow4/Info.plist`). Fragt das Portal trotzdem, wie bei 4.1 beantworten.
+- [ ] Moeglichst vorher in TestFlight (Build 13): Trinkgelder erscheinen mit Preis (`16`, Schritt 5).
+- [ ] Offene Layout-Punkte bewertet (B4 Bildlaufleisten "Immer", B6 groessere Schrift, B3 lange
+      Liste, `16`, Schritt 2) und Anmeldeobjekte geprueft (`16`, Schritt 3).
+
+## 5. Weitere Felder
+
+- Promotional Text, Description, Keywords, Screenshots: fuer 4.1.1 keine Aenderung noetig. Die
   Screenshots zeigen die 4.1-Oberflaeche, die sich durch 4.1.1 nur in der Zentrierung und den
   zwei Kartenbeschriftungen unterscheidet (Annahme: kein Grund fuer neue Bilder; Entscheidung
-  beim Entwickler).
+  beim Entwickler). ASO-Aenderungen (Subtitle, Keywords) gehoeren nicht in dieses Update.
 - Release: "Manually release this version" wie bei 4.1 (Empfehlung, Entscheidung beim
   Entwickler).
-- Export-Compliance: `ITSAppUsesNonExemptEncryption` steht weiter in `v4/AudioRouterNow4/Info.plist`,
-  die Frage sollte entfallen (Stand wie 4.1).
+- Export-Compliance: siehe Pruefliste in Abschnitt 4.
 - Kontaktadresse in der Review-Notiz wie in `docs/v4.1/06-appstore-texts.md`, Abschnitt 2.
