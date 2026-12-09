@@ -156,7 +156,7 @@ commit, so the claim and its evidence sit together in the history.
 ## AudioRouterNow 4.1.1 (Build 13), not yet released
 _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 
-> **Status: prepared, not yet uploaded or submitted.** The work record is in [`docs/v4.1.1/`](docs/v4.1.1/).
+> **Status: uploaded 2026-12-08, not yet submitted for App Review.** The work record is in [`docs/v4.1.1/`](docs/v4.1.1/).
 
 ### For Everyone
 
@@ -172,7 +172,8 @@ a pair is removed as well; this has not yet been confirmed on a device.
 #### Safer volume on interfaces without a main volume control
 
 Some interfaces only have a volume control per channel. On those, pairs above
-1&2 now follow the system volume in software, and muting silences every pair.
+1&2 keep following the system volume in software, and a mute on channel 1 now
+silences every pair.
 When in doubt the app turns a pair down rather than up. If the interface also
 lowers such a pair in hardware, it can be clearly quieter than pair 1&2: about
 10 dB at 30 % system volume and about 20 dB at 10 %. It is never louder.

@@ -69,7 +69,7 @@
 
 ## [4.1.1 (13)], unreleased · _Mac App Store (macOS 14.4+)_
 
-> **Status: prepared, not yet uploaded or submitted.** Bug fix update. Version 4.1.1,
+> **Status: uploaded 2026-12-08, not yet submitted for App Review.** Bug fix update. Version 4.1.1,
 > build 13 (build 12 was archived and is not used for this release). The date is set when the
 > update is live. Work record in [`docs/v4.1.1/`](docs/v4.1.1/).
 
@@ -88,8 +88,8 @@
 
 - **Interfaces with volume controls only per channel no longer risk full volume on
   higher pairs.** Some interfaces have no main volume control, only one per channel.
-  The app reads and sets channels 1 and 2 there. Pairs above 1&2 now get the system
-  volume applied in software instead of none, and a mute on channel 1 silences every
+  The app reads and sets channels 1 and 2 there. Pairs above 1&2 keep getting the
+  system volume applied in software, and a mute on channel 1 now silences every
   pair. When unsure, the app now attenuates: such a pair can end up quieter than
   pair 1&2 (if the hardware also lowers it: about 10 dB at 30 % system volume,
   about 20 dB at 10 %), but not louder. Covered by unit tests;
