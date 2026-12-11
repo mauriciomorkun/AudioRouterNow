@@ -1,6 +1,14 @@
 # v4.1.1: Geraetetest-Checkliste
 
-Stand: 2026-12-08 (abends)
+Stand: 2026-12-11 (Nachtrag Weg A; Ergebnisse vom 08.12.2026 abends unveraendert)
+
+Nachtrag 11.12.2026: Build 13 wurde am 08.12.2026 hochgeladen. Der Audio-Melder meldete am 11.12.2026
+zu Build 13 eine unveraenderte Absenkung und einen kurzen Ruecksprung auf den Originalpegel beim
+Hinzufuegen oder Entfernen eines Paars. Nach `17-analyse-feedback-2-und-plan.md` (Abschnitt 2.3) ist
+dieser Ruecksprung die Luecke beim Neuaufbau, in der macOS das Originalsignal wieder direkt ans Geraet
+schickt; Build 13 behebt sie nicht. Das Soll von E9 ("kein kurzer lauter Ton") ist deshalb mit Build 13
+nicht zu erwarten, sobald der App-Pfad leiser ist als das Original. Entscheidung Weg A (4.1.1 mit
+Build 13, Fix als 4.1.2 vorgesehen): `13-appstore-texte.md`, `docs/v4.1.2/README.md`.
 Gegenstand: Branch `fix/tahoe-ui-v4.1.1` ab Commit `7ea5075` (Footer-Fix) inkl. CASE-004-B; fuer
 Teil E-neu der Test-Build 4.1.1 (13) von `release/4.1.1`.
 Ablauf und Reihenfolge der naechsten Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
@@ -163,7 +171,7 @@ Version 4.1.1 (13). Leise beginnen. Vorher pruefen, dass beide NI-Geraete am USB
 | E6 | NI Audio 4 DJ als Systemausgabe, Paare Ch1-2 und Ch3-4 aktiv, Systemlautstaerke ca. 30 % | beide Paare gleich laut, Ch3-4 nicht deutlich leiser (prueft CASE-004-B und die Annahme "Element 0 wirkt auf alle Kanaele") | ok (08.12.2026) | Runde 2, Aussage des Entwicklers, nicht gemessen; Systemlautstaerke nicht festgehalten |
 | E7 | wie E6, Lautstaerketasten mehrmals auf und ab | beide Paare folgen gleichmaessig | ok (08.12.2026) | wie E6 |
 | E8 | wie E6, Stummtaste | beide Paare still | ok (08.12.2026) | wie E6 |
-| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton | nicht belegt | nur Runde 1, Systemausgabe dabei wahrscheinlich nicht die Audio 4 DJ |
+| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton | nicht belegt | nur Runde 1, Systemausgabe dabei wahrscheinlich nicht die Audio 4 DJ. Nachtrag 11.12.2026: mit Build 13 nicht zu erwarten (Luecke beim Neuaufbau, `17`, Abschnitt 2.3), Pruefung fuer 4.1.2 als Messung M3 |
 | E10 | waehrend des Routings Systemausgabe von der NI Audio 4 DJ auf die Komplete Audio 6 wechseln | kein Sprung nach oben auf irgendeinem Paar | nicht belegt | kein Geraetewechsel im Log; "Lock" war an und haette ihn abgefangen, dafuer Lock vorher ausschalten |
 | E11 | Log-Gegenprobe: `/usr/bin/log show --last 10m --predicate 'subsystem == "com.mauriciomorkun.audiorouternow"' --info --debug \| grep -E "volumeControl\|W2:"` | NI Audio 4 DJ: `main`; Komplete Audio 6: `software` | teilweise (08.12.2026) | `volumeControl=main muteElement=0` um 18:07:32; kein `software`-Eintrag. Der Eintrag nennt kein Geraet (MacBook-Lautsprecher melden ebenfalls `main`) |
 

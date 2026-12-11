@@ -1,24 +1,60 @@
 # v4.1.1: Uebergabe an die naechste Session
 
-Stand: 2026-12-08, 06:00 Uhr (erstellt am 07.12.2026, ca. 16:30 Uhr; seitdem keine neuen
-Testergebnisse des Entwicklers)
+Stand: 2026-12-11 (Weg A beschlossen). Fruehere Fassungen: 07.12.2026, 08.12.2026.
 Branch: `release/4.1.1` (lokal, nicht gepusht, kein Tag), Code-Stand unveraendert seit `29130cb`
 (Archiv Build 13), danach nur Doku-Commits.
-Zweck: Diese Datei ist das **erste To-do der naechsten Session**. Sie in der angegebenen
-Reihenfolge abarbeiten. Vorab pruefen: `git branch --show-current` zeigt `release/4.1.1`. Ergebnisse in `11-geraetetest-checkliste.md` eintragen.
+Zweck: Diese Datei ist das **erste To-do der naechsten Session**. Vorab pruefen:
+`git branch --show-current` zeigt `release/4.1.1`.
 
 ---
 
-## Stand, am 07.12.2026 nachgeprueft
+## Aktueller Stand (11.12.2026)
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| Hoerprobe Build 13 | E6, E7, E8 ok (08.12.2026, Aussage des Entwicklers, nicht gemessen, NI Audio 4 DJ als Systemausgabe); E5, E9, E10 nicht belegt | `11`, Teil E-neu |
+| Upload Build 13 | erledigt 08.12.2026, 20:19 Uhr; TestFlight-Beta-Pruefung lief | `.claude/CLAUDE.md`, Eintrag in `LAUNCH_EXECUTION.md` (beide lokal) |
+| Rueckmeldung Audio-Melder zu Build 13 | 11.12.2026: Absenkung (Schaetzung ca. 10 dB, ungemessen) bei einem, zwei oder drei Paaren und kurzer Ruecksprung auf den Originalpegel beim Hinzufuegen oder Entfernen, **unveraendert** gegenueber Build 11 | `17-analyse-feedback-2-und-plan.md`, Abschnitt 2 |
+| Analyse | Build 13 aendert im Software-Modus nichts am Pegel; der kurze Ruecksprung ist die Luecke beim Neuaufbau (`.mutedWhenTapped`), nicht ein Faktor; die fruehere Ursachenangabe war falsch (D3) | `17`, Abschnitte 1, 2.3, 3.7 |
+| **Entscheidung** | **Weg A** (11.12.2026, Entwickler): 4.1.1 mit unveraendertem Build 13 zur App Review, im Wesentlichen wegen der UI-Fixes, mit ehrlichen Texten und Known issues; Fix der Luecke und Untersuchung der Pegelabsenkung als 4.1.2 vorgesehen, ohne Zusage | `13-appstore-texte.md` (Fassung 11.12.2026), `docs/v4.1.2/README.md` |
+| Texte | What's New, Review-Notiz, What to Test, CHANGELOG, RELEASE_NOTES auf Weg A umgestellt (11.12.2026) | `13`, `CHANGELOG.md`, `RELEASE_NOTES.md` |
+| Version 4.1.1 in App Store Connect | nicht angelegt, nicht eingereicht | |
+| Rueckfrage an den Audio-Melder (`17`, Abschnitt 7) | zu senden bzw. Versandstand beim Entwickler (nicht belegt) | |
+| Push, Tag, Merge | nicht erfolgt, nur auf Anweisung | |
+
+## ERSTES TO-DO (Stand 11.12.2026, Reihenfolge einhalten)
+
+1. TestFlight: "What to Test" fuer Build 13 auf den Text aus `13`, Abschnitt 3, bringen (nachtraeglich
+   bearbeitbar, falls schon der alte Text eingetragen ist).
+2. Rueckfrage an den Audio-Melder senden, falls noch nicht geschehen (`17`, Abschnitt 7). Kein
+   Fix-Versprechen.
+3. Version 4.1.1 in App Store Connect anlegen und speichern (`13`, Abschnitt 4, Schritte 1 bis 7):
+   Build 13, Texte der Fassung 11.12.2026, "Manually release this version". Altersfreigabe-Bereich
+   nicht oeffnen.
+4. Einreichung (Schritt 8) **nur auf ausdrueckliche Anweisung** des Entwicklers.
+5. Unabhaengig davon fuer 4.1.2: Diagnose-Branch `diag/level-4.1.1` (nicht mergen) und Messungen M1
+   bis M5 nach `docs/v4.1.2/README.md` und `17`, Abschnitte 5 und 6.
+6. Nach der Freigabe durch Apple: Schritt 6 unten (Datum, Namenspruefung, Push einzeln per Refspec,
+   Tag, Merge, GitHub Release, Benachrichtigungen). Dem Audio-Melder dabei ausdruecklich sagen, dass
+   4.1.1 seinen Fall nicht behebt.
+
+Die Abschnitte ab hier sind die Fassung vom 07./08.12.2026 und als Verlauf erhalten. Erledigt sind
+seitdem: Schritt 0 (beide NI-Geraete am 08.12. abends am USB), Schritt 1 (E6 bis E8 ok), Schritt 4
+(Upload Build 13). Ueberholt sind alle Aussagen, die einen Fix des kurzen lauten Tons in Build 13
+annehmen (E9 "kein kurzer lauter Ton" ist mit Build 13 nicht zu erwarten, `17`, Abschnitt 2.3).
+
+---
+
+## Stand, am 07.12.2026 nachgeprueft (Verlauf, ueberholt)
 
 | Punkt | Stand | Beleg |
 |---|---|---|
 | Archiv Build 13 | "AudioRouterNow4 07-12-2026, 11.44" im Organizer-Ordner `~/Library/Developer/Xcode/Archives/2026-12-07/`, `CFBundleVersion` 13 | `PlistBuddy` auf `Info.plist` des Archivs |
 | Archiv Build 12 | "AudioRouterNow4 07-12-2026, 10.53" liegt noch daneben, `CFBundleVersion` 12, **ueberholt, nicht verwenden** | wie oben |
 | Upload Build 12 | **unbekannt.** Der Entwickler wurde gebeten, Build 12 nicht hochzuladen; eine Bestaetigung liegt nicht vor | keine |
-| Upload Build 13, TestFlight, Einreichung | nicht erfolgt | |
+| Upload Build 13, TestFlight, Einreichung | damals nicht erfolgt; Upload erledigt 08.12.2026, 20:19 Uhr, Einreichung weiter offen | |
 | Test-App | `~/Desktop/AudioRouterNow 4.1.1 TEST.app`, 4.1.1 (13), Bundle-ID `com.mauriciomorkun.audiorouternow.test` | `PlistBuddy`, Dateizeit 11:45 |
-| Hoerprobe Build 13 (`11`, E5 bis E11) | **nicht durchgefuehrt** | |
+| Hoerprobe Build 13 (`11`, E5 bis E11) | damals nicht durchgefuehrt; am 08.12.2026 E6 bis E8 ok, E5, E9, E10 nicht belegt | `11`, Teil E-neu |
 | Hoerprobe vom Vormittag | mit einem Build vor der W2-Absicherung; beruehrte den CASE-004-B-Zweig wahrscheinlich nicht (`15`, Abschnitt 4) | `11`, Teil E |
 | Komplete Audio 6 MK2 am USB-Bus | **nicht vorhanden** (lesend geprueft am 07.12.2026, 16:23 Uhr, und erneut am 08.12.2026, 06:00 Uhr: jeweils 0 Geraete mit VID 6092) | `ioreg`, siehe Schritt 0 |
 | Push, Tag, Merge | nicht erfolgt, nur auf Anweisung | `git branch -v` |
@@ -82,7 +118,7 @@ Durchfuehrung (Nummern wie in `11`, Teil E-neu):
 | E6 | Systemausgabe NI Audio 4 DJ, Paare Ch1-2 und Ch3-4 aktiv, Systemlautstaerke ca. 30 % | beide Paare gleich laut, Ch3-4 nicht deutlich leiser | Kern |
 | E7 | wie E6, Lautstaerketasten mehrmals auf und ab | beide Paare folgen gleichmaessig | Kern |
 | E8 | wie E6, Stummtaste | beide Paare still, nach erneutem Druck beide wieder hoerbar | Kern |
-| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton | zweitrangig |
+| E9 | wie E6, Paar Ch3-4 entfernen und wieder hinzufuegen waehrend Wiedergabe | kein kurzer lauter Ton (Nachtrag 11.12.2026: mit Build 13 nicht zu erwarten, Luecke beim Neuaufbau, `17`, Abschnitt 2.3) | zweitrangig |
 | E10 | waehrend des Routings Systemausgabe von der NI Audio 4 DJ auf die Komplete Audio 6 wechseln | kein Sprung nach oben auf irgendeinem Paar | zweitrangig |
 | E5 | kurze Gegenprobe: Systemausgabe Komplete Audio 6, Paare Ch1-2 und Ch3-4, ca. 30 % | beide Paare gleich laut (Software-Modus, durch den Fix unveraendert) | Gegenprobe |
 | E11 | Log-Gegenprobe direkt danach (Befehl in `11`, E11) | NI Audio 4 DJ: `main`, Komplete Audio 6: `software` | Beleg |
@@ -130,7 +166,7 @@ Systemeinstellungen, Allgemein, Anmeldeobjekte: pruefen, dass kein Test-Build ei
 
 1. Nach der Verarbeitungs-Mail Build 13 in TestFlight installieren.
 2. Trinkgelder pruefen: Support-Knopf oeffnen, beide Produkte erscheinen mit Preis.
-3. Audio-Melder (CASE-004-B) als Tester einladen und testen lassen. Pruefen, ob App Store Connect
+3. (Erledigt, Rueckmeldung 11.12.2026 siehe "Aktueller Stand".) Audio-Melder (CASE-004-B) als Tester einladen und testen lassen. Pruefen, ob App Store Connect
    fuer externe Tester eine Beta-Pruefung verlangt, und die Wartezeit einplanen. Checkliste fuer
    den Tester: `10-offene-punkte.md`, Abschnitt 2, "Testplan". Sein Befund zeigt, ob sein
    Interface einen Hauptregler hat (CASE-004-B-Zweig) oder nur Kanalregler (W2-Zweig).
@@ -154,7 +190,7 @@ Nur auf Anweisung, in dieser Reihenfolge:
 
 ## Offene Entscheidungen und Angebote
 
-- Testbitte an den Audio-Melder als Text zum Kopieren entwerfen (Angebot, noch nicht entworfen).
+- Rueckfrage an den Audio-Melder: Text liegt vor (`17`, Abschnitt 7); Versandstand beim Entwickler.
 - Privaten Memory-Index kuerzen (nahe am Groessenlimit, Angebot).
 - Marketing-Grenzfaelle in `docs/v4.1/README.md` (`10`, Abschnitt 5).
 - `.serena/` in `.gitignore` (N5).

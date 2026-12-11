@@ -1,6 +1,15 @@
 # v4.1.1: Offene Punkte
 
-Stand: 2026-12-07 (abends), Nachtrag W2-Absicherung in Build 13 und Restrisiken (vorher: Vergleich am Entwickler-Mac, 2026-12-06)
+Stand: 2026-12-11, Nachtrag Weg A (vorher: 2026-12-07 abends, W2-Absicherung in Build 13 und Restrisiken; 2026-12-06, Vergleich am Entwickler-Mac)
+
+**Nachtrag 11.12.2026 (gilt vor den aelteren Angaben unten):** Hoerprobe Build 13 am 08.12.2026: E6 bis
+E8 ok (Aussage des Entwicklers, nicht gemessen). Build 13 am 08.12.2026, 20:19 Uhr hochgeladen. Der
+Audio-Melder meldete am 11.12.2026 zu Build 13 unveraendert eine Absenkung und einen kurzen Ruecksprung
+auf den Originalpegel beim Hinzufuegen oder Entfernen (`17-analyse-feedback-2-und-plan.md`). Die
+fruehere Ursachenangabe zum kurzen lauten Ton war falsch (D3), Ursache ist die Luecke beim Neuaufbau.
+Der Entwickler hat **Weg A** beschlossen: 4.1.1 mit unveraendertem Build 13 und ehrlichen Texten
+(`13-appstore-texte.md`, Fassung 11.12.2026) zur Review, Einreichung nur auf Anweisung; Fix der Luecke
+und Untersuchung der Pegelabsenkung als 4.1.2 vorgesehen (`docs/v4.1.2/README.md`), ohne Zusage.
 Reihenfolge fuer die naechste Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
 Quellen: `04`, `05`, `08`, `09` (Audits), Pruefprotokoll der Historien-Bereinigung (ausserhalb des
 Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
@@ -9,15 +18,15 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 
 | Nr. | Punkt | Status | Wer |
 |---|---|---|---|
-| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | UI teilweise erfolgt 07.12.2026 (Vergleich V1, Teil A); Hoerprobe vom Vormittag mit einem Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt; **Hoerprobe Build 13 offen** (`16`, Schritt 1); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
+| 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | UI teilweise erfolgt 07.12.2026 (Vergleich V1, Teil A); Hoerprobe vom Vormittag mit einem Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt; Hoerprobe Build 13 am 08.12.2026: E6 bis E8 ok, E5, E9, E10 nicht belegt (`11`); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
 | 1d | Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12.2026, 16:23, und 08.12.2026, 06:00) | offen, Vorgehen `16`, Schritt 0; Zusammenhang mit der App nicht belegt | Nutzer |
 | 1c | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung im App Store, keine Vorbedingung | Nutzer, danach UI-Melder |
-| 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | im Code abgesichert (Build 13, `4b8d7e2`), durch Unit-Tests belegt, am Geraet nicht geprueft (kein passendes Geraet vorhanden) | Entwickler (Hoerprobe E5 bis E11), Audio-Melder (TestFlight) |
+| 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | im Code abgesichert (Build 13, `4b8d7e2`), durch Unit-Tests belegt, am Geraet nicht geprueft (kein passendes Geraet vorhanden). Welcher Zweig beim Audio-Melder greift, ist offen (`17`, Abschnitte 2.2 und 4.2: ein Hauptregler seines Geraets wurde nie geprueft); im Software-Modus aendert Build 13 nichts am Pegel | Entwickler, 4.1.2 (`docs/v4.1.2/README.md`) |
 | 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
 | 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (13) angelegt, ohne Datum; Datum bei Veroeffentlichung | Release |
-| 10 | Upload, Einreichung (Archiv 4.1.1 (13) "11.44" liegt vor, das Archiv mit Build 12 "10.53" ist ueberholt) | offen, nur auf Anweisung, erst nach bestandener Hoerprobe Build 13; ob Build 12 hochgeladen wurde, ist unbekannt (Entwickler wurde gebeten, es nicht zu tun) | Nutzer |
+| 10 | Upload, Einreichung (Archiv 4.1.1 (13) "11.44", das Archiv mit Build 12 "10.53" ist ueberholt) | Upload Build 13 erledigt 08.12.2026, 20:19 Uhr; Einreichung nach Weg A mit Build 13 vorgesehen, nur auf Anweisung; ob Build 12 hochgeladen wurde, ist unbekannt (bei der Build-Auswahl nicht waehlen) | Nutzer |
 | 7 | Aufraeumliste lokaler Altdaten | offen, erst nach Push | Nutzer |
 | 8 | Gepushte Altlasten | bekannt, nicht angefasst | Nutzer |
 | 9 | Nebenbefunde an den Device-Cards, vorgemerkt fuer 4.2 | festgehalten fuer 4.2, ausser Punkt d (englische Labels, in 4.1.1 umgesetzt) | Entwicklung (4.2) |
@@ -196,7 +205,7 @@ Checkliste fuer den Tester:
 - Die Branches `fix/tahoe-ui-v4.1.1` und `release/4.1.1` sind lokal, `origin/main` steht auf `82999c3`.
   `release/4.1.1` enthaelt `fix/tahoe-ui-v4.1.1` vollstaendig.
 - Die UI-Verifikation auf dem Entwickler-Mac (Abschnitt 1) ist teilweise erfolgt, die Hoerprobe
-  Build 13 steht aus. Push nur auf Anweisung des Nutzers, nach der Freigabe durch Apple (`16`,
+  Build 13 ist mit E6 bis E8 bestanden (08.12.2026). Push nur auf Anweisung des Nutzers, nach der Freigabe durch Apple (`16`,
   Schritt 6). Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht moeglich und daher keine
   Bedingung (Restrisiko siehe 1b).
 - Nur einzeln per Refspec, vorher als Probelauf:
@@ -243,7 +252,8 @@ bereits entfernt (Audit-Fix B, `07-audit-fixes-log.md`).
 - `CHANGELOG.md`: Abschnitt `[4.1.1 (13)], unreleased` (zuerst 12 in `8316a52`, auf 13 in
   `29130cb`), Aussagen nach Beleglage, Launch-at-Login-Reset als "Changed". Der fruehere Satz
   "Not changed in this update" zu W2 war nach dem Fix falsch und ist ersetzt (Fixed-Eintrag plus
-  "Known limits"). Die Aussage zum kurzen lauten Ton ist auf die beseitigte Ursache abgeschwaecht.
+  "Known limits"). Die fruehere Aussage, die Ursache des kurzen lauten Tons sei beseitigt, war falsch (D3 in `17`)
+  und ist am 11.12.2026 durch "Known issues" ersetzt.
   Bei Veroeffentlichung datieren.
 - `RELEASE_NOTES.md`: Abschnitt "4.1.1 (Build 13), not yet released".
 - Versionsbump erledigt auf `release/4.1.1` (`76003b7` auf 12, `a8dff91` auf 13), Archiv und Preflight siehe

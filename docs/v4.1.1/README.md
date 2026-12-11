@@ -1,17 +1,13 @@
 # AudioRouterNow v4.1.1: Arbeitsaufzeichnung
 
-> **STATUS (08.12.2026, 06:00; unveraendert seit 07.12.2026 abends): 4.1.1 (Build 13) archiviert, NICHT hochgeladen, NICHT eingereicht,
-> nicht gepusht, kein Tag.**
+> **STATUS (11.12.2026): 4.1.1 (Build 13) hochgeladen (08.12.2026, 20:19), NICHT eingereicht, nicht gepusht, kein Tag.**
 > **Erstes To-do der naechsten Session: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md)**
-> 0. Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12. 16:23 und 08.12. 06:00), wieder erreichbar machen.
-> 1. Hoerprobe Build 13 mit der NI Audio 4 DJ als Systemausgabe (`11`, E5 bis E11): **nicht durchgefuehrt.**
-> 2. Layout-Reste (Bildlaufleisten "Immer", groessere Schrift, lange Liste), Support-Knopf (Trinkgelder erst in Schritt 5 per TestFlight).
-> 3. Anmeldeobjekte pruefen.
-> 4. Erst wenn 1 bestanden: Archiv "07-12-2026, 11.44" (Build 13) hochladen; Archiv 10.53 (Build 12)
->    nicht verwenden. Ob Build 12 hochgeladen wurde: unbekannt.
-> 5. TestFlight (Trinkgelder, Audio-Melder), Einreichung. 6. Nach Freigabe: Datum, Push, Tag, Merge, Release, Melder.
+> - Hoerprobe Build 13: E6 bis E8 ok (08.12.2026, nicht gemessen); E5, E9, E10 nicht belegt.
+> - Audio-Melder zu Build 13 (11.12.2026): Absenkung und kurzer Ruecksprung auf den Originalpegel unveraendert. Analyse: [`17-analyse-feedback-2-und-plan.md`](17-analyse-feedback-2-und-plan.md).
+> - **Weg A beschlossen (11.12.2026):** 4.1.1 mit unveraendertem Build 13 und ehrlichen Texten (Known issues) zur App Review, im Wesentlichen wegen der UI-Fixes. Einreichung nur auf Anweisung, Release manuell. Texte: [`13-appstore-texte.md`](13-appstore-texte.md).
+> - Fix der Luecke beim Neuaufbau und Untersuchung der Pegelabsenkung: als 4.1.2 vorgesehen, ohne Zusage ([`../v4.1.2/README.md`](../v4.1.2/README.md)).
 
-Stand: 2026-12-08
+Stand: 2026-12-11
 Branch: `fix/tahoe-ui-v4.1.1` (lokal, nicht gepusht; enthaelt `fix/case-004-multi-pair-offset`), darauf
 `release/4.1.1` mit Version 4.1.1 (13) und Archiv (lokal, nicht gepusht, kein Tag)
 Basis: `origin/main` = `82999c3` (v4.1, Build 11, released 2026-11-26)
@@ -25,7 +21,7 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 
 | Punkt | Stand |
 |---|---|
-| CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | behoben und committet; **Hoerprobe mit Build 13 offen** (`16`, Schritt 1); die Hoerprobe vom Vormittag (Build vor der W2-Absicherung) hat den Zweig wahrscheinlich nicht beruehrt (Komplete Audio 6 ohne Hardware-Regler bzw. Soundkarte nicht Systemausgabe, `15`, Abschnitt 4); neue Hoerprobe `11`, E5 bis E11. Hoerprobe auf dem Entwickler-Mac am 07.12.2026: laut Entwickler keine Auffaelligkeiten ("mir ist bei der hörprobe nichts aufgefallen."), Einzelschritte nicht gemessen oder protokolliert (Screenshot: Paare Ch1-2 und Ch3-4, Systemlautstaerke 31 %) |
+| CASE-004-B (zweites Kanalpaar ca. 20 dB leiser, Spike) | Nachtrag 11.12.2026: Fix gilt nur fuer Geraete mit Hauptregler (E6 bis E8 ok am NI Audio 4 DJ, 08.12.2026); der Fall des Audio-Melders ist mit Build 13 **nicht** behoben, der Spike ist die Luecke beim Neuaufbau (`17`), Folgeversion 4.1.2. Aeltere Angaben: die Hoerprobe vom Vormittag (Build vor der W2-Absicherung) hat den Zweig wahrscheinlich nicht beruehrt (Komplete Audio 6 ohne Hardware-Regler bzw. Soundkarte nicht Systemausgabe, `15`, Abschnitt 4); neue Hoerprobe `11`, E5 bis E11. Hoerprobe auf dem Entwickler-Mac am 07.12.2026: laut Entwickler keine Auffaelligkeiten ("mir ist bei der hörprobe nichts aufgefallen."), Einzelschritte nicht gemessen oder protokolliert (Screenshot: Paare Ch1-2 und Ch3-4, Systemlautstaerke 31 %) |
 | Bug 1a (Waveform-Rand), Bug 2 (Titel), Icon | behoben und committet; Vergleich vom 07.12.2026 auf dem Entwickler-Mac: 4.1.1 zeigt Waveform 48 bis 683 px (bis an beide Raender) und lesbaren Titel; uebrige Sichtpruefung offen |
 | Bug 1b (Inhalt nach links verschoben) | Ursache gemessen (Footer-Ueberbreite) und behoben in `7ea5075`. Auf dem Entwickler-Mac am 07.12.2026 reproduziert und behoben: Store-Version 4.1 zeigt Cards-Rand 9/47 px und einen dunklen Streifen rechts an Waveform und Trennlinien, Test-Build 4.1.1 zeigt 28/28 px (gleicher Mac, gleiches Geraet; Messung `evidence/geraet-2026-12-07-messung.txt`). Der Mac des UI-Melders bleibt ungeprueft |
 | Tests am Stand `29130cb` (Build 13) | 81 swift-testing (13 Suites) plus 155 XCTest gruen, `xcodebuild test` 236 Tests (07.12.2026, `14`, Abschnitt 9). Frueherer Stand `b85c87d`: 81 plus 133 |
@@ -33,7 +29,7 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 | Historie | unpushed Commits von Klarnamen und E-Mail-Adressen bereinigt und unabhaengig geprueft; Melder-Kuerzel am 07.12.2026 durch Rollenbezeichnungen ersetzt (`12-melder-rollenbezeichnungen.md`) |
 | W2 (Geraete nur mit Kanalreglern) | im Code abgesichert in Build 13 (`4b8d7e2`), Plan `15-plan-w2-kanalregler.md`, durch Unit-Tests belegt, am Geraet nicht geprueft; Restrisiken R-A bis R-F in `16` |
 | Versionsbump, Archiv | erledigt 07.12.2026 auf `release/4.1.1`: 4.1.1 (13), Tests 81 plus 155 gruen, signiertes Archiv "AudioRouterNow4 07-12-2026, 11.44" im Organizer, Preflight ohne Abbruch (`14-release-vorbereitung.md`); das Archiv mit Build 12 (10.53) ist ueberholt und liegt noch im Organizer |
-| Upload, Einreichung, Push, Merge, Tag | offen, nur auf Anweisung des Nutzers; Upload erst nach bestandener Hoerprobe Build 13; ob Build 12 hochgeladen wurde, ist unbekannt; Reste der Checkliste siehe `11` |
+| Upload, Einreichung, Push, Merge, Tag | Upload Build 13 erledigt 08.12.2026, 20:19; Einreichung (Weg A), Push, Merge, Tag offen, nur auf Anweisung des Nutzers; ob Build 12 hochgeladen wurde, ist unbekannt; Reste der Checkliste siehe `11` |
 | NI-Geraete am Entwickler-Mac | Komplete Audio 6 MK2 am 07.12.2026 nicht am USB-Bus (`16`, Schritt 0); Zusammenhang mit der App nicht belegt |
 | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung von 4.1.1 im App Store moeglich (er ist kein Beta-Tester), daher keine Vorbedingung fuer Push oder Release |
 
@@ -56,10 +52,11 @@ v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
 | [`10-offene-punkte.md`](10-offene-punkte.md) | Alle offenen Punkte geordnet: Geraetetest, W2, Push, Nits, Marketing-Grenzfaelle, Aufraeumliste, Altlasten |
 | [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) | Checkliste fuer den Test am Geraet mit Sollwerten und Ergebnisfeldern |
 | [`12-melder-rollenbezeichnungen.md`](12-melder-rollenbezeichnungen.md) | Ersetzung der Melder-Kuerzel und weiterer Kontakt-Kuerzel durch Rollenbezeichnungen in der ungepushten Historie, Zuordnung alter zu neuen Hashes (zwei Durchgaenge) |
-| [`13-appstore-texte.md`](13-appstore-texte.md) | Vorschlag "What's New" und Review-Notiz fuer 4.1.1 (Englisch) |
+| [`13-appstore-texte.md`](13-appstore-texte.md) | "What's New", Review-Notiz, "What to Test" fuer 4.1.1 mit Build 13 (Fassung Weg A, Englisch), Belegtabelle |
 | [`14-release-vorbereitung.md`](14-release-vorbereitung.md) | Pruefung build-abhaengiger Migrationen (Launch-at-Login-Reset), Versionssprung, Icon-Befund, Tests, Archiv, Preflight, Upload-Schritte (Abschnitte 1 bis 8 Build 12, Abschnitt 9 Build 13) |
 | [`15-plan-w2-kanalregler.md`](15-plan-w2-kanalregler.md) | Plan und Fallliste der W2-Absicherung (Build 13), lesende Geraeteabfrage am Entwickler-Mac |
 | [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md) | **Erstes To-do der naechsten Session** mit Testschritten, Restrisiken Build 13, bereinigte Widersprueche |
+| [`17-analyse-feedback-2-und-plan.md`](17-analyse-feedback-2-und-plan.md) | Analyse der zweiten Rueckmeldung des Audio-Melders, Hypothesen, Messplan, Ausfuehrungsplan |
 | [`evidence/`](evidence/) | Pixelmessung (6 PNGs), Messwerte, Nachbildung des Footers, Render-Skript; Vergleich am Entwickler-Mac vom 07.12.2026 (zwei Screenshots ohne Metadaten, `geraet-2026-12-07-messung.txt`) |
 
 Die Patchdateien der Zwischenstaende L1 bis L3 liegen ausserhalb des Repos (nicht versioniert).
@@ -105,14 +102,14 @@ Reihenfolge fuer die naechste Session: [`16-uebergabe-naechste-session.md`](16-u
 1. Verifikation auf dem Entwickler-Mac teilweise erfolgt (07.12.2026): Vergleich Store 4.1 gegen 4.1.1
    (Bug 1b dort reproduziert und behoben), Pixelmasse Teil A ok, Hoerprobe am Vormittag laut
    Entwickler ohne Auffaelligkeiten (Einzelschritte nicht protokolliert, Build vor der W2-Absicherung,
-   CASE-004-B-Zweig wahrscheinlich nicht beruehrt). **Hoerprobe Build 13 offen.** Nicht geprueft: Idle, 45+ Zeilen,
+   CASE-004-B-Zweig wahrscheinlich nicht beruehrt). Hoerprobe Build 13 am 08.12.2026: E6 bis E8 ok. Nicht geprueft: Idle, 45+ Zeilen,
    Bildlaufleisten "Immer", Tip Jar, groessere Schrift, Bedienungshilfen, Add-device-Menue,
    siehe [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md).
 2. W2 (Geraete ohne Hauptregler): in Build 13 abgesichert, Plan `15-plan-w2-kanalregler.md`; der TestFlight-Befund des Audio-Melders zeigt, welcher Zweig auf seinem Geraet greift.
 3. Push nur auf Anweisung, einzeln per Refspec.
 4. Marketing-Grenzfaelle in `docs/v4.1/README.md`: Nutzerentscheid.
 5. Release-Schritte: `release/4.1.1`, Build 13, Version 4.1.1, CHANGELOG- und RELEASE_NOTES-Abschnitt,
-   Archiv und Preflight erledigt (07.12.2026). Offen: Hoerprobe Build 13, Upload, TestFlight, Einreichung, CHANGELOG
+   Archiv und Preflight erledigt (07.12.2026). Erledigt: Hoerprobe Build 13 (E6 bis E8), Upload (08.12.2026). Offen: Einreichung (Weg A, nur auf Anweisung), CHANGELOG
    datieren, Tag, Merge, Push, Benachrichtigungen (Schritte in `14-release-vorbereitung.md`).
 6. Nach Veroeffentlichung: UI-Melder benachrichtigen und nachfragen, ob die Darstellung auf
    seinem Mac stimmt (erst dann ist Bug 1b auf seinem Geraet bestaetigt).
