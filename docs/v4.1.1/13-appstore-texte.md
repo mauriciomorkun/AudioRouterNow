@@ -34,6 +34,8 @@ Quellen: `17-analyse-feedback-2-und-plan.md`, `CHANGELOG.md` und `RELEASE_NOTES.
 | Review-Notiz | Lautstaerke als Punkt 1 | UI zuerst, Lautstaerke mit Geltungsbereich, Known issue in zwei Saetzen | wie oben |
 | What to Test | "This build should fix the volume of a second channel pair ..." | Fokus Tahoe-Layout, Lautstaerke nur fuer Interfaces mit Hauptregler, Hinweis auf die zwei bekannten Punkte | Build 13 behebt den Fall des Audio-Melders nicht |
 | Klickfolge, Pruefliste | Entscheidung "jetzt oder nach Rueckmeldung" offen | Weg A beschlossen, Einreichung nur auf Anweisung | Entscheidung vom 11.12.2026 |
+| Known issue 1 (WN, RN, WtT), Nachtrag Audit 11.12.2026 | "on some interfaces without a hardware volume control" | "on some multi-channel interfaces" | Reglerart beim Geraet des Melders nie geprueft (`17`, Abschnitt 2.2); H-A trifft jedes Mehrkanal-Standardgeraet, auch mit Hauptregler (`17`, Abschnitt 3.3); H-C haengt nicht vom Regler ab |
+| WN, WtT, Nachtrag Audit 11.12.2026 | "centred", "a second routed pair of it" | "centered" (US-Schreibweise), "a second routed pair on that interface" | Einheitliche Schreibweise, eindeutiger Bezug. Ob die Store-Seite en-US oder en-GB fuehrt, entscheidet der Entwickler |
 
 Gegenueber 4.1 (`docs/v4.1/06-appstore-texts.md`) aendern sich nur "What's New", die Review-Notiz und
 "What to Test". Promotional Text, Description, Keywords und Screenshots bleiben (Abschnitt 5).
@@ -46,19 +48,19 @@ Absaetze sind absichtlich einzeilig. So einfuegen, zwischen den Absaetzen nur ei
 
 This update fixes the panel layout on macOS Tahoe and changes how the volume is applied on some multi-channel interfaces.
 
-On macOS Tahoe the panel content is now centred. It no longer sits closer to the left edge, the waveform reaches both edges, and the title in the header stays readable.
+On macOS Tahoe the panel content is now centered. It no longer sits closer to the left edge, the waveform reaches both edges, and the title in the header stays readable.
 
 The device cards now show "Latency" and "Buffer" in English.
 
-Volume: if your sound output is an interface with a main hardware volume control, a second routed pair of it (for example outputs 5&6) is no longer turned down twice. Every pair now follows the interface's volume control once. On interfaces that only have a volume control per channel, pairs above 1&2 keep following the system volume in software, and a mute on channel 1 now silences every pair.
+Volume: if your sound output is an interface with a main hardware volume control, a second routed pair on that interface (for example outputs 5&6) is no longer turned down twice. Every pair now follows the interface's volume control once. On interfaces that only have a volume control per channel, pairs above 1&2 keep following the system volume in software, and a mute on channel 1 now silences every pair.
 
-Known issues, not fixed in this update: on some interfaces without a hardware volume control, the routed sound can be clearly quieter than the original signal. When you add or remove an output pair or device during playback, the original signal can be heard at its normal level for about a second. We are looking into both.
+Known issues, not fixed in this update: on some multi-channel interfaces, the routed sound can be clearly quieter than the original signal. When you add or remove an output pair or device during playback, the original signal can be heard at its normal level for about a second. We are looking into both.
 
 Note: "Launch at Login" is reset by this update, as with every update. The consent is tied to the exact build it was granted for. If you had it turned on, open the app and check "Launch at Login" in the footer to re-enable it.
 
 ---
 
-Laenge: rund 1250 Zeichen, weit unter 4000. Belege je Satz: Abschnitt 6.
+Laenge: 1297 Zeichen einschliesslich Leerzeilen (gezaehlt am 11.12.2026 nach den Audit-Korrekturen, Python `len` des Blocks zwischen den Trennlinien), weit unter 4000. Belege je Satz: Abschnitt 6.
 
 ## 2. Review-Notiz (App Review Information, Notes; nicht oeffentlich)
 
@@ -74,7 +76,7 @@ This is a bug fix update. No new features, no new permissions, no change to the 
 
 3. Volume, limited to two cases: on a multi-channel interface with a main volume control that is the system output, a second routed channel pair received the system volume twice; every pair of such a device now follows the device's hardware volume once. On devices with volume controls per channel only, pairs above channels 1 and 2 keep getting the system volume in software, and a mute on channel 1 now silences every pair. Test coverage in VolumeScalingTests.swift and VolumeControlChannelsTests.swift.
 
-Known issue, not changed in this build: on some interfaces without a hardware volume control the routed level can be clearly lower than the original signal. When an output is added or removed during playback, the original signal can be audible for about a second; both points are under investigation.
+Known issue, not changed in this build: on some multi-channel interfaces the routed level can be clearly lower than the original signal; the cause is not yet known. When an output is added or removed during playback, the original signal can be audible for about a second; both points are under investigation.
 
 To test routing you need to allow audio recording when macOS asks. The app uses the Process Tap API to read system audio. Nothing is recorded or stored; the audio is passed straight to the selected output devices.
 
@@ -102,11 +104,11 @@ nachtraeglich bearbeitet werden; den alten Text durch diesen ersetzen.**
 
 ---
 
-Build 13 mainly fixes the panel layout on macOS Tahoe. Please check that the panel content is centred, the waveform reaches both edges and the title in the header is readable.
+Build 13 mainly fixes the panel layout on macOS Tahoe. Please check that the panel content is centered, the waveform reaches both edges and the title in the header is readable.
 
 Volume, only if your sound output is an interface with a main hardware volume control (Audio MIDI Setup shows a main volume slider for its output): route two of its pairs (for example 1&2 and 3&4) and compare them at about 20 %, 50 % and 100 % system volume, with the volume keys and with the mute key.
 
-Two known issues are not fixed in this build: on some interfaces without a hardware volume control the routed sound can be clearly quieter than the original signal, and when you add or remove an output pair or device during playback the original signal can be heard at its normal level for about a second. Any further observations on these two points are welcome.
+Two known issues are not fixed in this build: on some multi-channel interfaces the routed sound can be clearly quieter than the original signal, and when you add or remove an output pair or device during playback the original signal can be heard at its normal level for about a second. Any further observations on these two points are welcome.
 
 Please start at a low volume and keep your amplifier or headphones at a safe level. If something is off, use the bug report button in the app and mention your interface model.
 
@@ -186,7 +188,7 @@ Entwicklergeraet, nicht gemessen), **gemeldet** (Rueckmeldung des Audio-Melders,
 | Nur Kanalregler: Paare ueber 1&2 weiter mit Systemlautstaerke in Software (WN, RN 3) | `FanOutEngine.swift:1468-1473`; `VolumeTracker.swift:381-388`; `VolumeControlChannelsTests.swift:85`; in 4.1 ebenso (`13` Fassung 09.12., Tag `v4.1`), daher "keep" | belegt (Code, Tests); kein solches Geraet getestet |
 | Mute auf Kanal 1 schaltet alle Paare stumm (WN, RN 3) | `VolumeTracker.swift:394-401` (Mute auf Kanal 1, wenn Element 0 fehlt); `FanOutEngine.swift:1527-1529` (`vol <= 0` schlaegt jede Zuordnung); `VolumeControlChannelsTests.swift:58`, `:150` | belegt (Code, Tests); Test schwach (R-E, R-F in `16`), kein solches Geraet getestet |
 | Kein Versprechen gleicher Pegel | bewusst weggelassen: gleiche Lautstaerke zweier Paare ist nicht gemessen | entfaellt |
-| Known issue 1: bei manchen Interfaces ohne Hardware-Regler deutlich leiser als das Original (WN, RN, WtT) | Rueckmeldung des Audio-Melders zu Build 13 (11.12.2026), Schaetzung ca. 10 dB ungemessen; im Software-Modus hat Build 13 am Pegel nichts geaendert (`FanOutEngine.swift:1465-1466`, `17`, Abschnitt 1, Punkt 1); Ursache offen (H-A bis H-F, `17`, Abschnitt 4.2) | gemeldet; Zahl bewusst nicht genannt |
+| Known issue 1: bei manchen Mehrkanal-Interfaces deutlich leiser als das Original (WN, RN, WtT); bewusst ohne Eingrenzung auf eine Reglerart, denn die Reglerart beim Geraet des Melders ist nie geprueft (`17`, Abschnitt 2.2), H-A traefe jedes Mehrkanal-Standardgeraet auch mit Hauptregler (`17`, Abschnitt 3.3), H-C haengt nicht vom Regler ab | Rueckmeldung des Audio-Melders zu Build 13 (11.12.2026), Schaetzung ca. 10 dB ungemessen; im Software-Modus hat Build 13 am Pegel nichts geaendert (`FanOutEngine.swift:1465-1466`, `17`, Abschnitt 1, Punkt 1); Ursache offen (H-A bis H-F, `17`, Abschnitt 4.2) | gemeldet; Zahl bewusst nicht genannt |
 | Known issue 2: beim Hinzufuegen oder Entfernen etwa eine Sekunde Originalsignal (WN, RN, WtT) | `FanOutEngine.swift:376` (`.mutedWhenTapped`), `:317-318` (Abbau, 200 ms Wartezeit), `CATapDescription.h:26-28` (ungelesener Tap geht an die Hardware); Dauer laut Code-Kommentar `FanOutEngine.swift:308` ("~0.5-1 s") und Meldung; voller Neustart ebenso (D2, `17`, Abschnitt 3.7) | Mechanismus belegt (Code, SDK-Header), Dauer gemeldet und im Kommentar genannt, nicht gemessen; hoerbar lauter nur, wenn der App-Pfad leiser ist als das Original |
 | "We are looking into both" / "under investigation" | Plan `17`, Abschnitte 5 und 6; `docs/v4.1.2/README.md` | belegt als Plan; kein Datum, keine Zusage |
 | Aufnahmeberechtigung, Process Tap (RN) | `FanOutEngine.swift:364-386` (Tap-Erzeugung) | belegt |
