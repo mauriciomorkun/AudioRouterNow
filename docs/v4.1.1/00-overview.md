@@ -1,8 +1,15 @@
 # AudioRouterNow v4.1.1 - Uebersicht
 
-Stand: 2026-12-07
+Stand: 2026-12-07, Nachtrag 2026-12-11
 Vorgaenger: v4.1 (Build 11), released 2026-11-26
 Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
+
+> **Nachtrag 11.12.2026:** Aussage zum Spike widerlegt (Bericht 17, 2.2 und 2.3), Build 13
+> hochgeladen am 08.12., Hoerprobe E6 bis E8 ok, Weg A beschlossen; massgeblich ist
+> [`docs/v4.1.1/16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
+> Der Fall des Audio-Melders (CASE-004-B) ist mit Build 13 nicht behoben
+> ([`17-analyse-feedback-2-und-plan.md`](17-analyse-feedback-2-und-plan.md)); der Fix unten gilt nur
+> fuer Standardgeraete mit Hauptregler.
 
 ---
 
@@ -10,18 +17,18 @@ Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 
 | Punkt | Stand |
 |---|---|
-| Fix CASE-004-B (Audio) | umgesetzt, committet; Hoerprobe am Vormittag des 07.12.2026: laut Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert, Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt (`15`, Abschnitt 4). **Hoerprobe Build 13 mit der NI Audio 4 DJ offen** (`16`, Schritt 1) |
+| Fix CASE-004-B (Audio) | umgesetzt, committet; Hoerprobe am Vormittag des 07.12.2026: laut Entwickler keine Auffaelligkeiten, Einzelschritte nicht gemessen oder protokolliert, Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt (`15`, Abschnitt 4). Hoerprobe Build 13 mit der NI Audio 4 DJ am 08.12.2026: E6 bis E8 ok (Aussage des Entwicklers, nicht gemessen); E5, E9, E10 nicht belegt (`11`, Teil E-neu). Fall des Audio-Melders mit Build 13 **nicht** behoben (Rueckmeldung 11.12.2026, `17`) |
 | W2 (Geraete nur mit Kanalreglern) | im Code abgesichert in Build 13 (`4b8d7e2`), Unit-Tests, am Geraet nicht geprueft; Restrisiken in `16` |
 | Fix Tahoe-UI (UI-Melder), Bug 1a, 2, Icon | umgesetzt, committet; am Entwickler-Mac sichtbar behoben (Waveform bis an beide Raender, Titel lesbar), weitere Zustaende offen |
 | Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet; am 07.12.2026 auf dem Entwickler-Mac reproduziert (Store 4.1: Cards-Rand 9/47 px) und behoben (4.1.1: 28/28 px); Mac des UI-Melders ungeprueft |
 | Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), darauf `release/4.1.1` mit 4.1.1 (13); lokal, nicht gepusht |
 | Tests am Commit-Stand | Build 13 (`29130cb`): 81 swift-testing plus 155 XCTest gruen, `xcodebuild test` 236 Tests; vorher (`b85c87d`) 81 plus 133 |
-| Archiv | "AudioRouterNow4 07-12-2026, 11.44", 4.1.1 (13), massgeblich; "10.53" (Build 12) ueberholt. Nicht hochgeladen; ob Build 12 hochgeladen wurde, ist unbekannt |
+| Archiv | "AudioRouterNow4 07-12-2026, 11.44", 4.1.1 (13), massgeblich, am 08.12.2026 um 20:19 zu App Store Connect hochgeladen, nicht eingereicht; "10.53" (Build 12) ueberholt; ob Build 12 hochgeladen wurde, ist unbekannt |
 | Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
 | Push | nur auf Anweisung des Nutzers (Verifikation auf dem Entwickler-Mac erfolgt); der UI-Melder kann erst nach Veroeffentlichung pruefen |
 | Offene Punkte | Erstes To-do: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md); alle Punkte: [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
 
-v4.1.1 ist ein reines Bugfix-Update ohne neue Features.
+v4.1.1 ist ein Bugfix-Update ohne neue Features (Tahoe-UI; CASE-004-B nur als Teilfall Hauptregler, der Fall des Audio-Melders ist nicht behoben).
 
 ---
 
@@ -38,7 +45,9 @@ Testname ohne Melder-Verweis, keine Logik)
 **Symptome:**
 - Ca. 20 dB Abschwaechung bei Routing auf ein zweites Output-Paar (z.B. SPDIF 5+6) auf
   demselben Multi-Channel-Interface
-- 1-Sekunden-Lautstaerke-Spike beim Hinzufuegen oder Entfernen eines Output-Paares
+- 1-Sekunden-Lautstaerke-Spike beim Hinzufuegen oder Entfernen eines Output-Paares (Nachtrag
+  11.12.2026: Ursache ist die Luecke beim Neuaufbau mit `.mutedWhenTapped`, kurzes Originalsignal,
+  nicht der Faktor; `17`, Abschnitte 2.2 und 2.3; nicht behoben, vorgesehen fuer 4.1.2)
 
 **Root Cause:**
 `computeSlotAppliesVol` in `FanOutEngine.swift` schuetzte mit der Bedingung
@@ -48,15 +57,19 @@ Hardware-VolumeScalar geraeteweit wirkt (sofern das Geraet einen Hauptregler hat
 
 **Fix:**
 Bedingung von `uid == defaultOutputUID && channelOffset == 0` auf `uid == defaultOutputUID`
-reduziert. Alle Paare desselben Default-Geraets bekommen Faktor 1.0. Laut Commit-Nachricht
+reduziert. Alle Paare desselben Default-Geraets bekommen Faktor 1.0. ~~Laut Commit-Nachricht
 von `c1150cc` entfaellt damit auch der Spike (Faktor bleibt ueber Aggregate-Neuaufbauten
-konstant, per Test belegt, am Geraet ungeprueft).
+konstant, per Test belegt, am Geraet ungeprueft).~~ **Widerlegt (11.12.2026):** Der Faktor wird
+einmal pro Aufbau berechnet, waehrend Abbau und Wartezeit gibt es keinen IOProc; der Spike ist die
+Luecke beim Neuaufbau (Originalsignal ueber `.mutedWhenTapped`), der Test prueft nur Arithmetik
+(`17`, Abschnitte 2.2 und 2.3). Der Fix aendert am Spike nichts.
 
 **Tests:** 60 swift-testing + 133 XCTest zum Zeitpunkt des Fixes (+6 neue Tests in
 `VolumeScalingTests.swift`).
 **Feedback-Akte:** `feedback/CASE-004-B_*.md` (lokal, gitignoriert)
 **Nachtrag:** W2 (Geraete nur mit Kanalreglern) in Build 13 abgesichert (`4b8d7e2`, Plan `15`),
-siehe `10-offene-punkte.md`, Abschnitt 2. Hoerprobe Build 13 offen.
+siehe `10-offene-punkte.md`, Abschnitt 2. Hoerprobe Build 13 am 08.12.2026: E6 bis E8 ok (nur NI
+Audio 4 DJ, Geraet mit Hauptregler, nicht gemessen).
 
 ---
 
@@ -127,10 +140,11 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 - [x] Archiv Build 12 gebaut, Preflight ohne Abbruch (07.12.2026, `14-release-vorbereitung.md`) (ueberholt)
 - [x] W2 im Code abgesichert, Build 12 auf 13, neues Archiv 4.1.1 (13) (07.12.2026, `15-plan-w2-kanalregler.md`)
 - [ ] Komplete Audio 6 MK2 wieder am USB-Bus (`16`, Schritt 0)
-- [ ] Hoerprobe Build 13 (`11`, E5 bis E11; `16`, Schritt 1)
+- [x] Hoerprobe Build 13: E6 bis E8 ok (08.12.2026, nicht gemessen); E5, E9, E10 nicht belegt (`11`, Teil E-neu)
 - [ ] Anmeldeobjekte pruefen (`16`, Schritt 3)
 - [ ] CHANGELOG datieren (erst bei Veroeffentlichung)
-- [ ] Upload Archiv 11.44 (Build 13), TestFlight (Trinkgelder, Audio-Melder), Einreichung App Store Connect
-- [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B)
+- [x] Upload Archiv 11.44 (Build 13) am 08.12.2026, 20:19
+- [ ] TestFlight (Trinkgelder, "What to Test" nach `13`, Abschnitt 3), Einreichung App Store Connect (Weg A, nur auf Anweisung)
+- [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B; dem Audio-Melder sagen, dass 4.1.1 seinen Fall nicht behebt)
 - [ ] Nach Veroeffentlichung: beim UI-Melder nachfragen, ob die Darstellung auf seinem Mac stimmt
       (erst dann ist Bug 1b auf seinem Geraet bestaetigt)

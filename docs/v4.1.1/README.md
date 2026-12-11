@@ -12,8 +12,9 @@ Branch: `fix/tahoe-ui-v4.1.1` (lokal, nicht gepusht; enthaelt `fix/case-004-mult
 `release/4.1.1` mit Version 4.1.1 (13) und Archiv (lokal, nicht gepusht, kein Tag)
 Basis: `origin/main` = `82999c3` (v4.1, Build 11, released 2026-11-26)
 
-v4.1.1 ist ein reines Bugfix-Update: CASE-004-B (Audio-Melder) und Tahoe-UI-Bugs
-(UI-Melder). Kontaktdaten der Melder stehen nicht im Repo, nur in den lokalen Ablagen.
+v4.1.1 ist ein Bugfix-Update: Tahoe-UI-Bugs (UI-Melder), CASE-004-B nur als Teilfall Hauptregler;
+der Fall des Audio-Melders ist nicht behoben (siehe Zeile "CASE-004-B" in der Tabelle unten und
+Bericht 17). Kontaktdaten der Melder stehen nicht im Repo, nur in den lokalen Ablagen.
 
 ---
 

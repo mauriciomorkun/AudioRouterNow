@@ -123,7 +123,7 @@ als Annahme kennzeichnen (Projektregel "Doku-Zusagen nur belegt").
 
 ### C Personendaten
 
-- `git grep --untracked` (nicht ignoriert) auf Nachnamen, E-Mail-Teile, Ort, `@gmail`, `@outlook`:
+- `git grep --untracked` (nicht ignoriert) auf Nachnamen, E-Mail-Teile, Ort, Domains gaengiger Mail-Anbieter:
   Treffer nur in `FanOutEngine.swift:592, :1414` (Vorname auf :1413), `VolumeScalingTests.swift:47`
   (dazu Vorname in :69 und im damaligen Testnamen, inzwischen umbenannt in
   `testAnalogAndSpdifPairsOnSameInterfaceBothSkipVolume`) und eine

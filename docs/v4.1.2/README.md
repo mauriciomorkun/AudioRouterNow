@@ -8,7 +8,9 @@ unveraendert.
 
 Ablauf nach `.claude/CLAUDE.md` (Update-Ablauf): Plan, Umsetzung, eigenstaendiger Audit, hoechstens
 3 Durchlaeufe, Arbeit auf `release/4.1.2`. Grundsatz aus `17`, Abschnitt 5: erst messen, dann bauen;
-jede Aenderung darf hoechstens leiser oder kuerzer werden, nie lauter.
+jede Aenderung darf hoechstens leiser oder kuerzer werden, nie lauter. Einzige benannte Ausnahme:
+eine Korrektur der Daempfung (Abschnitt 4 unten, R1); sie kommt nicht ohne ausdrueckliche
+Entscheidung des Entwicklers in 4.1.2.
 
 ---
 
@@ -41,7 +43,14 @@ jede Aenderung darf hoechstens leiser oder kuerzer werden, nie lauter.
 - Vollstaendig nur, wenn `restartRouting` den Tap behaelt. Groesserer Eingriff, offene Entscheidung
   (4.1.2 oder 4.2, `17`, Abschnitt 8, Frage 5).
 
-## 4. Pegelabsenkung bei Interfaces ohne Hardware-Regler (Ursache offen)
+## 4. Pegelabsenkung bei Mehrkanal-Interfaces (Ursache offen)
+
+Die Reglerart beim Geraet des Audio-Melders ist nie geprueft (`17`, Abschnitt 2.2); H-A traefe jedes
+Mehrkanal-Standardgeraet, auch mit Hauptregler (`17`, Abschnitt 3.3), H-C haengt nicht vom Regler ab.
+
+**Ausnahme vom Grundsatz:** Eine Korrektur der Daempfung hebt den Pegel (R1, ca. 10 dB, Schaetzung
+des Testers). Nicht in 4.1.2 ohne ausdrueckliche Entscheidung des Entwicklers; Empfehlung aus
+Bericht 17: 4.2, mit Warnhinweis in What's New und einer Einblendung beim Start (Gehoerschutz).
 
 Hypothesen (`17`, Abschnitt 4.2, Prozentwerte sind Einschaetzungen, keine Messung):
 
@@ -83,3 +92,24 @@ Daten des Audio-Melders: Rueckfrage `17`, Abschnitt 7 (Fragen 1 bis 6, optional 
 
 - Known issues in `CHANGELOG.md` und `RELEASE_NOTES.md` (4.1.1) erst nach einer belegten Aenderung
   ersetzen; `v4/ARCHITECTURE.md` (Annahme zur Meldung CASE-004-B) nachfuehren (`17`, Abschnitt 9).
+- **R3** (`17`, Abschnitt 6.1): Gegen erneute Fehldiagnose und erneutes Versprechen im Store-Text gilt:
+  Store-Text erst nach Messung, nur gemessene Aussagen.
+
+## 7. Weitere Befunde aus `17`, Abschnitt 3.7 (gemeldet, nicht behoben)
+
+| Nr. | Befund | Ort | Wirkung |
+|---|---|---|---|
+| D4 | Erster Callback nach jedem Aufbau ohne Einblendung (harter Einsatz, moegliches Knacken) | `FanOutEngine.swift:934`, `1102` | kosmetisch, kein Pegel |
+| D5 | `kAudioTapPropertyFormat` wird nie gelesen; das Format des Taps (Kanalzahl, Rate, Float) ist nur angenommen | `FanOutEngine.swift:996-1014` | Diagnose-Luecke (relevant fuer H-A und M1) |
+
+## 8. Abschluss: Build, TestFlight, Einreichung (`17`, Abschnitt 6, Schritte 9 bis 11)
+
+| Schritt | Ziel | Verifikation | Abbruch | wer |
+|---|---|---|---|---|
+| 9 | Build 14 (Build-Nummer 13 auf 14, Archiv) | Preflight `v4/scripts/preflight.sh` ohne Abbruch, Archiv 4.1.x (14), Test-App mit M3 | Preflight bricht ab | Entwickler (Archiv, Upload) |
+| 10 | TestFlight Build 14, Audio-Melder mit Messbitte, "What to Test" neu | Rueckmeldung des Melders mit Werten | Melder meldet erneut unveraendert: ohne Pegelversprechen veroeffentlichen, Thema 4.2 | Entwickler, Melder |
+| 11 | Einreichung | Pruefliste wie `docs/v4.1.1/13-appstore-texte.md`, Abschnitt 4 | | **nur auf Anweisung** |
+
+Hinweis: In `17` sind die Schritte 9 bis 11 noch fuer 4.1.1 formuliert (Build 14 statt 13). Nach Weg A
+geht 4.1.1 mit Build 13; fuer 4.1.2 gelten die Schritte sinngemaess mit der dann naechsten Build-Nummer.
+Die Zahl 14 ist nur dann richtig, wenn bis dahin kein weiterer Build hochgeladen wird.
