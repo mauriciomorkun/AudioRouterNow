@@ -160,11 +160,11 @@ _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 
 ### For Everyone
 
-#### The panel is centred on macOS Tahoe
+#### The panel is centered on macOS Tahoe
 
 On macOS Tahoe the content of the panel could sit closer to the left edge than to
 the right, with a dark strip at the right end of the waveform. The panel content
-is now centred, the waveform reaches both edges, and the title in the header stays
+is now centered, the waveform reaches both edges, and the title in the header stays
 readable.
 
 #### English labels on the device cards
@@ -182,21 +182,21 @@ an interface now follows its volume control once. This was checked by ear on one
 interface, not measured. Interfaces without a hardware volume control are not
 affected by this change.
 
-#### Safer volume on interfaces without a main volume control
+#### Interfaces with volume controls only per channel
 
 Some interfaces only have a volume control per channel. On those, pairs above
 1&2 keep following the system volume in software, and a mute on channel 1 now
 silences every pair.
 When in doubt the app turns a pair down rather than up. If the interface also
-lowers such a pair in hardware, it can be clearly quieter than pair 1&2: about
-10 dB at 30 % system volume and about 20 dB at 10 %. It is never louder.
+lowers such a pair in hardware, it can be clearly quieter than pair 1&2, for
+example about 20 dB at 10 % system volume. It is never louder.
 
 #### Known issues, not fixed in this update
 
-On some interfaces without a hardware volume control, the routed sound can be
-clearly quieter than the original signal. When you add or remove an output pair or
-device during playback, the original signal can be heard at its normal level for
-about a second. Both are being looked into.
+On some multi-channel interfaces, the routed sound can be clearly quieter than the
+original signal. When you add or remove an output pair or device during playback,
+the original signal can be heard at its normal level for about a second. Both are
+being looked into.
 
 #### Launch at Login is reset after the update
 
@@ -230,7 +230,8 @@ waits 200 ms and rebuilds; while nobody reads the tap, macOS sends the original
 signal to the hardware (`CATapDescription.h`). If the routed path is quieter than
 the original, this gap is heard as a jump to the original level for roughly half a
 second to a second. `restartRouting` has the same gap. Separately, a tester reported
-a constant lower level on an interface without a hardware volume control; the cause
+a constant lower level on a multi-channel interface (volume control type not yet
+confirmed); the cause
 is open (stereo mixdown of the global tap, the app's software volume, or the system
 volume of another default device are the candidates). Both are not changed in this
 build. Analysis and measurement plan: `docs/v4.1.1/17-analyse-feedback-2-und-plan.md`.
@@ -250,7 +251,7 @@ Covered by `VolumeControlChannelsTests`. No such device was available, so the
 branch is verified by unit tests only. Known limit: the system volume keys act on
 the device's preferred channel layout (`AudioHardwareService.h`), so pairs above
 1&2 may be attenuated in hardware too and then play at volume squared, which is
-20·log10(vol) below pair 1&2 (about 10 dB at 30 %, about 20 dB at 10 %), never
+20·log10(vol) below pair 1&2 (for example about 20 dB at 10 %), never
 louder. Further known limits: the volume control type is determined only when the
 default device changes; if the tracker's device ID does not match during a rebuild,
 pairs of a device with a main volume control also play at volume squared until the
@@ -260,7 +261,7 @@ own.
 #### Panel layout on Tahoe (Bug 1b)
 
 The footer reported an ideal width above the 292 pt the panel offers. The root
-container grew to about 339 pt and was centred in the 320 pt panel, which moved
+container grew to about 339 pt and was centered in the 320 pt panel, which moved
 everything 9.5 pt to the left. The panel width is now fixed, and the footer
 picks one of three layouts with `ViewThatFits` (one regular row, one tighter row,
 two rows). The geometry lives in `PanelLayout.swift` and is covered by

@@ -103,16 +103,16 @@
   Every pair of such a device now follows that control once. This rests on the
   assumption that the main volume control affects every channel of the device;
   covered by unit tests and checked by ear on one device, not measured. This
-  change does not affect interfaces without a hardware volume control (see Known
-  issues).
+  change does not affect interfaces without a hardware volume control. It does not
+  address the lower level listed under Known issues.
 
-- **Interfaces with volume controls only per channel no longer risk full volume on
-  higher pairs.** Some interfaces have no main volume control, only one per channel.
+- **Interfaces with volume controls only per channel: mute on channel 1 now silences
+  every pair, higher pairs stay attenuated in software.** Some interfaces have no main volume control, only one per channel.
   The app reads and sets channels 1 and 2 there. Pairs above 1&2 keep getting the
   system volume applied in software, and a mute on channel 1 now silences every
   pair. When unsure, the app now attenuates: such a pair can end up quieter than
-  pair 1&2 (if the hardware also lowers it: about 10 dB at 30 % system volume,
-  about 20 dB at 10 %), but not louder. Covered by unit tests;
+  pair 1&2 (if the hardware also lowers it, for example about 20 dB at 10 % system
+  volume), but not louder. Covered by unit tests;
   no device of this kind was available for testing.
 
 ### Changed
@@ -127,9 +127,9 @@
 ### Known issues (not fixed in this update)
 
 - **Clearly quieter than the original signal on some interfaces.** On some
-  interfaces without a hardware volume control, the routed sound can be clearly
-  quieter than the original signal. Reported by a tester on build 13, not yet
-  measured; the cause is under investigation (`docs/v4.1.1/17-analyse-feedback-2-und-plan.md`,
+  multi-channel interfaces, the routed sound can be clearly quieter than the
+  original signal. Reported by a tester on build 13 on a multi-channel interface
+  (volume control type not yet confirmed), not yet measured; the cause is under investigation (`docs/v4.1.1/17-analyse-feedback-2-und-plan.md`,
   section 4.2).
 - **About one second of the original signal when outputs change.** When an output
   pair or device is added or removed during playback, the routing is rebuilt. The
