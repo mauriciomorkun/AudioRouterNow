@@ -160,25 +160,7 @@ _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 
 ### For Everyone
 
-#### Two channel pairs on one interface play at the same level again
-
-If you route to two pairs of the same multi-channel interface (for example
-outputs 1&2 and 5&6) and that interface is your Mac's sound output, the second
-pair could be much quieter than the first, especially at low system volume. If
-the interface has a main volume control, both pairs now follow it in the same
-way. The cause we found for a short burst of louder sound when adding or removing
-a pair is removed as well; this has not yet been confirmed on a device.
-
-#### Safer volume on interfaces without a main volume control
-
-Some interfaces only have a volume control per channel. On those, pairs above
-1&2 keep following the system volume in software, and a mute on channel 1 now
-silences every pair.
-When in doubt the app turns a pair down rather than up. If the interface also
-lowers such a pair in hardware, it can be clearly quieter than pair 1&2: about
-10 dB at 30 % system volume and about 20 dB at 10 %. It is never louder.
-
-#### The panel is centred again on macOS Tahoe
+#### The panel is centred on macOS Tahoe
 
 On macOS Tahoe the content of the panel could sit closer to the left edge than to
 the right, with a dark strip at the right end of the waveform. The panel content
@@ -189,6 +171,32 @@ readable.
 
 Two statistics on the device cards were shown in German. They now read "Latency"
 and "Buffer".
+
+#### Volume on interfaces with a main volume control
+
+If you route to two pairs of the same multi-channel interface (for example
+outputs 1&2 and 5&6) and that interface is your Mac's sound output with a main
+hardware volume control, the second pair got the system volume twice and could be
+much quieter than the first, especially at low system volume. Every pair of such
+an interface now follows its volume control once. This was checked by ear on one
+interface, not measured. Interfaces without a hardware volume control are not
+affected by this change.
+
+#### Safer volume on interfaces without a main volume control
+
+Some interfaces only have a volume control per channel. On those, pairs above
+1&2 keep following the system volume in software, and a mute on channel 1 now
+silences every pair.
+When in doubt the app turns a pair down rather than up. If the interface also
+lowers such a pair in hardware, it can be clearly quieter than pair 1&2: about
+10 dB at 30 % system volume and about 20 dB at 10 %. It is never louder.
+
+#### Known issues, not fixed in this update
+
+On some interfaces without a hardware volume control, the routed sound can be
+clearly quieter than the original signal. When you add or remove an output pair or
+device during playback, the original signal can be heard at its normal level for
+about a second. Both are being looked into.
 
 #### Launch at Login is reset after the update
 
@@ -208,10 +216,24 @@ hardware attenuation and still got the software factor on top, so it played at
 volume squared. Slots are now matched on the device UID alone, so every pair of
 the default device with a main volume control (element 0) gets factor 1.0 and the
 hardware supplies the attenuation once. That element 0 scales every channel of the
-device is an assumption based on the user report, not a measurement. Because the
-factor no longer changes when the aggregate is rebuilt, the identified cause of the
-transient boost on adding or removing a pair is removed (unit tests, not confirmed
-on a device). Covered by `VolumeScalingTests`.
+device is an assumption, not a measurement (checked by ear on one device). Covered
+by `VolumeScalingTests`. In software mode (no hardware volume control) every slot
+gets the software factor before and after this change, so the level there is
+unchanged from 4.1.
+
+#### Known issues: original signal during a rebuild, lower level
+
+The change above does not remove the short boost on adding or removing a pair. The
+process tap uses `.mutedWhenTapped`
+(`FanOutEngine.swift`). `updateOutputs` tears down the aggregate and its IOProc,
+waits 200 ms and rebuilds; while nobody reads the tap, macOS sends the original
+signal to the hardware (`CATapDescription.h`). If the routed path is quieter than
+the original, this gap is heard as a jump to the original level for roughly half a
+second to a second. `restartRouting` has the same gap. Separately, a tester reported
+a constant lower level on an interface without a hardware volume control; the cause
+is open (stereo mixdown of the global tap, the app's software volume, or the system
+volume of another default device are the candidates). Both are not changed in this
+build. Analysis and measurement plan: `docs/v4.1.1/17-analyse-feedback-2-und-plan.md`.
 
 #### Devices with per-channel volume only (W2)
 

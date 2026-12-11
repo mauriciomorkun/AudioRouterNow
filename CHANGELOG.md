@@ -75,26 +75,6 @@
 
 ### Fixed
 
-- **A second channel pair on the same audio interface was much quieter.** When
-  routing to two pairs of the same multi-channel interface (for example analog 1&2
-  plus SPDIF 5&6) and that interface was the system output, the second pair got the
-  system volume applied twice, up to about 20 dB quieter at low system volume. If the
-  interface has a main volume control, every pair of it now follows that control
-  once. This rests on the assumption that the main volume control affects every
-  channel of the device; it has not been measured on such a device. The same change
-  keeps the volume factor of these pairs constant when the routing is rebuilt, which
-  removes the cause found for a short burst of louder audio when adding or removing
-  a pair (covered by unit tests; not confirmed on a device).
-
-- **Interfaces with volume controls only per channel no longer risk full volume on
-  higher pairs.** Some interfaces have no main volume control, only one per channel.
-  The app reads and sets channels 1 and 2 there. Pairs above 1&2 keep getting the
-  system volume applied in software, and a mute on channel 1 now silences every
-  pair. When unsure, the app now attenuates: such a pair can end up quieter than
-  pair 1&2 (if the hardware also lowers it: about 10 dB at 30 % system volume,
-  about 20 dB at 10 %), but not louder. Covered by unit tests;
-  no device of this kind was available for testing.
-
 - **On macOS Tahoe the panel content was shifted to the left.** The cards, buttons
   and sliders sat closer to the left edge than to the right, and the waveform header
   left a dark strip on the right. The cause was the footer row asking for more width
@@ -115,6 +95,26 @@
   "Latency" and "Buffer" instead of "Latenz" and "Puffer", like the rest of the
   English interface.
 
+- **A second channel pair on an interface with a main volume control got the
+  system volume twice.** When routing to two pairs of the same multi-channel
+  interface (for example analog 1&2 plus SPDIF 5&6) and that interface was the
+  system output with a main (device-wide) volume control, the second pair got the
+  system volume applied twice, up to about 20 dB quieter at low system volume.
+  Every pair of such a device now follows that control once. This rests on the
+  assumption that the main volume control affects every channel of the device;
+  covered by unit tests and checked by ear on one device, not measured. This
+  change does not affect interfaces without a hardware volume control (see Known
+  issues).
+
+- **Interfaces with volume controls only per channel no longer risk full volume on
+  higher pairs.** Some interfaces have no main volume control, only one per channel.
+  The app reads and sets channels 1 and 2 there. Pairs above 1&2 keep getting the
+  system volume applied in software, and a mute on channel 1 now silences every
+  pair. When unsure, the app now attenuates: such a pair can end up quieter than
+  pair 1&2 (if the hardware also lowers it: about 10 dB at 30 % system volume,
+  about 20 dB at 10 %), but not louder. Covered by unit tests;
+  no device of this kind was available for testing.
+
 ### Changed
 
 - **"Launch at Login" is reset after the update.** As in 4.1, the consent for the
@@ -123,6 +123,22 @@
   build 13 turns the option off for anyone who had it on. This is intended under
   Guideline 2.4.5(iii) (decision recorded in `docs/v4.1/09-final-report.md`,
   section 12.5). Re-enable it with the "Launch at Login" checkbox in the footer.
+
+### Known issues (not fixed in this update)
+
+- **Clearly quieter than the original signal on some interfaces.** On some
+  interfaces without a hardware volume control, the routed sound can be clearly
+  quieter than the original signal. Reported by a tester on build 13, not yet
+  measured; the cause is under investigation (`docs/v4.1.1/17-analyse-feedback-2-und-plan.md`,
+  section 4.2).
+- **About one second of the original signal when outputs change.** When an output
+  pair or device is added or removed during playback, the routing is rebuilt. The
+  process tap is created with `.mutedWhenTapped`, so while it is not being read
+  (teardown, 200 ms settle, rebuild) macOS sends the original signal straight to
+  the hardware again (`CATapDescription.h`). If the routed path is quieter than the
+  original, this is heard as a short jump to the original level. A full restart
+  of the routing has the same gap.
+  Details: `docs/v4.1.1/17-analyse-feedback-2-und-plan.md`, sections 2.3 and 3.7.
 
 ### Known limits
 
