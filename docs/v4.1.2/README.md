@@ -27,7 +27,7 @@ Stand 12.12.2026. Keiner dieser Schritte ist erledigt. Git-Schritte und alles mi
 |---|---|---|---|
 | A1 | Pruefung vor dem Push: `git log --oneline origin/main..release/4.1.1` (am Stand `5bd20dc` 40 Commits, dazu die Doku-Commits vom 12.12.2026), Namenspruefung ueber den ganzen Bereich (Messages, Autorfelder, hinzugefuegte Zeilen jedes Commits, Dateinamen, Branch- und Tagnamen) | Regel in `.claude/CLAUDE.md` (lokal); `release/4.1.1` hat keinen Upstream, `origin/main` = `82999c3` (12.12.2026) | Entwickler |
 | A2 | Push einzeln per Refspec, vorher Probelauf: `git push --dry-run origin refs/heads/release/4.1.1:refs/heads/release/4.1.1`. Nie `--all`, `--mirror`, `--tags`, `--force`, `--follow-tags` (lokale Tags v3.4.0 und v3.4.2 weichen von GitHub ab). Ob `fix/tahoe-ui-v4.1.1` zusaetzlich gepusht wird, ist offen (in `release/4.1.1` enthalten) | `docs/v4.1.1/10-offene-punkte.md`, Abschnitt 3 | Entwickler |
-| A3 | Tag `v4.1.1` auf **`29130cb`** (Archiv Build 13 aus diesem HEAD, `docs/v4.1.1/14-release-vorbereitung.md`, Abschnitt 9; Code bis `5bd20dc` unveraendert, `18`, Abschnitt 3), danach einzeln pushen (`refs/tags/v4.1.1:refs/tags/v4.1.1`). Alternative: Tag auf den letzten Doku-Commit; Entscheidung offen | kein Tag `v4.1.1` (`git tag -l`) | Entwickler |
+| A3 | Tag `v4.1.1` auf **`29130cb`** (Archiv Build 13 aus diesem HEAD, `docs/v4.1.1/14-release-vorbereitung.md`, Abschnitt 9; Code bis `5bd20dc` unveraendert, `18`, Abschnitt 3), danach einzeln pushen (`refs/tags/v4.1.1:refs/tags/v4.1.1`). Nachteil `29130cb`: der Tag-Stand zeigt CHANGELOG und RELEASE_NOTES mit D3 ("removes the cause found for a short burst of louder audio") und ohne Datum ("unreleased" bzw. "not yet released", geprueft 12.12.2026 per `git show 29130cb:CHANGELOG.md` und `git show 29130cb:RELEASE_NOTES.md`); Vorteil: entspricht exakt dem Archiv. Alternative: Tag auf den aktuellen Doku-Stand (Texte datiert, D3 korrigiert, Code unveraendert laut `docs/v4.1.1/18`, Abschnitt 3), dann aber nicht der exakte Archivstand. Entscheidung beim Entwickler | kein Tag `v4.1.1` (`git tag -l`) | Entwickler |
 | A4 | Merge `release/4.1.1` nach `main` (bei 4.1: Fast-Forward), Push `main` einzeln per Refspec | `main` = `82999c3` | Entwickler |
 | A5 | GitHub Release `v4.1.1` mit dem Abschnitt aus `RELEASE_NOTES.md` (inklusive Known issues) | nicht erstellt | Entwickler |
 | A6 | Landing Page und GitHub-Doku auf "4.1.1 released" (kein Deploy ohne Freigabe) | `landing-page/index.html` zeigt 4.1 (Alt-Texte "AudioRouterNow 4.1 ..."); Wurzel-`README.md` am 12.12.2026 nachgefuehrt, aber nicht gepusht | Entwickler |
@@ -155,3 +155,17 @@ Daten des Audio-Melders: Rueckfrage `17`, Abschnitt 7 (Fragen 1 bis 6, optional 
 Hinweis: In `17` sind die Schritte 9 bis 11 noch fuer 4.1.1 formuliert (Build 14 statt 13). Nach Weg A
 geht 4.1.1 mit Build 13; fuer 4.1.2 gelten die Schritte sinngemaess mit der dann naechsten Build-Nummer.
 Die Zahl 14 ist nur dann richtig, wenn bis dahin kein weiterer Build hochgeladen wird.
+
+Messprotokoll: unter `docs/v4.1.2/01-messprotokoll.md` (nicht `docs/v4.1.1/18-messprotokoll.md` wie in
+`17`, Abschnitt 6 geplant: die Nummer 18 ist durch `docs/v4.1.1/18-release-protokoll.md` vergeben).
+
+Launch at Login: Der Sprung auf Build 14 setzt "Launch at Login" bei Bestandsnutzern erneut zurueck.
+Mechanismus: Die Zustimmung gilt nur, wenn sie fuer die aktuelle `CFBundleVersion` erteilt wurde
+(`v4/AudioRouterNow4/EngineController.swift:131-139`, `hasValidLaunchAtLoginConsent`). Das muss in
+What's New von 4.1.2 stehen.
+
+Release-Abschluss 4.1.2 (nach der Freigabe durch Apple, **nur auf ausdrueckliche Anweisung des
+Entwicklers**): Namenspruefung ueber den ganzen zu pushenden Bereich (Messages, Autorfelder,
+hinzugefuegte Zeilen jedes Commits, Dateinamen, Branch- und Tagnamen); Push einzeln per Refspec, nie
+`--all`, `--mirror`, `--tags`, `--force`, `--follow-tags`; Tag `v4.1.2` und einzeln pushen; Merge nach
+`main` und `main` einzeln pushen; GitHub Release `v4.1.2` mit dem Abschnitt aus `RELEASE_NOTES.md`.

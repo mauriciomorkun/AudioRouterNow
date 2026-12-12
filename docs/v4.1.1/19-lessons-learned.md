@@ -61,7 +61,11 @@ Jeder Punkt: was geschah, Beleg, Regel fuer kuenftige Updates. Die Regeln gelten
   protokolliert.
 - **Beleg:** `v4/AudioRouterNow4/EngineController.swift:181-183` (Kommentar "Default: ON,
   macOS-seitige Default-Wechsel ... werden zurueckgesetzt", Startwert `true` in
-  `loadLockOutputDevice`); die Rueckfrage an den Melder fragt den Schalter ab (`17`, Abschnitt 7,
+  `loadLockOutputDevice`, `EngineController.swift:195-197`); Verhalten am Code: `17`, Abschnitt 3.5
+  (StableOutput, `v4/AudioRouterKit/Sources/AudioRouterKit/DeviceLifecycleManager.swift:229-258`),
+  nachgeprueft 12.12.2026: `handleDefaultOutputChanged` setzt bei aktivem Lock einen Wechsel der
+  Standardausgabe auf das gesperrte Geraet zurueck und folgt dem neuen Geraet nur, wenn das gesperrte
+  nicht mehr aufloesbar ist. Die Rueckfrage an den Melder fragt den Schalter ab (`17`, Abschnitt 7,
   Frage 5).
 - **Regel:** Im Testprotokoll den Zustand von "Lock output device" und "Exclusive routing" notieren;
   fuer Tests mit Wechsel der Systemausgabe "Lock output device" vorher bewusst aus- oder einschalten
@@ -91,11 +95,13 @@ Jeder Punkt: was geschah, Beleg, Regel fuer kuenftige Updates. Die Regeln gelten
   ("UI-Melder", "Audio-Melder", CASE-Nummer). Keine Initialen-Kuerzel. Pruefung der gestagten Diffs
   vor jedem Commit und des ganzen Bereichs vor jedem Push.
 
-## (h) Hardware-Vorfall am Entwickler-Mac ist kein App-Fehler
+## (h) Hardware-Vorfall am Entwickler-Mac: Zusammenhang mit der App nicht belegt
 
 - **Was:** Am 07./08.12.2026 war die Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft). Nach
   Angabe des Entwicklers gab es am 08.12. und 09.12. einen Vorfall mit Dock und Komplete Audio 6.
   Ein Zusammenhang mit AudioRouterNow ist nicht belegt; Einzelheiten zur Hardware stehen nicht im Repo.
+  Am 08.12. abends war die Komplete Audio 6 wieder am USB (`16`, Verlauf, ohne ioreg-Protokoll; `11`,
+  E-neu: unter den gespeicherten Ausgaben der Hoerprobe). Die Ursache des Ausfalls ist offen.
 - **Beleg:** `16-uebergabe-naechste-session.md`, Schritt 0 (Verlauf) und `10`, Punkt 1d; der Vorfall
   vom 08./09.12. nur als Entwickleraussage.
 - **Regel:** Vor einer Hoerprobe oder Messung die Geraete am USB-Bus pruefen (`ioreg`-Zaehlung,
