@@ -1,6 +1,6 @@
 # v4.1.1: Offene Punkte
 
-Stand: 2026-12-12, Nachtrag Veroeffentlichung (vorher: 2026-12-11, Nachtrag Weg A; 2026-12-07 abends, W2-Absicherung in Build 13 und Restrisiken; 2026-12-06, Vergleich am Entwickler-Mac)
+Stand: 2026-12-12, Nachtrag Veroeffentlichung (vorher: 2026-12-11, Nachtrag Weg A; 2026-12-07 abends, W2-Absicherung in Build 13 und Restrisiken; 2026-12-07, Vergleich am Entwickler-Mac)
 
 **Nachtrag 12.12.2026 (gilt vor allen aelteren Angaben):** 4.1.1 (Build 13) ist veroeffentlicht
 12.12.2026 (Angabe des Entwicklers; iTunes-Lookup GB 2026-12-12T09:32:14Z, DE und US zu dem Zeitpunkt
@@ -26,7 +26,7 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 | Nr. | Punkt | Status | Wer |
 |---|---|---|---|
 | 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | UI teilweise erfolgt 07.12.2026 (Vergleich V1, Teil A); Hoerprobe vom Vormittag mit einem Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt; Hoerprobe Build 13 am 08.12.2026: E6 bis E8 ok, E5, E9, E10 nicht belegt (`11`); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
-| 1d | Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12.2026, 16:23, und 08.12.2026, 06:00) | offen, Vorgehen `16`, Schritt 0; Zusammenhang mit der App nicht belegt | Nutzer |
+| 1d | Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12.2026, 16:23, und 08.12.2026, 06:00) | erledigt 08.12.2026 abends (`16`, Verlauf: beide NI-Geraete am USB, Angabe ohne ioreg-Protokoll; `11`, E-neu: Komplete Audio 6 unter den gespeicherten Ausgaben der Hoerprobe), Ursache des Ausfalls offen; Zusammenhang mit der App nicht belegt | Nutzer |
 | 1c | Bestaetigung durch den UI-Melder | seit Veroeffentlichung (12.12.2026) moeglich, Benachrichtigung offen (Entwickler sendet) | Nutzer, danach UI-Melder |
 | 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | im Code abgesichert (Build 13, `4b8d7e2`), durch Unit-Tests belegt, am Geraet nicht geprueft (kein passendes Geraet vorhanden). Welcher Zweig beim Audio-Melder greift, ist offen (`17`, Abschnitte 2.2 und 4.2: ein Hauptregler seines Geraets wurde nie geprueft); im Software-Modus aendert Build 13 nichts am Pegel | Entwickler, 4.1.2 (`docs/v4.1.2/README.md`) |
 | 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
@@ -215,8 +215,13 @@ Checkliste fuer den Tester:
   Build 13 ist mit E6 bis E8 bestanden (08.12.2026). Push nur auf Anweisung des Nutzers, nach der Freigabe durch Apple (`16`,
   Schritt 6). Eine Bestaetigung durch den UI-Melder ist vor dem Release nicht moeglich und daher keine
   Bedingung (Restrisiko siehe 1b).
-- Nur einzeln per Refspec, vorher als Probelauf:
+- Nur einzeln per Refspec, vorher als Probelauf. Massgeblich ist seit dem Release `release/4.1.1`:
+  nur dieser Branch enthaelt `29130cb` (Archiv Build 13, Vorschlag fuer den Tag `v4.1.1`) und alle
+  Doku-Commits (geprueft 12.12.2026 mit `git branch --contains 29130cb`):
+  `git push --dry-run origin refs/heads/release/4.1.1:refs/heads/release/4.1.1`
+  Fassung vom 07.12.2026 (Verlauf, nur noch optional, da in `release/4.1.1` enthalten):
   `git push --dry-run origin refs/heads/fix/tahoe-ui-v4.1.1:refs/heads/fix/tahoe-ui-v4.1.1`
+  Gleiche Angabe wie `../v4.1.2/README.md`, A2.
 - Nie `--all`, `--mirror`, `--tags`, `--force`, `--follow-tags`. Die lokalen Tags v3.4.0 und
   v3.4.2 weichen von GitHub ab; `--all` wuerde weitere lokale Branches veroeffentlichen.
 - `fix/case-004-multi-pair-offset` ist im Branch enthalten und muss nicht separat gepusht werden.

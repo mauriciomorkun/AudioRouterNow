@@ -4,7 +4,8 @@ Stand: 2026-12-07, Nachtrag Build 13 in Abschnitt 9 (die Abschnitte 1 bis 8 besc
 
 > Nachtrag 12.12.2026: Build 13 (Archiv aus `29130cb`, Abschnitt 9) ist als 4.1.1 veroeffentlicht
 > 12.12.2026. Chronik: [`18-release-protokoll.md`](18-release-protokoll.md).
-Branch: `release/4.1.1` (lokal, nicht gepusht, kein Tag), abgezweigt vom bereinigten Stand von
+
+Stand 07.12.2026 (Verlauf): Branch `release/4.1.1` (lokal, nicht gepusht, kein Tag), abgezweigt vom bereinigten Stand von
 `fix/tahoe-ui-v4.1.1` (`614424e`). Nicht erfolgt und nur auf Anweisung des Entwicklers: Upload,
 Eintragen der Texte, Einreichung, Tag, Merge nach `main`, Push.
 

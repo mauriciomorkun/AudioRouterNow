@@ -145,7 +145,7 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 - [x] CHANGELOG-Abschnitt 4.1.1 (12) ohne Datum, RELEASE_NOTES-Abschnitt 4.1.1 angelegt (`8316a52`, seit `29130cb` auf Build 13)
 - [x] Archiv Build 12 gebaut, Preflight ohne Abbruch (07.12.2026, `14-release-vorbereitung.md`) (ueberholt)
 - [x] W2 im Code abgesichert, Build 12 auf 13, neues Archiv 4.1.1 (13) (07.12.2026, `15-plan-w2-kanalregler.md`)
-- [ ] Komplete Audio 6 MK2 wieder am USB-Bus (`16`, Schritt 0)
+- [x] Komplete Audio 6 MK2 wieder am USB-Bus (08.12.2026 abends; `16`, Verlauf, ohne ioreg-Protokoll; `11`, E-neu), Ursache des Ausfalls offen
 - [x] Hoerprobe Build 13: E6 bis E8 ok (08.12.2026, nicht gemessen); E5, E9, E10 nicht belegt (`11`, Teil E-neu)
 - [ ] Anmeldeobjekte pruefen (`16`, Schritt 3)
 - [x] CHANGELOG und RELEASE_NOTES datiert (12.12.2026)
