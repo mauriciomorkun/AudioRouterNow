@@ -1,9 +1,15 @@
 # AudioRouterNow v4.1.1 - Uebersicht
 
-Stand: 2026-12-07, Nachtrag 2026-12-11
+Stand: 2026-12-07, Nachtraege 2026-12-11 und 2026-12-12
 Vorgaenger: v4.1 (Build 11), released 2026-11-26
 Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 
+> **Nachtrag 12.12.2026:** 4.1.1 (Build 13) ist **veroeffentlicht 12.12.2026** (Angabe des
+> Entwicklers; iTunes-Lookup GB 09:32 UTC, andere Storefronts zu dem Zeitpunkt noch 4.1). Push, Tag,
+> Merge, GitHub Release und Benachrichtigungen sind offen ([`../v4.1.2/README.md`](../v4.1.2/README.md),
+> Abschnitt 0). Chronik: [`18-release-protokoll.md`](18-release-protokoll.md), Lehren:
+> [`19-lessons-learned.md`](19-lessons-learned.md).
+>
 > **Nachtrag 11.12.2026:** Aussage zum Spike widerlegt (Bericht 17, 2.2 und 2.3), Build 13
 > hochgeladen am 08.12., Hoerprobe E6 bis E8 ok, Weg A beschlossen; massgeblich ist
 > [`docs/v4.1.1/16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md).
@@ -23,9 +29,9 @@ Inhaltsverzeichnis aller Dokumente: [`README.md`](README.md)
 | Fix Tahoe-UI, Bug 1b (Inhalt nach links verschoben) | Ursache gemessen und behoben (Versuch 9), committet; am 07.12.2026 auf dem Entwickler-Mac reproduziert (Store 4.1: Cards-Rand 9/47 px) und behoben (4.1.1: 28/28 px); Mac des UI-Melders ungeprueft |
 | Branch | `fix/tahoe-ui-v4.1.1` (enthaelt `fix/case-004-multi-pair-offset`), darauf `release/4.1.1` mit 4.1.1 (13); lokal, nicht gepusht |
 | Tests am Commit-Stand | Build 13 (`29130cb`): 81 swift-testing plus 155 XCTest gruen, `xcodebuild test` 236 Tests; vorher (`b85c87d`) 81 plus 133 |
-| Archiv | "AudioRouterNow4 07-12-2026, 11.44", 4.1.1 (13), massgeblich, am 08.12.2026 um 20:19 zu App Store Connect hochgeladen, nicht eingereicht; "10.53" (Build 12) ueberholt; ob Build 12 hochgeladen wurde, ist unbekannt |
+| Archiv | "AudioRouterNow4 07-12-2026, 11.44", 4.1.1 (13), massgeblich, am 08.12.2026 um 20:19 zu App Store Connect hochgeladen, veroeffentlicht 12.12.2026; "10.53" (Build 12) ueberholt; ob Build 12 hochgeladen wurde, ist unbekannt |
 | Audits | Selbst-Audit plus zwei unabhaengige Audits fuer Bug 1b und die Audit-Fixes (`04`, `05`, `08`, `09`) |
-| Push | nur auf Anweisung des Nutzers (Verifikation auf dem Entwickler-Mac erfolgt); der UI-Melder kann erst nach Veroeffentlichung pruefen |
+| Push | offen, nur auf Anweisung des Nutzers, einzeln per Refspec; der UI-Melder kann seit der Veroeffentlichung (12.12.2026) pruefen, Benachrichtigung offen |
 | Offene Punkte | Erstes To-do: [`16-uebergabe-naechste-session.md`](16-uebergabe-naechste-session.md); alle Punkte: [`10-offene-punkte.md`](10-offene-punkte.md), Geraetetest: [`11-geraetetest-checkliste.md`](11-geraetetest-checkliste.md) |
 
 v4.1.1 ist ein Bugfix-Update ohne neue Features (Tahoe-UI; CASE-004-B nur als Teilfall Hauptregler, der Fall des Audio-Melders ist nicht behoben).
@@ -124,7 +130,7 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 
 ---
 
-## Ausstehend vor Release
+## Ausstehend vor Release (Stand 12.12.2026: veroeffentlicht, Reste siehe `../v4.1.2/README.md`, Abschnitt 0)
 
 - [x] Verifikation UI auf dem Entwickler-Mac (macOS 26.7.3), aktiver Zustand, Teil A der Checkliste
       (07.12.2026). Weitere Zustaende (B, C, D) nicht geprueft, siehe `11-geraetetest-checkliste.md`.
@@ -142,9 +148,10 @@ nachher 28/28 px), `evidence/`. Neue Tests in `PanelLayoutTests.swift` (67 auf 8
 - [ ] Komplete Audio 6 MK2 wieder am USB-Bus (`16`, Schritt 0)
 - [x] Hoerprobe Build 13: E6 bis E8 ok (08.12.2026, nicht gemessen); E5, E9, E10 nicht belegt (`11`, Teil E-neu)
 - [ ] Anmeldeobjekte pruefen (`16`, Schritt 3)
-- [ ] CHANGELOG datieren (erst bei Veroeffentlichung)
+- [x] CHANGELOG und RELEASE_NOTES datiert (12.12.2026)
 - [x] Upload Archiv 11.44 (Build 13) am 08.12.2026, 20:19
-- [ ] TestFlight (Trinkgelder, "What to Test" nach `13`, Abschnitt 3), Einreichung App Store Connect (Weg A, nur auf Anweisung)
+- [x] Einreichung und Veroeffentlichung (Weg A, Build 13): veroeffentlicht 12.12.2026 (Angabe des Entwicklers); Datum der Einreichung nicht im Repo belegt
+- [ ] TestFlight: Trinkgelder und "What to Test" nach `13`, Abschnitt 3 (Stand unbekannt, Entwickler fragen)
 - [ ] Benachrichtigung an den UI-Melder und den Audio-Melder (CASE-004-B; dem Audio-Melder sagen, dass 4.1.1 seinen Fall nicht behebt)
-- [ ] Nach Veroeffentlichung: beim UI-Melder nachfragen, ob die Darstellung auf seinem Mac stimmt
+- [ ] Seit Veroeffentlichung offen: beim UI-Melder nachfragen, ob die Darstellung auf seinem Mac stimmt
       (erst dann ist Bug 1b auf seinem Geraet bestaetigt)

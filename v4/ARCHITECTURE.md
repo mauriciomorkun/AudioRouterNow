@@ -132,7 +132,12 @@ Zwei Punkte, die beim Ändern dieser Stelle zu kennen sind:
   **geräteweit** (CASE-004-B). Hat ein Gerät mehrere Kanalpaare (z. B. analog
   1&2 plus SPDIF 5&6), bekommen **alle** Slots dieses Geräts Faktor 1.0.
   Grundlage ist die Nutzermeldung zu CASE-004-B (zweites Paar ca. 20 dB leiser,
-  passend zu `vol²`); gemessen ist die geräteweite Wirkung nicht.
+  passend zu `vol²`); gemessen ist die geräteweite Wirkung nicht. Nachtrag
+  (12.12.2026, 4.1.1 veröffentlicht): Ob das Gerät des Audio-Melders überhaupt
+  einen Hauptregler hat, ist nie geprüft; seine Rückmeldung zu Build 13 meldet die
+  Absenkung unverändert. Der Fall CASE-004-B ist in 4.1.1 nicht behoben, Analyse
+  in [`docs/v4.1.1/17-analyse-feedback-2-und-plan.md`](../docs/v4.1.1/17-analyse-feedback-2-und-plan.md)
+  (Abschnitte 1 und 2.2), Plan in [`docs/v4.1.2/README.md`](../docs/v4.1.2/README.md).
 - Nur Kanalregler (seit 4.1.1 Build 13, W2): `VolumeTracker` liest dann nur
   Kanal 1 und schreibt Kanal 1/2. `VolumeTracker.resolveVolumeControl` liefert
   `DefaultVolumeControl` (`.main`, `.channels(Set)`, `.software`) mit den

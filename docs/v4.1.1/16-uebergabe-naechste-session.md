@@ -1,6 +1,6 @@
 # v4.1.1: Uebergabe an die naechste Session
 
-Stand: 2026-12-11 (Weg A beschlossen). Fruehere Fassungen: 07.12.2026, 08.12.2026.
+Stand: 2026-12-12 (4.1.1 veroeffentlicht). Fruehere Fassungen: 07.12.2026, 08.12.2026, 11.12.2026.
 Branch: `release/4.1.1` (lokal, nicht gepusht, kein Tag), Code-Stand unveraendert seit `29130cb`
 (Archiv Build 13), danach nur Doku-Commits.
 Zweck: Diese Datei ist das **erste To-do der naechsten Session**. Vorab pruefen:
@@ -8,7 +8,41 @@ Zweck: Diese Datei ist das **erste To-do der naechsten Session**. Vorab pruefen:
 
 ---
 
-## Aktueller Stand (11.12.2026)
+## Aktueller Stand (12.12.2026)
+
+| Punkt | Stand | Beleg |
+|---|---|---|
+| Veroeffentlichung | **4.1.1 (Build 13) veroeffentlicht 12.12.2026** im Mac App Store | Angabe des Entwicklers (Freigabe in App Store Connect); iTunes-Lookup GB: 4.1.1, `currentVersionReleaseDate` 2026-12-12T09:32:14Z; DE und US zu dem Zeitpunkt noch 4.1 (Cache, Propagation nicht belegt) |
+| Eingereichte Texte | Fassung nach `a36d29b` bis `5bd20dc` | `13-appstore-texte.md` (Notiz oben) |
+| Datum der Einreichung, der Freigabe durch Apple, "What to Test" in TestFlight | nicht im Repo belegt | Entwickler fragen |
+| Fall des Audio-Melders (CASE-004-B) | in 4.1.1 **nicht** behoben; Known issues in den Texten | `17`, `CHANGELOG.md`, `RELEASE_NOTES.md` |
+| Rueckfrage an den Audio-Melder (`17`, Abschnitt 7) | Text bereitgestellt; Versand und Antwort nicht belegt | Entwickler fragen |
+| Push, Tag `v4.1.1`, Merge, GitHub Release | **nicht erfolgt** | `git rev-parse main` = `82999c3` = `origin/main`; kein Upstream fuer `release/4.1.1`; kein Tag `v4.1.1` (`git tag -l`, 12.12.2026) |
+| Benachrichtigung UI-Melder, Audio-Melder; Landing Page | **nicht erfolgt** | `landing-page/index.html` zeigt die 4.1-Bilder (Alt-Texte "AudioRouterNow 4.1 ...") |
+| Chronik, Lehren | angelegt | `18-release-protokoll.md`, `19-lessons-learned.md` |
+
+## ERSTES TO-DO (Stand 12.12.2026, Reihenfolge einhalten)
+
+Die gepflegte Liste mit Begruendung, Abhaengigkeiten und Entscheidern steht in
+[`../v4.1.2/README.md`](../v4.1.2/README.md), Abschnitte 0 und 0a. Kurzfassung:
+
+1. Rueckfrage an den Audio-Melder: Versandstand klaeren, sonst senden (`17`, Abschnitt 7). Danach
+   Release-Info an ihn, ausdruecklich ohne Fix-Versprechen: 4.1.1 behebt seinen Fall nicht.
+2. Mail an den UI-Melder (Entwickler sendet, Text liegt beim Entwickler): 4.1.1 ist veroeffentlicht,
+   Bitte um Rueckmeldung, ob die Darstellung auf seinem Mac stimmt.
+3. Release-Abschluss im Git, **nur auf ausdrueckliche Anweisung**: Namenspruefung ueber den ganzen
+   Bereich `origin/main..release/4.1.1`, Push einzeln per Refspec, Tag `v4.1.1` auf `29130cb`
+   (Commit des Archivs Build 13, `14`, Abschnitt 9), Merge nach `main`, GitHub Release mit den
+   Release Notes. Nie `--all`, `--mirror`, `--tags`, `--force`, `--follow-tags`.
+4. Landing Page und GitHub-Doku auf "4.1.1 released" (nur mit Freigabe, kein Deploy ohne Anweisung).
+5. 4.1.2: Messung zuerst (M1 bis M5 auf `diag/level-4.1.1`, nicht mergen), dann Fix der Luecke
+   (B1 oder B2), D1, D2; Daempfungskorrektur erst 4.2 (R1, Gehoerschutz).
+6. Zweitrangig: Trinkgelder in TestFlight bzw. im Store, Layout-Reste (B1, B3 bis B6, C, D2, D3 in
+   `11`), Anmeldeobjekte, Aufraeumliste (`10`, Abschnitt 7) erst nach dem Push.
+
+---
+
+## Stand 11.12.2026 (Verlauf, ueberholt durch die Veroeffentlichung)
 
 | Punkt | Stand | Beleg |
 |---|---|---|
@@ -22,7 +56,7 @@ Zweck: Diese Datei ist das **erste To-do der naechsten Session**. Vorab pruefen:
 | Rueckfrage an den Audio-Melder (`17`, Abschnitt 7) | zu senden bzw. Versandstand beim Entwickler (nicht belegt) | |
 | Push, Tag, Merge | nicht erfolgt, nur auf Anweisung | |
 
-## ERSTES TO-DO (Stand 11.12.2026, Reihenfolge einhalten)
+## ERSTES TO-DO vom 11.12.2026 (Verlauf; Schritte 3 und 4 erledigt durch die Veroeffentlichung am 12.12.2026)
 
 1. TestFlight: "What to Test" fuer Build 13 auf den Text aus `13`, Abschnitt 3, bringen (nachtraeglich
    bearbeitbar, falls schon der alte Text eingetragen ist).

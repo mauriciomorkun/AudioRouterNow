@@ -1,8 +1,15 @@
 # v4.1.1: Offene Punkte
 
-Stand: 2026-12-11, Nachtrag Weg A (vorher: 2026-12-07 abends, W2-Absicherung in Build 13 und Restrisiken; 2026-12-06, Vergleich am Entwickler-Mac)
+Stand: 2026-12-12, Nachtrag Veroeffentlichung (vorher: 2026-12-11, Nachtrag Weg A; 2026-12-07 abends, W2-Absicherung in Build 13 und Restrisiken; 2026-12-06, Vergleich am Entwickler-Mac)
 
-**Nachtrag 11.12.2026 (gilt vor den aelteren Angaben unten):** Hoerprobe Build 13 am 08.12.2026: E6 bis
+**Nachtrag 12.12.2026 (gilt vor allen aelteren Angaben):** 4.1.1 (Build 13) ist veroeffentlicht
+12.12.2026 (Angabe des Entwicklers; iTunes-Lookup GB 2026-12-12T09:32:14Z, DE und US zu dem Zeitpunkt
+noch 4.1). Der Fall CASE-004-B des Audio-Melders ist darin nicht behoben (`17`). Offen bleiben Push,
+Tag, Merge, GitHub Release, Benachrichtigungen, Landing Page und Aufraeumliste; die gepflegte Liste mit
+Reihenfolge steht in [`../v4.1.2/README.md`](../v4.1.2/README.md), Abschnitt 0. Chronik:
+[`18-release-protokoll.md`](18-release-protokoll.md).
+
+**Nachtrag 11.12.2026:** Hoerprobe Build 13 am 08.12.2026: E6 bis
 E8 ok (Aussage des Entwicklers, nicht gemessen). Build 13 am 08.12.2026, 20:19 Uhr hochgeladen. Der
 Audio-Melder meldete am 11.12.2026 zu Build 13 unveraendert eine Absenkung und einen kurzen Ruecksprung
 auf den Originalpegel beim Hinzufuegen oder Entfernen (`17-analyse-feedback-2-und-plan.md`). Die
@@ -20,13 +27,13 @@ Repos). Diese Datei haelt fest, was offen ist und was erledigt wurde.
 |---|---|---|---|
 | 1 | Verifikation vor Release auf dem Entwickler-Mac: UI und Hoerprobe CASE-004-B | UI teilweise erfolgt 07.12.2026 (Vergleich V1, Teil A); Hoerprobe vom Vormittag mit einem Build vor der W2-Absicherung, CASE-004-B-Zweig wahrscheinlich nicht beruehrt; Hoerprobe Build 13 am 08.12.2026: E6 bis E8 ok, E5, E9, E10 nicht belegt (`11`); Zustaende B bis D nicht geprueft, siehe 1a | Nutzer |
 | 1d | Komplete Audio 6 MK2 nicht am USB-Bus (lesend geprueft 07.12.2026, 16:23, und 08.12.2026, 06:00) | offen, Vorgehen `16`, Schritt 0; Zusammenhang mit der App nicht belegt | Nutzer |
-| 1c | Bestaetigung durch den UI-Melder | erst nach Veroeffentlichung im App Store, keine Vorbedingung | Nutzer, danach UI-Melder |
+| 1c | Bestaetigung durch den UI-Melder | seit Veroeffentlichung (12.12.2026) moeglich, Benachrichtigung offen (Entwickler sendet) | Nutzer, danach UI-Melder |
 | 2 | W2 Lautstaerke weiterer Kanalpaare (Geraete ohne Hauptregler) | im Code abgesichert (Build 13, `4b8d7e2`), durch Unit-Tests belegt, am Geraet nicht geprueft (kein passendes Geraet vorhanden). Welcher Zweig beim Audio-Melder greift, ist offen (`17`, Abschnitte 2.2 und 4.2: ein Hauptregler seines Geraets wurde nie geprueft); im Software-Modus aendert Build 13 nichts am Pegel | Entwickler, 4.1.2 (`docs/v4.1.2/README.md`) |
 | 3 | Push des Branches | offen, nur auf Anweisung | Nutzer |
 | 4 | Nit-Punkte aus den Audits | teils erledigt, Rest bewusst belassen | siehe Tabelle |
 | 5 | Marketing-Grenzfaelle in `docs/v4.1/README.md` | Entscheidung offen | Nutzer |
-| 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (13) angelegt, ohne Datum; Datum bei Veroeffentlichung | Release |
-| 10 | Upload, Einreichung (Archiv 4.1.1 (13) "11.44", das Archiv mit Build 12 "10.53" ist ueberholt) | Upload Build 13 erledigt 08.12.2026, 20:19 Uhr; Einreichung nach Weg A mit Build 13 vorgesehen, nur auf Anweisung; ob Build 12 hochgeladen wurde, ist unbekannt (bei der Build-Auswahl nicht waehlen) | Nutzer |
+| 6 | CHANGELOG und RELEASE_NOTES | Abschnitte 4.1.1 (13) datiert auf 2026-12-12 (released) | erledigt |
+| 10 | Upload, Einreichung (Archiv 4.1.1 (13) "11.44", das Archiv mit Build 12 "10.53" ist ueberholt) | Upload Build 13 erledigt 08.12.2026, 20:19 Uhr; eingereicht nach Weg A und veroeffentlicht 12.12.2026 (Datum der Einreichung nicht im Repo belegt); ob Build 12 hochgeladen wurde, ist unbekannt (bei der Build-Auswahl nicht waehlen) | Nutzer |
 | 7 | Aufraeumliste lokaler Altdaten | offen, erst nach Push | Nutzer |
 | 8 | Gepushte Altlasten | bekannt, nicht angefasst | Nutzer |
 | 9 | Nebenbefunde an den Device-Cards, vorgemerkt fuer 4.2 | festgehalten fuer 4.2, ausser Punkt d (englische Labels, in 4.1.1 umgesetzt) | Entwicklung (4.2) |
@@ -254,8 +261,8 @@ bereits entfernt (Audit-Fix B, `07-audit-fixes-log.md`).
   "Not changed in this update" zu W2 war nach dem Fix falsch und ist ersetzt (Fixed-Eintrag plus
   "Known limits"). Die fruehere Aussage, die Ursache des kurzen lauten Tons sei beseitigt, war falsch (D3 in `17`)
   und ist am 11.12.2026 durch "Known issues" ersetzt.
-  Bei Veroeffentlichung datieren.
-- `RELEASE_NOTES.md`: Abschnitt "4.1.1 (Build 13), not yet released".
+  Am 12.12.2026 datiert (`[4.1.1 (13)], 2026-12-12`, Status "released 2026-12-12").
+- `RELEASE_NOTES.md`: Abschnitt "4.1.1 (Build 13), December 12, 2026" (vorher "not yet released").
 - Versionsbump erledigt auf `release/4.1.1` (`76003b7` auf 12, `a8dff91` auf 13), Archiv und Preflight siehe
   `14-release-vorbereitung.md`.
 

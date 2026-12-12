@@ -1,5 +1,11 @@
 # v4.1.1: Texte fuer App Store Connect (Fassung "Weg A")
 
+> **Notiz 12.12.2026: eingereichte und veroeffentlichte Fassung.** Die Texte in den Abschnitten 1 bis 3
+> sind die Fassung nach den Commits `a36d29b` bis `5bd20dc` und wurden so eingereicht (Angabe des
+> Entwicklers). Version 4.1.1 (Build 13) ist veroeffentlicht 12.12.2026. Die Texte unten bleiben
+> unveraendert; die Lagebeschreibung "nicht angelegt und nicht eingereicht" ist damit ueberholt.
+> Chronik: [`18-release-protokoll.md`](18-release-protokoll.md).
+
 Stand: 2026-12-11. Fassung fuer Version 4.1.1 mit dem unveraenderten **Build 13**, vom Entwickler vor
 dem Eintragen zu lesen. Nur belegte Aussagen, keine Namen, keine Superlative, kein Versprechen eines
 Fixes oder eines Datums. Die Fassung vom 09.12.2026 ist ueberholt und darf nicht eingetragen werden.

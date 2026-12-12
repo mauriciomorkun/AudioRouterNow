@@ -1,6 +1,11 @@
 # v4.1.1: Geraetetest-Checkliste
 
-Stand: 2026-12-11 (Nachtrag Weg A; Ergebnisse vom 08.12.2026 abends unveraendert)
+Stand: 2026-12-12 (Nachtrag Veroeffentlichung; vorher 2026-12-11, Nachtrag Weg A; Ergebnisse vom 08.12.2026 abends unveraendert)
+
+Nachtrag 12.12.2026: 4.1.1 (Build 13) ist veroeffentlicht 12.12.2026 (Angabe des Entwicklers, Lookup
+GB). Die offenen Zeilen (B1, B3 bis B6, C, D2, D3, E5, E9, E10) sind nicht nachgeholt und bleiben
+offen; sie sind jetzt Folgepunkte (`../v4.1.2/README.md`, Abschnitt 0). Der UI-Melder kann seit der
+Veroeffentlichung pruefen, seine Rueckmeldung steht aus.
 
 Nachtrag 11.12.2026: Build 13 wurde am 08.12.2026 hochgeladen. Der Audio-Melder meldete am 11.12.2026
 zu Build 13 eine unveraenderte Absenkung und einen kurzen Ruecksprung auf den Originalpegel beim
@@ -185,4 +190,4 @@ Version 4.1.1 (13). Leise beginnen. Vorher pruefen, dass beide NI-Geraete am USB
 | Abweichungen (Nr., Beschreibung, Screenshot) | D1 (siehe dort) |
 | Vergleich Store-Version 4.1 (V1) durchgefuehrt? | ja, 07.12.2026, Verschiebung in 4.1 reproduziert, in 4.1.1 behoben |
 | Freigabe Push (Nutzerentscheid) | |
-| Nach Release: Rueckmeldung des UI-Melders (Datum, Ergebnis) | |
+| Nach Release: Rueckmeldung des UI-Melders (Datum, Ergebnis) | offen (Stand 12.12.2026: veroeffentlicht, Benachrichtigung noch nicht gesendet) |

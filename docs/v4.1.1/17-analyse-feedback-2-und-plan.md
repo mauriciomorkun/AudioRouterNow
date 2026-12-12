@@ -1,5 +1,10 @@
 # v4.1.1: Analyse der zweiten Audio-Rueckmeldung (CASE-004-B) und Ausfuehrungsplan
 
+> Nachtrag 12.12.2026: 4.1.1 wurde nach Weg A mit unveraendertem Build 13 und den Texten aus
+> `13-appstore-texte.md` (Fassung nach `5bd20dc`) eingereicht und ist veroeffentlicht 12.12.2026.
+> Die Empfehlung in Abschnitt 1, Punkt 7 bezog sich auf die ueberholte Textfassung vom 09.12.2026.
+> Der Fall des Melders ist in 4.1.1 nicht behoben; Fortsetzung in [`../v4.1.2/README.md`](../v4.1.2/README.md).
+
 Stand: 2026-12-11. Branch `release/4.1.1`, HEAD vor diesem Dokument `124e97c`. Nur Analyse und Plan,
 kein Quellcode geaendert. Zeilenangaben beziehen sich auf diesen Stand.
 
