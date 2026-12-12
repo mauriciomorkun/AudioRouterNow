@@ -153,10 +153,10 @@ commit, so the claim and its evidence sit together in the history.
 
 ---
 
-## AudioRouterNow 4.1.1 (Build 13), not yet released
+## AudioRouterNow 4.1.1 (Build 13), December 12, 2026
 _Mac App Store, macOS 14.4 or later, tested on Apple Silicon_
 
-> **Status: uploaded 2026-12-08, not yet submitted for App Review.** The work record is in [`docs/v4.1.1/`](docs/v4.1.1/).
+> **Status: released. Live since 12.12.2026 (uploaded 08.12.2026).** Released in App Store Connect by the developer; the iTunes lookup for the GB storefront showed 4.1.1 at 09:32 UTC on 12.12.2026, other storefronts may update later. The work record is in [`docs/v4.1.1/`](docs/v4.1.1/).
 
 ### For Everyone
 

@@ -67,11 +67,14 @@
 
 ---
 
-## [4.1.1 (13)], unreleased · _Mac App Store (macOS 14.4+)_
+## [4.1.1 (13)], 2026-12-12 · _Mac App Store (macOS 14.4+)_
 
-> **Status: uploaded 2026-12-08, not yet submitted for App Review.** Bug fix update. Version 4.1.1,
-> build 13 (build 12 was archived and is not used for this release). The date is set when the
-> update is live. Work record in [`docs/v4.1.1/`](docs/v4.1.1/).
+> **Status: released 2026-12-12.** Bug fix update. Version 4.1.1, build 13 (build 12 was
+> archived and is not used for this release). Uploaded 2026-12-08, released in App Store
+> Connect by the developer on 2026-12-12; the iTunes lookup for the GB storefront showed 4.1.1
+> at 09:32 UTC that day, other storefronts may update later. Work record in
+> [`docs/v4.1.1/`](docs/v4.1.1/), release record in
+> [`docs/v4.1.1/18-release-protokoll.md`](docs/v4.1.1/18-release-protokoll.md).
 
 ### Fixed
 
