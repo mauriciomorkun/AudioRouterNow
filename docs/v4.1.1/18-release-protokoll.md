@@ -1,6 +1,6 @@
 # v4.1.1: Release-Protokoll
 
-Stand: 2026-12-12. Branch `release/4.1.1`, HEAD vor diesem Dokument `5bd20dc`. Nur Doku.
+Stand: 2026-12-12. Branch `release/4.1.1`, Inhaltsstand `5bd20dc`, Commit nach `59f87a9` und `c7939a3` (Elternteil von `7185fa2` ist `c7939a3`, geprueft per `git log`). Nur Doku.
 
 Kennzeichnung: **belegt** (Commit, Datei, Log, Lookup), **Entwickleraussage** (vom Entwickler
 mitgeteilt, im Repo nicht gemessen oder protokolliert), **nicht belegt** (weder im Repo noch
@@ -41,7 +41,7 @@ AudioRouterNow 4.1.1 (Build 13) ist **veroeffentlicht 12.12.2026** im Mac App St
 | 07./08.12.2026 | Komplete Audio 6 MK2 nicht am USB-Bus (0 Geraete mit VID 6092 am 07.12., 16:23, und 08.12., 06:00) | `16`, Schritt 0 (Verlauf) | belegt (ioreg, lesend); Zusammenhang mit der App nicht belegt |
 | 08.12.2026, ab 18:03 | Hoerprobe Build 13, Runde 1 verworfen (Systemausgabe wahrscheinlich die MacBook-Lautsprecher) | `11`, Teil E-neu; `88f260b` | belegt (Log-Einordnung) |
 | 08.12.2026, 18:07 bis 18:08 | Hoerprobe Runde 2: Routing-Neustart 18:07:32, NI Audio 4 DJ als Systemausgabe, **E6 bis E8 ok**; E5, E9, E10 nicht belegt | `11`, Teil E-neu; `88f260b` | Entwickleraussage ("getestet scheint zu funktionieren"), nicht gemessen; nur Geraet mit Hauptregler |
-| 08.12.2026, 20:19 | **Upload Build 13** (Archiv 11.44) zu App Store Connect, Organizer "Uploaded to Apple" | `LAUNCH_EXECUTION.md` (lokal), `.claude/CLAUDE.md` (lokal) | Entwickleraussage, lokal protokolliert |
+| 08.12.2026, 20:19 | **Upload Build 13** (Archiv 11.44) zu App Store Connect, Organizer "Uploaded to Apple" | `LAUNCH_EXECUTION.md` (lokal, gitignoriert), Eintrag 08.12.2026, 20:19 | Entwickleraussage, lokal protokolliert |
 | 08. bis 11.12.2026 | TestFlight: Beta-Pruefung fuer externe Tester, Audio-Melder testet Build 13 | `16`, Stand 11.12.2026 ("TestFlight-Beta-Pruefung lief") | Datum der Freigabe der Beta-Pruefung nicht belegt |
 | 09.12.2026, 09:42 bis 09:47 | Store-Texte (Fassung 09.12.) finalisiert und auditiert | `133f1cf`, `124e97c` | belegt; Fassung spaeter ueberholt |
 | 11.12.2026 | **Rueckmeldung des Audio-Melders** zu Build 13: Absenkung (Schaetzung ca. 10 dB, ungemessen) bei einem, zwei oder drei Paaren, kurzer Ruecksprung auf den Originalpegel beim Hinzufuegen oder Entfernen, unveraendert gegenueber Build 11 | `17`, Abschnitt 2 | Aussage des Melders, nicht gemessen |
@@ -75,9 +75,12 @@ Audit-Fixes `06`/`07`, Selbst-Pruefung `08`, unabhaengiger Audit `09`; Audit der
 | Analyse und Weg A | `5be071a`, `52ba68f`, `5da85dc`, `c4a9ff1` | Bericht 17, Texte Weg A, CHANGELOG und RELEASE_NOTES mit Known issues, Plan 4.1.2 |
 | Audit Weg A | `a36d29b`, `94dc98f`, `5bd20dc` | eingereichte Fassung der Texte, CHANGELOG und RELEASE_NOTES angeglichen, 4.1.2-Plan erweitert |
 
-Code-Stand: `git diff 29130cb..5bd20dc` auf `v4/AudioRouterKit/Sources`, `v4/AudioRouterNow4`,
-`v4/project.yml` und `v4/Configs` ist leer (geprueft 12.12.2026). Der veroeffentlichte Build 13
-entspricht damit dem Code von `29130cb`; spaetere Commits aendern nur Doku.
+Code-Stand: `git diff --stat 29130cb..HEAD v4/` (geprueft 12.12.2026, HEAD `c2f267b`) zeigt nur
+`v4/ARCHITECTURE.md` (Doku, 16 Zeilen hinzu, 1 entfernt). Damit sind alle Pfade unter `v4/`
+ausser dieser Datei unveraendert, auch `v4/AudioRouterKit/Sources`, `v4/AudioRouterKit/Package.swift`
+(ein `Package.resolved` ist unter `v4/AudioRouterKit` nicht getrackt, `git ls-files`), `v4/AudioRouterNow4`, `v4/project.yml` und
+`v4/Configs`. Der veroeffentlichte Build 13 entspricht damit dem Code von `29130cb`; spaetere Commits
+aendern nur Doku.
 
 ---
 

@@ -47,7 +47,7 @@ Die gepflegte Liste mit Begruendung, Abhaengigkeiten und Entscheidern steht in
 | Punkt | Stand | Beleg |
 |---|---|---|
 | Hoerprobe Build 13 | E6, E7, E8 ok (08.12.2026, Aussage des Entwicklers, nicht gemessen, NI Audio 4 DJ als Systemausgabe); E5, E9, E10 nicht belegt | `11`, Teil E-neu |
-| Upload Build 13 | erledigt 08.12.2026, 20:19 Uhr; TestFlight-Beta-Pruefung lief | `.claude/CLAUDE.md`, Eintrag in `LAUNCH_EXECUTION.md` (beide lokal) |
+| Upload Build 13 | erledigt 08.12.2026, 20:19 Uhr; TestFlight-Beta-Pruefung lief | Eintrag in `LAUNCH_EXECUTION.md` (lokal, gitignoriert), 08.12.2026, 20:19 |
 | Rueckmeldung Audio-Melder zu Build 13 | 11.12.2026: Absenkung (Schaetzung ca. 10 dB, ungemessen) bei einem, zwei oder drei Paaren und kurzer Ruecksprung auf den Originalpegel beim Hinzufuegen oder Entfernen, **unveraendert** gegenueber Build 11 | `17-analyse-feedback-2-und-plan.md`, Abschnitt 2 |
 | Analyse | Build 13 aendert im Software-Modus nichts am Pegel; der kurze Ruecksprung ist die Luecke beim Neuaufbau (`.mutedWhenTapped`), nicht ein Faktor; die fruehere Ursachenangabe war falsch (D3) | `17`, Abschnitte 1, 2.3, 3.7 |
 | **Entscheidung** | **Weg A** (11.12.2026, Entwickler): 4.1.1 mit unveraendertem Build 13 zur App Review, im Wesentlichen wegen der UI-Fixes, mit ehrlichen Texten und Known issues; Fix der Luecke und Untersuchung der Pegelabsenkung als 4.1.2 vorgesehen, ohne Zusage | `13-appstore-texte.md` (Fassung 11.12.2026), `docs/v4.1.2/README.md` |
